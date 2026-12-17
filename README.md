@@ -1,4 +1,6 @@
-# Klasifikasi Emosi Multilabel pada Teks Menggunakan BiLSTM dan GRU untuk Rekomendasi Musik Berbasis Web
+# Songletter
+
+Klasifikasi Emosi Multilabel pada Teks Menggunakan BiLSTM dan GRU untuk Rekomendasi Musik Berbasis Web
 
 Proyek ini membangun sistem yang:
 1. menerima teks berbahasa Inggris dari pengguna,
@@ -18,7 +20,7 @@ GoEmotions berisi komentar Reddit berbahasa Inggris dengan anotasi 27 kategori e
 ## Struktur repository
 
 ```text
-emotion-music-recommender/
+songletter/
 ├── app.py
 ├── requirements.txt
 ├── README.md

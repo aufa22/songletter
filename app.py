@@ -7,8 +7,8 @@ from tensorflow.keras.preprocessing.text import tokenizer_from_json
 from src.preprocessing import prepare_texts
 from src.recommender import recommend
 
-st.set_page_config(page_title="Emotion-to-Music", page_icon="🎧", layout="centered")
-st.title("🎧 Emotion-to-Music")
+st.set_page_config(page_title="Songletter", page_icon="🎧", layout="centered")
+st.title("🎧 Songletter")
 st.write("Tulis apa yang sedang kamu rasakan. Model akan memperkirakan beberapa emosi dan memberi rekomendasi musik.")
 st.caption("Demo penelitian — GoEmotions berbahasa Inggris. Hasil prediksi bukan diagnosis psikologis.")
 
