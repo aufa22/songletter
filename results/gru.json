@@ -1,0 +1,127 @@
+{
+  "model": "gru",
+  "labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust",
+    "neutral"
+  ],
+  "max_len": 32,
+  "threshold": 0.3,
+  "seconds": 31.25,
+  "best_epoch": 4,
+  "parameters": 989575,
+  "micro_f1": 0.5992321554493457,
+  "macro_f1": 0.371225656173582,
+  "precision": 0.556704032610278,
+  "recall": 0.6487953851374278,
+  "exact_match": 0.4564215957250783,
+  "hamming_loss": 0.13464423912185106,
+  "per_label": {
+    "joy": {
+      "precision": 0.7196382428940569,
+      "recall": 0.7942015209125475,
+      "f1-score": 0.755083596927248,
+      "support": 2104.0
+    },
+    "sadness": {
+      "precision": 0.4424778761061947,
+      "recall": 0.39577836411609496,
+      "f1-score": 0.4178272980501393,
+      "support": 379.0
+    },
+    "anger": {
+      "precision": 0.3997175141242938,
+      "recall": 0.38980716253443526,
+      "f1-score": 0.3947001394700139,
+      "support": 726.0
+    },
+    "fear": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 98.0
+    },
+    "surprise": {
+      "precision": 0.45985401459854014,
+      "recall": 0.3722304283604136,
+      "f1-score": 0.4114285714285714,
+      "support": 677.0
+    },
+    "disgust": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 123.0
+    },
+    "neutral": {
+      "precision": 0.497289972899729,
+      "recall": 0.821488528259653,
+      "f1-score": 0.6195399873391011,
+      "support": 1787.0
+    }
+  },
+  "test_count": 5427,
+  "unseen_count": 5385,
+  "unseen": {
+    "micro_f1": 0.5974907283200505,
+    "macro_f1": 0.3704038509028775,
+    "precision": 0.5549692172383466,
+    "recall": 0.647068877115023,
+    "exact_match": 0.4538532961931291,
+    "hamming_loss": 0.1353229871335721
+  },
+  "multilabel_count": 459,
+  "multilabel_exact": 70,
+  "fallback_count": 48,
+  "examples": {
+    "I love you so much, thank you for being here!": {
+      "joy": 0.9977883696556091,
+      "sadness": 0.0010921057546511292,
+      "anger": 0.0019508172990754247,
+      "fear": 9.975617285817862e-05,
+      "surprise": 0.006588485091924667,
+      "disgust": 2.2987474949331954e-05,
+      "neutral": 0.0007669046171940863
+    },
+    "I'm so happy but scared about tomorrow.": {
+      "joy": 0.8226963877677917,
+      "sadness": 0.28973546624183655,
+      "anger": 0.03435482084751129,
+      "fear": 0.05410321056842804,
+      "surprise": 0.09849164634943008,
+      "disgust": 0.014697866514325142,
+      "neutral": 0.008025462739169598
+    },
+    "I am so sad and angry that you lied to me.": {
+      "joy": 0.02633952908217907,
+      "sadness": 0.8187972903251648,
+      "anger": 0.024648241698741913,
+      "fear": 0.041575465351343155,
+      "surprise": 0.016317954286932945,
+      "disgust": 0.05513370782136917,
+      "neutral": 0.005294070113450289
+    },
+    "I'm scared and nervous about my exam.": {
+      "joy": 0.03830070048570633,
+      "sadness": 0.6702585220336914,
+      "anger": 0.052428267896175385,
+      "fear": 0.09781751036643982,
+      "surprise": 0.06389442831277847,
+      "disgust": 0.08354754745960236,
+      "neutral": 0.013998175971210003
+    },
+    "I feel excited but also a little nervous about tomorrow...": {
+      "joy": 0.8544512391090393,
+      "sadness": 0.24123425781726837,
+      "anger": 0.06941966712474823,
+      "fear": 0.032485976815223694,
+      "surprise": 0.0442078560590744,
+      "disgust": 0.01824990287423134,
+      "neutral": 0.01909050904214382
+    }
+  }
+}

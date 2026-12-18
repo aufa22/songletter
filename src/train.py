@@ -1,60 +1,54 @@
 import argparse
 import json
-import os
-import numpy as np
+import time
 import tensorflow as tf
 from sklearn.preprocessing import MultiLabelBinarizer
-from src.data_loader import load_go_emotions
+from src.data_loader import load_go_emotions, LABELS, ROOT, rows_to_xy
 from src.preprocessing import prepare_texts
 from src.model import build_model
 
-LABELS = [
-    "admiration","amusement","anger","annoyance","approval","caring","confusion",
-    "curiosity","desire","disappointment","disapproval","disgust","embarrassment",
-    "excitement","fear","gratitude","grief","joy","love","nervousness","optimism",
-    "pride","realization","relief","remorse","sadness","surprise","neutral"
-]
 
-def rows_to_xy(split):
-    texts, tags = [], []
-    for row in split:
-        texts.append(row["text"])
-        # GoEmotions label values are integer IDs into the dataset's ClassLabel feature.
-        tags.append([LABELS[i] for i in row["labels"]])
-    return texts, tags
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=["bilstm", "gru"], default="bilstm")
-    parser.add_argument("--epochs", type=int, default=5)
-    parser.add_argument("--max-len", type=int, default=50)
-    args = parser.parse_args()
-
+def train(name, epochs, max_len):
+    tf.keras.backend.clear_session()
+    tf.keras.utils.set_random_seed(42)
     dataset = load_go_emotions()
     train_text, train_tags = rows_to_xy(dataset["train"])
     val_text, val_tags = rows_to_xy(dataset["validation"])
+    encoder = MultiLabelBinarizer(classes=LABELS)
+    y_train = encoder.fit_transform(train_tags).astype("float32")
+    y_val = encoder.transform(val_tags).astype("float32")
+    x_train, tokenizer = prepare_texts(train_text, max_words=15000, max_len=max_len)
+    x_val, _ = prepare_texts(val_text, max_len=max_len, tokenizer=tokenizer)
+    vocab = min(tokenizer.num_words, len(tokenizer.word_index) + 1)
+    model = build_model(name, vocab, len(LABELS), max_len, embedding_dim=64)
+    folder = ROOT / "models"
+    folder.mkdir(exist_ok=True)
+    print(name, x_train.shape, x_val.shape, model.count_params(), flush=True)
+    start = time.perf_counter()
+    history = model.fit(
+        x_train, y_train, validation_data=(x_val, y_val), epochs=epochs,
+        batch_size=256, verbose=2, callbacks=[
+            tf.keras.callbacks.CSVLogger(str(folder / f"{name}_history.csv")),
+            tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=2,
+                                             restore_best_weights=True)
+        ])
+    losses = history.history["val_loss"]
+    meta = dict(labels=LABELS, max_len=max_len, threshold=0.30,
+                seconds=round(time.perf_counter() - start, 2),
+                best_epoch=losses.index(min(losses)) + 1, parameters=model.count_params())
+    model.save(folder / f"{name}.keras")
+    (folder / f"{name}_tokenizer.json").write_text(tokenizer.to_json(), encoding="utf8")
+    (folder / f"{name}_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf8")
+    print(meta, flush=True)
 
-    mlb = MultiLabelBinarizer(classes=LABELS)
-    y_train = mlb.fit_transform(train_tags).astype("float32")
-    y_val = mlb.transform(val_tags).astype("float32")
-
-    x_train, tokenizer = prepare_texts(train_text, max_len=args.max_len)
-    x_val, _ = prepare_texts(val_text, max_len=args.max_len, tokenizer=tokenizer)
-
-    model = build_model(args.model, len(tokenizer.word_index) + 1, len(LABELS), args.max_len)
-    model.fit(x_train, y_train, validation_data=(x_val, y_val),
-              epochs=args.epochs, batch_size=128,
-              callbacks=[tf.keras.callbacks.EarlyStopping(
-                  monitor="val_loss", patience=2, restore_best_weights=True
-              )])
-
-    os.makedirs("models", exist_ok=True)
-    model.save(f"models/{args.model}.keras")
-    with open(f"models/{args.model}_tokenizer.json", "w", encoding="utf-8") as f:
-        f.write(tokenizer.to_json())
-    with open(f"models/{args.model}_metadata.json", "w", encoding="utf-8") as f:
-        json.dump({"labels": LABELS, "max_len": args.max_len, "threshold": 0.30}, f, indent=2)
-    print(f"Saved models/{args.model}.keras")
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", choices=["bilstm", "gru", "both"], default="both")
+    parser.add_argument("--epochs", type=int, default=8)
+    parser.add_argument("--max-len", type=int, default=32)
+    args = parser.parse_args()
+    tf.config.threading.set_intra_op_parallelism_threads(6)
+    tf.config.threading.set_inter_op_parallelism_threads(2)
+    for name in (["bilstm", "gru"] if args.model == "both" else [args.model]):
+        train(name, args.epochs, args.max_len)

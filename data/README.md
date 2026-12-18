@@ -1,4 +1,1 @@
-Dataset diunduh otomatis oleh `src.data_loader.py` dari Hugging Face saat training.
-Folder ini tidak menyimpan salinan dataset ke Git agar repository tetap ringan.
-
-Sumber: https://huggingface.co/datasets/google-research-datasets/go_emotions
+Skrip mengambil train.tsv, dev.tsv, test.tsv, emotions.txt dan ekman_mapping.json dari [Google Research](https://github.com/google-research/google-research/tree/master/goemotions/data). Berkas mentah disimpan lokal.

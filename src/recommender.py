@@ -1,48 +1,70 @@
-"""Small illustrative emotion-to-music mapping; replace with a licensed music catalogue/API."""
-MUSIC = {
-    "joy": [
-        {"title": "Walking on Sunshine", "artist": "Katrina and the Waves", "mood": "upbeat"},
-        {"title": "Good as Hell", "artist": "Lizzo", "mood": "confidence"}
-    ],
-    "sadness": [
-        {"title": "Fix You", "artist": "Coldplay", "mood": "comfort"},
-        {"title": "The Night We Met", "artist": "Lord Huron", "mood": "reflective"}
-    ],
-    "anger": [
-        {"title": "Breathe", "artist": "The Prodigy", "mood": "intense"},
-        {"title": "Stronger", "artist": "Kanye West", "mood": "energizing"}
-    ],
-    "fear": [
-        {"title": "Weightless", "artist": "Marconi Union", "mood": "calm"},
-        {"title": "Bloom", "artist": "The Paper Kites", "mood": "gentle"}
-    ],
-    "love": [
-        {"title": "Best Part", "artist": "Daniel Caesar feat. H.E.R.", "mood": "warm"},
-        {"title": "Lover", "artist": "Taylor Swift", "mood": "romantic"}
-    ],
-    "gratitude": [
-        {"title": "Lovely Day", "artist": "Bill Withers", "mood": "positive"},
-        {"title": "Three Little Birds", "artist": "Bob Marley & The Wailers", "mood": "reassuring"}
-    ],
-    "neutral": [
-        {"title": "Sunset Lover", "artist": "Petit Biscuit", "mood": "chill"},
-        {"title": "Tadow", "artist": "Masego & FKJ", "mood": "laid-back"}
-    ]
+"""Select songs from the local mood catalog after emotion classification."""
+import csv
+import random
+import re
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FILENAME = "data_moods_spotify.csv"
+MOODS = {
+    "joy": ("Happy", "Energetic"),
+    "sadness": ("Sad", "Calm"),
+    "anger": ("Energetic", "Calm"),
+    "fear": ("Calm",),
+    "surprise": ("Energetic", "Happy"),
+    "disgust": ("Calm", "Energetic"),
+    "neutral": ("Calm", "Happy"),
 }
 
-FALLBACK = [
-    {"title": "Sunset Lover", "artist": "Petit Biscuit", "mood": "chill"},
-    {"title": "Lovely Day", "artist": "Bill Withers", "mood": "positive"}
-]
+
+def load_catalog():
+    path = ROOT / "data" / FILENAME
+    if not path.is_file():
+        path = ROOT.parent / FILENAME
+    songs = defaultdict(list)
+    seen = set()
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            track_id = (row.get("id") or "").strip()
+            url = (row.get("Link Spotify") or "").strip()
+            title = (row.get("name") or "").strip()
+            artist = (row.get("artist") or "").strip()
+            mood = (row.get("mood") or "").strip()
+            if not title or not artist or not mood or track_id in seen:
+                continue
+            if not re.fullmatch(r"[a-zA-Z0-9]{22}", track_id):
+                continue
+            if url != f"https://open.spotify.com/track/{track_id}":
+                continue
+            seen.add(track_id)
+            songs[mood].append(dict(title=title, artist=artist, mood=mood, url=url))
+    return songs
+
 
 def recommend(emotions, limit=5):
-    results, seen = [], set()
-    for emotion in emotions:
-        for song in MUSIC.get(emotion, []):
-            key = (song["title"], song["artist"])
-            if key not in seen:
-                results.append({**song, "matched_emotion": emotion})
-                seen.add(key)
-    if not results:
-        results = [{**s, "matched_emotion": "general"} for s in FALLBACK]
-    return results[:limit]
+    songs = load_catalog()
+    for group in songs.values():
+        random.shuffle(group)
+
+    # Give each detected emotion a turn before its secondary mood.
+    labels = list(dict.fromkeys(e for e in emotions if e in MOODS)) or ["neutral"]
+    turns = [(label, MOODS[label][i]) for i in range(2)
+             for label in labels if i < len(MOODS[label])]
+    results = []
+    artists = set()
+    while len(results) < limit:
+        previous = len(results)
+        for label, mood in turns:
+            while songs[mood]:
+                song = songs[mood].pop()
+                artist = song["artist"].casefold()
+                if artist not in artists:
+                    artists.add(artist)
+                    results.append({**song, "matched_emotion": label})
+                    break
+            if len(results) >= limit:
+                break
+        if len(results) == previous:
+            break
+    return results
