@@ -5,7 +5,7 @@ from urllib.request import urlretrieve
 
 BASE = "https://raw.githubusercontent.com/google-research/google-research/master/goemotions/data/"
 ROOT = Path(__file__).resolve().parents[1]
-LABELS = ["joy", "sadness", "anger", "fear", "surprise", "disgust", "neutral"]
+LABELS = ["joy", "sadness", "anger", "fear", "surprise", "disgust", "neutral", "love"]
 
 
 def read_file(name):
@@ -21,7 +21,8 @@ def read_file(name):
 def load_go_emotions():
     mapping = json.loads(read_file("ekman_mapping.json"))
     groups = {label: group for group, labels in mapping.items() for label in labels}
-    groups["neutral"] = "neutral"
+    groups['love'] = 'love'
+    groups['neutral'] = 'neutral'
     categories = [groups[label] for label in read_file("emotions.txt").splitlines()]
     data = {}
     for split, file in [("train", "train.tsv"), ("validation", "dev.tsv"), ("test", "test.tsv")]:

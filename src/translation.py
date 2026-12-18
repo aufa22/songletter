@@ -9,6 +9,7 @@ from huggingface_hub.errors import LocalEntryNotFoundError
 CASUAL_WORDS = {
     "gak": "tidak", "ga": "tidak", "nggak": "tidak", "enggak": "tidak",
     "bgt": "banget", "udah": "sudah", "capek": "lelah",
+    "salting": "tersipu", "ngedate": "berkencan", "digombalin": "dirayu",
     "sebel": "kesal", "bete": "kesal", "karen": "karena",
 }
 

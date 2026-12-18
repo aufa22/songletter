@@ -1,0 +1,570 @@
+{
+  "extra": 1513,
+  "replay": 6500,
+  "bilstm_before": {
+    "official": {
+      "micro_f1": 0.5856555504796711,
+      "macro_f1": 0.5172918579303797,
+      "precision": 0.5354308784630377,
+      "recall": 0.6462779364812636,
+      "exact_match": 0.43430993182236965,
+      "hamming_loss": 0.12534549474847984
+    },
+    "context": {
+      "micro_f1": 0.7241379310344828,
+      "macro_f1": 0.6650451559934318,
+      "precision": 0.7241379310344828,
+      "recall": 0.7241379310344828,
+      "exact_match": 0.45,
+      "hamming_loss": 0.1
+    },
+    "probes": [
+      {
+        "text": "hari ini nilai ujianku memuaskan",
+        "translation": "Today my test scores are satisfying",
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.8347267508506775,
+          "sadness": 0.04856065660715103,
+          "anger": 0.06018579378724098,
+          "fear": 0.005200487561523914,
+          "surprise": 0.07202688604593277,
+          "disgust": 0.003503210376948118,
+          "neutral": 0.15551497042179108,
+          "love": 0.03428148105740547
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku tidak memuaskan",
+        "translation": "Today my exam scores are not satisfying",
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.7441887855529785,
+          "sadness": 0.009189324453473091,
+          "anger": 0.04835054278373718,
+          "fear": 0.0005412898608483374,
+          "surprise": 0.08242674916982651,
+          "disgust": 0.0007143731345422566,
+          "neutral": 0.2709420919418335,
+          "love": 0.001732726814225316
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku kurang memuaskan",
+        "translation": "Today my test scores are not satisfying.",
+        "labels": [
+          "joy",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.5210403800010681,
+          "sadness": 0.05150778591632843,
+          "anger": 0.11690380424261093,
+          "fear": 0.004182271659374237,
+          "surprise": 0.13378550112247467,
+          "disgust": 0.006498491391539574,
+          "neutral": 0.373140424489975,
+          "love": 0.012714210897684097
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, tapi dia tega mengkhianatiku",
+        "translation": "I loved my husband, but he betrayed me.",
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.02439012937247753,
+          "sadness": 0.6486945152282715,
+          "anger": 0.07283222675323486,
+          "fear": 0.1689506620168686,
+          "surprise": 0.006230060011148453,
+          "disgust": 0.002924567786976695,
+          "neutral": 0.006590679753571749,
+          "love": 0.9754279255867004
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, dia tidak pernah mengkhianatiku",
+        "translation": "I loved my husband, he never betrayed me.",
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.025715813040733337,
+          "sadness": 0.6367695331573486,
+          "anger": 0.0632471963763237,
+          "fear": 0.08843668550252914,
+          "surprise": 0.008543889038264751,
+          "disgust": 0.002205069875344634,
+          "neutral": 0.0094303535297513,
+          "love": 0.9742673635482788
+        }
+      },
+      {
+        "text": "aku senang lulus tapi sedih harus berpisah",
+        "translation": "I'm happy to graduate but sad to be parted.",
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.6082737445831299,
+          "sadness": 0.6965292692184448,
+          "anger": 0.044146277010440826,
+          "fear": 0.15963858366012573,
+          "surprise": 0.039894092828035355,
+          "disgust": 0.01358121633529663,
+          "neutral": 0.006601555738598108,
+          "love": 0.1664804220199585
+        }
+      },
+      {
+        "text": "aku salting banget digombalin",
+        "translation": "I'm so blushing.",
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.3258301317691803,
+          "sadness": 0.14039188623428345,
+          "anger": 0.04135722294449806,
+          "fear": 0.01808890514075756,
+          "surprise": 0.03952169045805931,
+          "disgust": 0.0012737383367493749,
+          "neutral": 0.040215034037828445,
+          "love": 0.9564361572265625
+        }
+      }
+    ]
+  },
+  "bilstm_after": {
+    "official": {
+      "micro_f1": 0.5758760951188986,
+      "macro_f1": 0.5139877900832184,
+      "precision": 0.5387092053270891,
+      "recall": 0.6185515039489161,
+      "exact_match": 0.44499723604201213,
+      "hamming_loss": 0.12488483508384006
+    },
+    "context": {
+      "micro_f1": 0.6842105263157895,
+      "macro_f1": 0.6497854157336915,
+      "precision": 0.6964285714285714,
+      "recall": 0.6724137931034483,
+      "exact_match": 0.45,
+      "hamming_loss": 0.1125
+    },
+    "probes": [
+      {
+        "text": "hari ini nilai ujianku memuaskan",
+        "translation": "Today my test scores are satisfying",
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9809976816177368,
+          "sadness": 0.09903883188962936,
+          "anger": 0.0011595929972827435,
+          "fear": 0.00011407658166717738,
+          "surprise": 0.0027539017610251904,
+          "disgust": 9.881357982521877e-06,
+          "neutral": 0.0024263241793960333,
+          "love": 0.028634538874030113
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku tidak memuaskan",
+        "translation": "Today my exam scores are not satisfying",
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.1977401077747345,
+          "sadness": 0.9199225306510925,
+          "anger": 0.02568557672202587,
+          "fear": 0.010991834104061127,
+          "surprise": 0.03530284762382507,
+          "disgust": 0.003930096980184317,
+          "neutral": 0.017999617382884026,
+          "love": 0.010063692927360535
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku kurang memuaskan",
+        "translation": "Today my test scores are not satisfying.",
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.02135492116212845,
+          "sadness": 0.9670708179473877,
+          "anger": 0.019922859966754913,
+          "fear": 0.00826525129377842,
+          "surprise": 0.00528401555493474,
+          "disgust": 0.0022651590406894684,
+          "neutral": 0.026660997420549393,
+          "love": 0.08142053335905075
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, tapi dia tega mengkhianatiku",
+        "translation": "I loved my husband, but he betrayed me.",
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.0006179134361445904,
+          "sadness": 0.9514411091804504,
+          "anger": 0.004353887867182493,
+          "fear": 0.008323702029883862,
+          "surprise": 0.00019407211220823228,
+          "disgust": 4.143959449720569e-05,
+          "neutral": 0.0013006379595026374,
+          "love": 0.9964438676834106
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, dia tidak pernah mengkhianatiku",
+        "translation": "I loved my husband, he never betrayed me.",
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.0039930217899382114,
+          "sadness": 0.06598041206598282,
+          "anger": 0.001451671589165926,
+          "fear": 2.8296883101575077e-05,
+          "surprise": 0.00048722975770942867,
+          "disgust": 1.2083689853170654e-06,
+          "neutral": 0.021042969077825546,
+          "love": 0.9991077780723572
+        }
+      },
+      {
+        "text": "aku senang lulus tapi sedih harus berpisah",
+        "translation": "I'm happy to graduate but sad to be parted.",
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.252137154340744,
+          "sadness": 0.947797954082489,
+          "anger": 0.00903498288244009,
+          "fear": 0.007488604169338942,
+          "surprise": 0.011979054659605026,
+          "disgust": 0.0009614524315111339,
+          "neutral": 0.004576352424919605,
+          "love": 0.018201112747192383
+        }
+      },
+      {
+        "text": "aku salting banget digombalin",
+        "translation": "I'm so blushing.",
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.09995479136705399,
+          "sadness": 0.2180836945772171,
+          "anger": 0.005077871028333902,
+          "fear": 0.0009037515847012401,
+          "surprise": 0.009890907444059849,
+          "disgust": 4.79980772070121e-05,
+          "neutral": 0.017892785370349884,
+          "love": 0.9848403334617615
+        }
+      }
+    ]
+  },
+  "gru_before": {
+    "official": {
+      "micro_f1": 0.5901364433264731,
+      "macro_f1": 0.5226862543282078,
+      "precision": 0.5400390625,
+      "recall": 0.6504789111073769,
+      "exact_match": 0.43762668140777594,
+      "hamming_loss": 0.1238483508384006
+    },
+    "context": {
+      "micro_f1": 0.7272727272727273,
+      "macro_f1": 0.725253584135163,
+      "precision": 0.7692307692307693,
+      "recall": 0.6896551724137931,
+      "exact_match": 0.45,
+      "hamming_loss": 0.09375
+    },
+    "probes": [
+      {
+        "text": "hari ini nilai ujianku memuaskan",
+        "translation": "Today my test scores are satisfying",
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.41731271147727966,
+          "sadness": 0.18202424049377441,
+          "anger": 0.13071729242801666,
+          "fear": 0.022092172876000404,
+          "surprise": 0.19066119194030762,
+          "disgust": 0.0410514697432518,
+          "neutral": 0.370307594537735,
+          "love": 0.03076283447444439
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku tidak memuaskan",
+        "translation": "Today my exam scores are not satisfying",
+        "labels": [
+          "joy",
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.5163746476173401,
+          "sadness": 0.003974836319684982,
+          "anger": 0.07875916361808777,
+          "fear": 0.0003877099952660501,
+          "surprise": 0.5459580421447754,
+          "disgust": 0.001934587024152279,
+          "neutral": 0.20755384862422943,
+          "love": 9.882537415251136e-05
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku kurang memuaskan",
+        "translation": "Today my test scores are not satisfying.",
+        "labels": [
+          "anger",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.1352260857820511,
+          "sadness": 0.20246312022209167,
+          "anger": 0.4170950949192047,
+          "fear": 0.038609765470027924,
+          "surprise": 0.2939997911453247,
+          "disgust": 0.14758780598640442,
+          "neutral": 0.38556307554244995,
+          "love": 0.006443921476602554
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, tapi dia tega mengkhianatiku",
+        "translation": "I loved my husband, but he betrayed me.",
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.058363135904073715,
+          "sadness": 0.2745813727378845,
+          "anger": 0.017541347071528435,
+          "fear": 0.15025871992111206,
+          "surprise": 0.0023929134476929903,
+          "disgust": 6.291769386734813e-05,
+          "neutral": 0.007524940650910139,
+          "love": 0.996475338935852
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, dia tidak pernah mengkhianatiku",
+        "translation": "I loved my husband, he never betrayed me.",
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.0434039942920208,
+          "sadness": 0.30263203382492065,
+          "anger": 0.02261778898537159,
+          "fear": 0.18000847101211548,
+          "surprise": 0.003070901148021221,
+          "disgust": 0.00010058442421723157,
+          "neutral": 0.0118606798350811,
+          "love": 0.9949499368667603
+        }
+      },
+      {
+        "text": "aku senang lulus tapi sedih harus berpisah",
+        "translation": "I'm happy to graduate but sad to be parted.",
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.6555092930793762,
+          "sadness": 0.8063626885414124,
+          "anger": 0.04666123911738396,
+          "fear": 0.037871524691581726,
+          "surprise": 0.01601184904575348,
+          "disgust": 0.007215559016913176,
+          "neutral": 0.01518223900347948,
+          "love": 0.1456170529127121
+        }
+      },
+      {
+        "text": "aku salting banget digombalin",
+        "translation": "I'm so blushing.",
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.5892108678817749,
+          "sadness": 0.09215740859508514,
+          "anger": 0.012014406733214855,
+          "fear": 0.022138800472021103,
+          "surprise": 0.00833857711404562,
+          "disgust": 0.0003318052622489631,
+          "neutral": 0.013244887813925743,
+          "love": 0.9737387299537659
+        }
+      }
+    ]
+  },
+  "gru_after": {
+    "official": {
+      "micro_f1": 0.5677368833202819,
+      "macro_f1": 0.5017890280770609,
+      "precision": 0.531602874321748,
+      "recall": 0.6091413207864225,
+      "exact_match": 0.4357840427492169,
+      "hamming_loss": 0.1271420674405749
+    },
+    "context": {
+      "micro_f1": 0.6846846846846847,
+      "macro_f1": 0.672470584970585,
+      "precision": 0.7169811320754716,
+      "recall": 0.6551724137931034,
+      "exact_match": 0.4,
+      "hamming_loss": 0.109375
+    },
+    "probes": [
+      {
+        "text": "hari ini nilai ujianku memuaskan",
+        "translation": "Today my test scores are satisfying",
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.3901432752609253,
+          "sadness": 0.6403104066848755,
+          "anger": 0.0009472246747463942,
+          "fear": 1.2814661204174627e-05,
+          "surprise": 0.0003909028018824756,
+          "disgust": 1.0910493074334227e-05,
+          "neutral": 0.020904628559947014,
+          "love": 0.0036425499711185694
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku tidak memuaskan",
+        "translation": "Today my exam scores are not satisfying",
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.32104039192199707,
+          "sadness": 0.5180453062057495,
+          "anger": 0.09108395129442215,
+          "fear": 0.0007057939656078815,
+          "surprise": 0.08411404490470886,
+          "disgust": 0.00371279614046216,
+          "neutral": 0.06058154255151749,
+          "love": 9.211221913574263e-05
+        }
+      },
+      {
+        "text": "hari ini nilai ujianku kurang memuaskan",
+        "translation": "Today my test scores are not satisfying.",
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.011830924078822136,
+          "sadness": 0.9859649538993835,
+          "anger": 0.021394934505224228,
+          "fear": 0.00368178216740489,
+          "surprise": 0.001354743493720889,
+          "disgust": 0.0027668036054819822,
+          "neutral": 0.03133056312799454,
+          "love": 0.003459845669567585
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, tapi dia tega mengkhianatiku",
+        "translation": "I loved my husband, but he betrayed me.",
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.0020635221153497696,
+          "sadness": 0.9681504368782043,
+          "anger": 0.0010924162343144417,
+          "fear": 0.003306214464828372,
+          "surprise": 4.8348039854317904e-05,
+          "disgust": 4.099262696399819e-06,
+          "neutral": 0.001128447474911809,
+          "love": 0.9950080513954163
+        }
+      },
+      {
+        "text": "aku mencintai suamiku, dia tidak pernah mengkhianatiku",
+        "translation": "I loved my husband, he never betrayed me.",
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.014013761654496193,
+          "sadness": 0.17934322357177734,
+          "anger": 0.001318852650001645,
+          "fear": 0.00314255035482347,
+          "surprise": 0.0016863932833075523,
+          "disgust": 1.596151923877187e-05,
+          "neutral": 0.010231330059468746,
+          "love": 0.9980863928794861
+        }
+      },
+      {
+        "text": "aku senang lulus tapi sedih harus berpisah",
+        "translation": "I'm happy to graduate but sad to be parted.",
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.49861690402030945,
+          "sadness": 0.9423437714576721,
+          "anger": 0.0071990168653428555,
+          "fear": 0.0007380719180218875,
+          "surprise": 0.0015417272225022316,
+          "disgust": 0.00022163731046020985,
+          "neutral": 0.0033191493712365627,
+          "love": 0.011457143351435661
+        }
+      },
+      {
+        "text": "aku salting banget digombalin",
+        "translation": "I'm so blushing.",
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.38189178705215454,
+          "sadness": 0.17976923286914825,
+          "anger": 0.0029925983399152756,
+          "fear": 0.004265436436980963,
+          "surprise": 0.004116534721106291,
+          "disgust": 8.248513768194243e-05,
+          "neutral": 0.002422180725261569,
+          "love": 0.9829778075218201
+        }
+      }
+    ]
+  }
+}

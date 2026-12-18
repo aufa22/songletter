@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILENAME = "data_moods_spotify.csv"
 MOODS = {
+    "love": ("Romantic",),
     "joy": ("Happy", "Energetic"),
     "sadness": ("Sad", "Calm"),
     "anger": ("Energetic", "Calm"),
@@ -39,6 +40,12 @@ def load_catalog():
                 continue
             seen.add(track_id)
             songs[mood].append(dict(title=title, artist=artist, mood=mood, url=url))
+    with (ROOT / "config" / "romance.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if re.fullmatch(r"[a-zA-Z0-9]{22}", row["id"]):
+                url = "https://open.spotify.com/track/" + row["id"]
+                songs[row["mood"]].append(dict(title=row["title"], artist=row["artist"],
+                                                mood=row["mood"], url=url))
     return songs
 
 

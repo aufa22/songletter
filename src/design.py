@@ -36,14 +36,17 @@ def compose():
                             placeholder=ui["placeholder"])
         submit = st.button(ui["send"], icon=":material/send:", icon_position="right",
                            type="primary", key="send", width="stretch")
-        levels = [n / 100 for n in range(10, 91, 5)]
+        levels = ["auto"] + [n / 100 for n in range(10, 91, 5)]
+
         def format_level(value):
+            if value == "auto":
+                return ui["auto"]
             number = f"{value:.2f}"
             if language == "Indonesia":
                 number = number.replace(".", ",")
             return f"{ui['threshold']}   {number}"
 
-        selected = st.session_state.get("selected_level", 0.30)
+        selected = st.session_state.get("selected_level", "auto")
         threshold = st.selectbox(ui["threshold"], levels, index=levels.index(selected),
                                  key=f"threshold_{language}",
                                  format_func=format_level,
@@ -60,10 +63,19 @@ def score_row(label, score, ui):
 def result_card(name, ranked, labels, songs, warning, ui):
     if not ranked:
         return f'<section class="note"><h2>{name}</h2>{ui["missing"]}</section>'
-    tags = "".join(f'<span class="{escape(label)}">{escape(ui["emotions"].get(label, label.title()))}</span>'
-                   for label in labels)
-    scores = "".join(score_row(*pair, ui) for pair in ranked[:2])
-    rest = "".join(score_row(*pair, ui) for pair in ranked[2:])
+    values = dict(ranked)
+    tags = []
+    for label in labels:
+        title = escape(ui["emotions"].get(label, label.title()))
+        if label in values:
+            title += f" {values[label]:.0%}"
+        tags.append(f'<span class="{escape(label)}">{title}</span>')
+    tags = "".join(tags)
+    scores = "".join(score_row(*pair, ui) for pair in ranked if pair[0] in labels)
+    rest = "".join(score_row(*pair, ui) for pair in ranked if pair[0] not in labels)
+    if rest:
+        summary = ui["more"]
+        rest = f"<details><summary>{summary}</summary>{rest}</details>"
     tracks = []
     for i, song in enumerate(songs):
         title = escape(song["title"])
@@ -79,6 +91,6 @@ def result_card(name, ranked, labels, songs, warning, ui):
               <span class="artist"><b>{title}</b>{artist}</span><span class="arrow">↗</span>
             </a>""")
     return f"""<section class="note"><h2>{name}</h2><div class="tags">{tags}</div>
-        {scores}<details><summary>{ui['more']}</summary>{rest}</details>
+        {scores}{rest}
         <img class="spotify-logo" alt="Spotify" src="https://developer-assets.spotifycdn.com/images/guidelines/design/full-logo-framed.svg">
         {ui.get(warning, "")}{''.join(tracks)}</section>"""

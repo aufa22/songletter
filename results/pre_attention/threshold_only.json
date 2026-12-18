@@ -1,0 +1,38 @@
+{
+  "bilstm": {
+    "thresholds": {
+      "joy": 0.33,
+      "sadness": 0.2,
+      "anger": 0.17,
+      "fear": 0.1,
+      "surprise": 0.18,
+      "disgust": 0.1,
+      "neutral": 0.28,
+      "love": 0.31
+    },
+    "micro_f1": 0.5334112604714591,
+    "macro_f1": 0.44401711295894886,
+    "precision": 0.4346951735817104,
+    "recall": 0.6901361115778861,
+    "exact_match": 0.36355260733370187,
+    "hamming_loss": 0.16549198452183528
+  },
+  "gru": {
+    "thresholds": {
+      "joy": 0.32,
+      "sadness": 0.45,
+      "anger": 0.27,
+      "fear": 0.14,
+      "surprise": 0.21,
+      "disgust": 0.12,
+      "neutral": 0.31,
+      "love": 0.36
+    },
+    "micro_f1": 0.5888681359731042,
+    "macro_f1": 0.4940460939268452,
+    "precision": 0.5301318267419962,
+    "recall": 0.662241640060494,
+    "exact_match": 0.4201216141514649,
+    "hamming_loss": 0.1267505067256311
+  }
+}

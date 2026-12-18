@@ -1,5 +1,5 @@
 from tensorflow.keras import Model, ops
-from tensorflow.keras.layers import Input, Embedding, Bidirectional, LSTM, GRU, Dense, Dropout, GlobalAveragePooling1D
+from tensorflow.keras.layers import Input, Embedding, Bidirectional, LSTM, GRU, Dense, Dropout, Softmax, Flatten
 
 def build_model(model_type: str, vocab_size: int, num_labels: int, max_len: int = 50,
                 embedding_dim: int = 128):
@@ -15,7 +15,13 @@ def build_model(model_type: str, vocab_size: int, num_labels: int, max_len: int 
     else:
         raise ValueError("model_type must be 'bilstm' or 'gru'")
 
-    x = GlobalAveragePooling1D()(x, mask=valid_tokens)
+    # Four independent additive attention heads pool the sequence across valid words.
+    features = Dense(32, activation="tanh", name="attention_features")(x)
+    logits = Dense(4, use_bias=False, name="attention_logits")(features)
+    masked = ops.where(ops.expand_dims(valid_tokens, -1), logits, -1e9)
+    attention = Softmax(axis=1, name="attention_weights")(masked)
+    contexts = ops.matmul(ops.transpose(attention, (0, 2, 1)), x)
+    x = Flatten()(contexts)
     x = Dropout(0.35)(x)
     x = Dense(64, activation="relu")(x)
     x = Dropout(0.25)(x)

@@ -1,6 +1,9 @@
 import argparse
 import json
 import time
+import numpy as np
+from src.augment import generate
+from src.thresholds import tune_thresholds
 import tensorflow as tf
 from sklearn.preprocessing import MultiLabelBinarizer
 from src.data_loader import load_go_emotions, LABELS, ROOT, rows_to_xy
@@ -13,6 +16,10 @@ def train(name, epochs, max_len):
     tf.keras.utils.set_random_seed(42)
     dataset = load_go_emotions()
     train_text, train_tags = rows_to_xy(dataset["train"])
+    extra = generate(dataset)
+    for sentence, tags in extra:
+        train_text.append(sentence)
+        train_tags.append(tags)
     val_text, val_tags = rows_to_xy(dataset["validation"])
     encoder = MultiLabelBinarizer(classes=LABELS)
     y_train = encoder.fit_transform(train_tags).astype("float32")
@@ -21,6 +28,15 @@ def train(name, epochs, max_len):
     x_val, _ = prepare_texts(val_text, max_len=max_len, tokenizer=tokenizer)
     vocab = min(tokenizer.num_words, len(tokenizer.word_index) + 1)
     model = build_model(name, vocab, len(LABELS), max_len, embedding_dim=64)
+    # Apply extra weight only to positive targets for each individual label.
+    counts = y_train.sum(axis=0)
+    weights = np.minimum(6.0, np.sqrt(counts.max() / np.maximum(counts, 1)))
+
+    def weighted_bce(actual, predicted):
+        losses = tf.keras.ops.binary_crossentropy(actual, predicted)
+        return tf.reduce_mean(losses * (1 + actual * (weights - 1)), axis=-1)
+
+    model.compile(optimizer="adam", loss=weighted_bce)
     folder = ROOT / "models"
     folder.mkdir(exist_ok=True)
     print(name, x_train.shape, x_val.shape, model.count_params(), flush=True)
@@ -33,9 +49,15 @@ def train(name, epochs, max_len):
                                              restore_best_weights=True)
         ])
     losses = history.history["val_loss"]
-    meta = dict(labels=LABELS, max_len=max_len, threshold=0.30,
+    meta = dict(labels=LABELS, attention_heads=4, synthetic_count=len(extra), max_len=max_len, threshold=0.30,
                 seconds=round(time.perf_counter() - start, 2),
                 best_epoch=losses.index(min(losses)) + 1, parameters=model.count_params())
+    val_probs = model.predict(x_val, batch_size=256, verbose=0)
+    thresholds = tune_thresholds(y_val, val_probs)
+    meta["thresholds"] = dict(zip(LABELS, map(float, thresholds)))
+    meta["positive_weights"] = dict(zip(LABELS, map(float, weights)))
+    # Save an inference checkpoint independent of the local loss function.
+    model = tf.keras.Model(model.inputs[0], model.outputs[0])
     model.save(folder / f"{name}.keras")
     (folder / f"{name}_tokenizer.json").write_text(tokenizer.to_json(), encoding="utf8")
     (folder / f"{name}_metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf8")

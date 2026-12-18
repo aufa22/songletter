@@ -1,0 +1,924 @@
+{
+  "summary": {
+    "total": 40,
+    "multilabel": 18,
+    "love_sadness": 6,
+    "bilstm_before": {
+      "micro_f1": 0.6666666666666666,
+      "macro_f1": 0.6630822690319258,
+      "precision": 0.6981132075471698,
+      "recall": 0.6379310344827587,
+      "exact_match": 0.425,
+      "hamming_loss": 0.115625,
+      "exact": 17,
+      "multi_exact": 8,
+      "hurt_exact": 0
+    },
+    "bilstm_after": {
+      "micro_f1": 0.7241379310344828,
+      "macro_f1": 0.6650451559934318,
+      "precision": 0.7241379310344828,
+      "recall": 0.7241379310344828,
+      "exact_match": 0.45,
+      "hamming_loss": 0.1,
+      "exact": 18,
+      "multi_exact": 9,
+      "hurt_exact": 4
+    },
+    "gru_before": {
+      "micro_f1": 0.7037037037037037,
+      "macro_f1": 0.6932407407407407,
+      "precision": 0.76,
+      "recall": 0.6551724137931034,
+      "exact_match": 0.45,
+      "hamming_loss": 0.1,
+      "exact": 18,
+      "multi_exact": 6,
+      "hurt_exact": 0
+    },
+    "gru_after": {
+      "micro_f1": 0.7272727272727273,
+      "macro_f1": 0.725253584135163,
+      "precision": 0.7692307692307693,
+      "recall": 0.6896551724137931,
+      "exact_match": 0.45,
+      "hamming_loss": 0.09375,
+      "exact": 18,
+      "multi_exact": 6,
+      "hurt_exact": 0
+    }
+  },
+  "examples": [
+    {
+      "text": "sayang banget sama istriku yang selalu sabar",
+      "translation": "Too bad for my patient wife.",
+      "expected": [
+        "love"
+      ],
+      "nearest_train_cosine": 0.4307,
+      "bilstm_before": [
+        "sadness",
+        "neutral"
+      ],
+      "bilstm_after": [
+        "sadness"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness",
+        "anger"
+      ]
+    },
+    {
+      "text": "aku masih jatuh cinta sama orang yang sama",
+      "translation": "I'm still in love with the same person.",
+      "expected": [
+        "love"
+      ],
+      "nearest_train_cosine": 0.5975,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "love"
+      ],
+      "gru_before": [
+        "love"
+      ],
+      "gru_after": [
+        "love"
+      ]
+    },
+    {
+      "text": "setiap dia manggil aku cantik aku langsung salting",
+      "translation": "Every time she calls me pretty, I blush.",
+      "expected": [
+        "love"
+      ],
+      "nearest_train_cosine": 0.3697,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "love"
+      ],
+      "gru_before": [
+        "love"
+      ],
+      "gru_after": [
+        "love"
+      ]
+    },
+    {
+      "text": "tadi pipiku merah karena dirayu gebetan",
+      "translation": "My cheeks were red from being wooed by a rabbit.",
+      "expected": [
+        "love"
+      ],
+      "nearest_train_cosine": 0.3566,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "neutral"
+      ],
+      "gru_before": [
+        "neutral"
+      ],
+      "gru_after": [
+        "neutral"
+      ]
+    },
+    {
+      "text": "aku mencintai dia dan dia tidak pernah mengkhianatiku",
+      "translation": "I loved him, and he never betrayed me.",
+      "expected": [
+        "love"
+      ],
+      "nearest_train_cosine": 0.7352,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "love"
+      ],
+      "gru_before": [
+        "love"
+      ],
+      "gru_after": [
+        "love"
+      ]
+    },
+    {
+      "text": "aku kehilangan sahabat terbaikku bulan lalu",
+      "translation": "I lost my best friend last month.",
+      "expected": [
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.4256,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "joy"
+      ],
+      "gru_before": [
+        "joy"
+      ],
+      "gru_after": [
+        "joy"
+      ]
+    },
+    {
+      "text": "aku nangis sendirian di kamar kos semalam",
+      "translation": "I cried alone in the boarding room last night.",
+      "expected": [
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.4512,
+      "bilstm_before": [
+        "sadness"
+      ],
+      "bilstm_after": [
+        "sadness"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "dia selingkuh dan aku merasa hancur",
+      "translation": "She cheated on me and I was devastated.",
+      "expected": [
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.724,
+      "bilstm_before": [
+        "anger",
+        "neutral"
+      ],
+      "bilstm_after": [
+        "sadness"
+      ],
+      "gru_before": [
+        "sadness",
+        "neutral"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "kangen banget suasana rumah sampai rasanya pengen nangis",
+      "translation": "I miss home so much I feel like crying.",
+      "expected": [
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.5678,
+      "bilstm_before": [
+        "sadness"
+      ],
+      "bilstm_after": [
+        "sadness"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "akhirnya lolos seleksi beasiswa juga",
+      "translation": "Finally passed the scholarship selection as well",
+      "expected": [
+        "joy"
+      ],
+      "nearest_train_cosine": 0.3203,
+      "bilstm_before": [
+        "joy"
+      ],
+      "bilstm_after": [
+        "joy"
+      ],
+      "gru_before": [
+        "joy"
+      ],
+      "gru_after": [
+        "joy",
+        "surprise"
+      ]
+    },
+    {
+      "text": "aku seneng banget bisa liburan bareng teman",
+      "translation": "I'm so happy to have a holiday with my friends.",
+      "expected": [
+        "joy"
+      ],
+      "nearest_train_cosine": 0.6691,
+      "bilstm_before": [
+        "joy"
+      ],
+      "bilstm_after": [
+        "joy"
+      ],
+      "gru_before": [
+        "joy"
+      ],
+      "gru_after": [
+        "joy"
+      ]
+    },
+    {
+      "text": "aku nggak sedih kok malah bahagia banget",
+      "translation": "I'm not sad. I'm happy.",
+      "expected": [
+        "joy"
+      ],
+      "nearest_train_cosine": 0.6833,
+      "bilstm_before": [
+        "sadness"
+      ],
+      "bilstm_after": [
+        "joy",
+        "sadness"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "aku marah karena hasil kerjaku diambil orang",
+      "translation": "I'm angry because my work was taken.",
+      "expected": [
+        "anger"
+      ],
+      "nearest_train_cosine": 0.5331,
+      "bilstm_before": [
+        "anger",
+        "neutral"
+      ],
+      "bilstm_after": [
+        "anger",
+        "neutral"
+      ],
+      "gru_before": [
+        "anger"
+      ],
+      "gru_after": [
+        "anger"
+      ]
+    },
+    {
+      "text": "kesal banget dia datang terlambat lagi",
+      "translation": "I'm so upset he came so late again.",
+      "expected": [
+        "anger"
+      ],
+      "nearest_train_cosine": 0.4956,
+      "bilstm_before": [
+        "sadness"
+      ],
+      "bilstm_after": [
+        "sadness"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "aku takut besok gak bisa jawab pertanyaan dosen",
+      "translation": "I'm afraid I can't answer the professor's question tomorrow.",
+      "expected": [
+        "fear"
+      ],
+      "nearest_train_cosine": 0.3553,
+      "bilstm_before": [
+        "fear",
+        "disgust"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "fear"
+      ],
+      "gru_before": [
+        "fear"
+      ],
+      "gru_after": [
+        "fear"
+      ]
+    },
+    {
+      "text": "aku panik dengar langkah kaki di belakangku",
+      "translation": "I panicked. I heard footsteps behind me.",
+      "expected": [
+        "fear"
+      ],
+      "nearest_train_cosine": 0.3044,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "surprise"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "aku jijik melihat kecoa di dalam gelasku",
+      "translation": "I'm disgusted to see a cockroach in my glass.",
+      "expected": [
+        "disgust"
+      ],
+      "nearest_train_cosine": 0.5556,
+      "bilstm_before": [
+        "sadness"
+      ],
+      "bilstm_after": [
+        "anger"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "anger",
+        "disgust"
+      ]
+    },
+    {
+      "text": "bau sampah itu bikin aku mual",
+      "translation": "The smell of shit makes me sick.",
+      "expected": [
+        "disgust"
+      ],
+      "nearest_train_cosine": 0.7671,
+      "bilstm_before": [
+        "anger",
+        "disgust"
+      ],
+      "bilstm_after": [
+        "anger",
+        "disgust"
+      ],
+      "gru_before": [
+        "anger",
+        "disgust"
+      ],
+      "gru_after": [
+        "anger",
+        "disgust"
+      ]
+    },
+    {
+      "text": "aku kaget ternyata dia sudah pindah ke luar negeri",
+      "translation": "I'm surprised he moved abroad.",
+      "expected": [
+        "surprise"
+      ],
+      "nearest_train_cosine": 0.5317,
+      "bilstm_before": [
+        "surprise"
+      ],
+      "bilstm_after": [
+        "surprise"
+      ],
+      "gru_before": [
+        "surprise"
+      ],
+      "gru_after": [
+        "surprise"
+      ]
+    },
+    {
+      "text": "nggak nyangka ternyata kita satu sekolah",
+      "translation": "Didn't think we were going to school together.",
+      "expected": [
+        "surprise"
+      ],
+      "nearest_train_cosine": 0.466,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "surprise",
+        "neutral"
+      ],
+      "gru_before": [
+        "surprise",
+        "neutral"
+      ],
+      "gru_after": [
+        "surprise",
+        "neutral"
+      ]
+    },
+    {
+      "text": "aku naik bus jam tujuh pagi",
+      "translation": "I got on the bus at seven in the morning.",
+      "expected": [
+        "neutral"
+      ],
+      "nearest_train_cosine": 0.4362,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "neutral"
+      ],
+      "gru_before": [
+        "neutral"
+      ],
+      "gru_after": [
+        "neutral"
+      ]
+    },
+    {
+      "text": "besok ada rapat di ruang sebelah",
+      "translation": "There's a meeting tomorrow in the next room.",
+      "expected": [
+        "neutral"
+      ],
+      "nearest_train_cosine": 0.3747,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "anger",
+        "neutral"
+      ],
+      "gru_before": [
+        "neutral"
+      ],
+      "gru_after": [
+        "neutral"
+      ]
+    },
+    {
+      "text": "aku masih sayang pacarku tapi dia mendua dan hatiku remuk",
+      "translation": "I still love my boyfriend but he's both and my heart is broken",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.8599,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "love"
+      ],
+      "gru_before": [
+        "love"
+      ],
+      "gru_after": [
+        "love"
+      ]
+    },
+    {
+      "text": "dia membohongiku berkali-kali dan aku sedih karena masih mencintainya",
+      "translation": "She lied to me so many times and I was sad that I still loved her.",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.3738,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "love"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "aku cinta istriku tapi rasanya sakit sekali setelah diselingkuhi",
+      "translation": "I love my wife, but it hurts so much after cheating.",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.531,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "love"
+      ],
+      "gru_before": [
+        "love"
+      ],
+      "gru_after": [
+        "love"
+      ]
+    },
+    {
+      "text": "aku menangis saat membaca pesan perpisahan dari orang yang kucintai",
+      "translation": "I cried when I read the farewell messages of my loved ones.",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.3342,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "love"
+      ],
+      "gru_before": [
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "aku sangat menyayanginya meski dia menghancurkan kepercayaanku",
+      "translation": "I loved him so much even though he broke my trust.",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.4876,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "love"
+      ],
+      "gru_before": [
+        "love"
+      ],
+      "gru_after": [
+        "love"
+      ]
+    },
+    {
+      "text": "aku patah hati ditinggal menikah padahal aku masih cinta",
+      "translation": "I'm heartbroken about being married when I still love.",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.6448,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "love"
+      ],
+      "gru_before": [
+        "fear"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "tadi aku salting dan bahagia banget waktu gebetanku mengajakku jalan",
+      "translation": "I was blushing and so happy when my baby asked me out.",
+      "expected": [
+        "love",
+        "joy"
+      ],
+      "nearest_train_cosine": 0.7097,
+      "bilstm_before": [
+        "joy"
+      ],
+      "bilstm_after": [
+        "joy",
+        "love"
+      ],
+      "gru_before": [
+        "joy"
+      ],
+      "gru_after": [
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "text": "senang banget bisa menghabiskan akhir pekan sama orang yang aku cintai",
+      "translation": "It's nice to spend the weekend with the one I love.",
+      "expected": [
+        "love",
+        "joy"
+      ],
+      "nearest_train_cosine": 0.4156,
+      "bilstm_before": [
+        "joy",
+        "love"
+      ],
+      "bilstm_after": [
+        "joy",
+        "love"
+      ],
+      "gru_before": [
+        "joy",
+        "love"
+      ],
+      "gru_after": [
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "text": "aku sayang dia dan bahagia akhirnya bisa bertemu lagi",
+      "translation": "I love him and I'm happy to finally meet him again.",
+      "expected": [
+        "love",
+        "joy"
+      ],
+      "nearest_train_cosine": 0.4283,
+      "bilstm_before": [
+        "joy",
+        "love"
+      ],
+      "bilstm_after": [
+        "joy",
+        "love"
+      ],
+      "gru_before": [
+        "joy",
+        "love"
+      ],
+      "gru_after": [
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "text": "aku cinta dia tapi aku marah karena dia terus mengatur hidupku",
+      "translation": "I love her, but I'm mad because she keeps running my life.",
+      "expected": [
+        "love",
+        "anger"
+      ],
+      "nearest_train_cosine": 0.3319,
+      "bilstm_before": [
+        "love"
+      ],
+      "bilstm_after": [
+        "love"
+      ],
+      "gru_before": [
+        "love"
+      ],
+      "gru_after": [
+        "love"
+      ]
+    },
+    {
+      "text": "sakit hati dan marah waktu tahu temanku menyebarkan rahasiaku",
+      "translation": "Heartache and anger when I found out my friend shared my secret.",
+      "expected": [
+        "anger",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.3522,
+      "bilstm_before": [
+        "neutral"
+      ],
+      "bilstm_after": [
+        "neutral"
+      ],
+      "gru_before": [
+        "anger",
+        "neutral"
+      ],
+      "gru_after": [
+        "anger",
+        "neutral"
+      ]
+    },
+    {
+      "text": "aku bahagia diterima kuliah tapi sedih harus pindah kota",
+      "translation": "I'm happy to be accepted to college but sad to have to move the city",
+      "expected": [
+        "joy",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.471,
+      "bilstm_before": [
+        "joy",
+        "sadness"
+      ],
+      "bilstm_after": [
+        "joy"
+      ],
+      "gru_before": [
+        "joy",
+        "sadness"
+      ],
+      "gru_after": [
+        "joy",
+        "sadness"
+      ]
+    },
+    {
+      "text": "senang melihat teman menikah tapi aku sedih teringat almarhum ibuku",
+      "translation": "It's nice to see a married friend but I'm sad to remember my late mother",
+      "expected": [
+        "joy",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.3746,
+      "bilstm_before": [
+        "joy",
+        "sadness"
+      ],
+      "bilstm_after": [
+        "joy"
+      ],
+      "gru_before": [
+        "joy",
+        "sadness"
+      ],
+      "gru_after": [
+        "sadness"
+      ]
+    },
+    {
+      "text": "aku senang dapat kerja tapi takut tidak mampu",
+      "translation": "I'm happy to get a job but I'm afraid I can't.",
+      "expected": [
+        "fear",
+        "joy"
+      ],
+      "nearest_train_cosine": 0.4953,
+      "bilstm_before": [
+        "joy",
+        "fear"
+      ],
+      "bilstm_after": [
+        "joy",
+        "fear"
+      ],
+      "gru_before": [
+        "joy"
+      ],
+      "gru_after": [
+        "joy"
+      ]
+    },
+    {
+      "text": "aku takut kehilangan orang yang kusayangi",
+      "translation": "I'm afraid of losing someone I care about.",
+      "expected": [
+        "fear",
+        "love"
+      ],
+      "nearest_train_cosine": 0.6317,
+      "bilstm_before": [
+        "fear"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "fear"
+      ],
+      "gru_before": [
+        "fear"
+      ],
+      "gru_after": [
+        "fear"
+      ]
+    },
+    {
+      "text": "aku terkejut sekaligus bahagia saat namaku diumumkan sebagai pemenang",
+      "translation": "I was surprised and happy when my name was announced winner.",
+      "expected": [
+        "joy",
+        "surprise"
+      ],
+      "nearest_train_cosine": 0.5055,
+      "bilstm_before": [
+        "joy",
+        "surprise"
+      ],
+      "bilstm_after": [
+        "joy"
+      ],
+      "gru_before": [
+        "joy",
+        "surprise"
+      ],
+      "gru_after": [
+        "joy",
+        "surprise"
+      ]
+    },
+    {
+      "text": "aku sedih dan takut harus menghadapi semuanya sendirian",
+      "translation": "I'm sad and afraid I have to face it all by myself.",
+      "expected": [
+        "fear",
+        "sadness"
+      ],
+      "nearest_train_cosine": 0.5829,
+      "bilstm_before": [
+        "sadness",
+        "fear"
+      ],
+      "bilstm_after": [
+        "sadness",
+        "fear"
+      ],
+      "gru_before": [
+        "sadness",
+        "fear"
+      ],
+      "gru_after": [
+        "sadness",
+        "fear"
+      ]
+    },
+    {
+      "text": "aku marah dan jijik saat melihat dia meludah ke makanan",
+      "translation": "I was angry and disgusted when I saw him spitting into the food.",
+      "expected": [
+        "anger",
+        "disgust"
+      ],
+      "nearest_train_cosine": 0.4878,
+      "bilstm_before": [
+        "anger",
+        "disgust"
+      ],
+      "bilstm_after": [
+        "anger",
+        "neutral"
+      ],
+      "gru_before": [
+        "anger"
+      ],
+      "gru_after": [
+        "anger"
+      ]
+    }
+  ]
+}

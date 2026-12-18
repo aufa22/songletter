@@ -90,3 +90,5 @@ header[data-testid="stHeader"]{display:none}
 .st-key-language [role="group"] input{text-align:right;padding-right:0}
 .st-key-desk [role="group"]:focus-within{outline:2px solid var(--rust)}
 .stApp .track:hover .artist b{color:#8e361d}
+
+.love{--tint:#eeb5c2;--bar:#a6385a}

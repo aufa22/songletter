@@ -7,6 +7,7 @@ from tensorflow.keras.preprocessing.text import tokenizer_from_json
 from src.preprocessing import prepare_texts
 from src.recommender import recommend
 
+from src.thresholds import select_emotions
 from src.copytext import COPY
 from src.covers import attach_covers
 from src.design import compose, result_card
@@ -17,7 +18,7 @@ ui = COPY[language]
 
 
 @st.cache_resource(show_spinner=False)
-def load_artifacts(choice):
+def load_artifacts(choice, modified):
     model_path = f"models/{choice}.keras"
     tokenizer_path = f"models/{choice}_tokenizer.json"
     metadata_path = f"models/{choice}_metadata.json"
@@ -31,7 +32,7 @@ def load_artifacts(choice):
     return model, tokenizer, meta
 
 @st.cache_resource(show_spinner=False)
-def load_translator():
+def load_translator(modified):
     from src.translation import IndonesianTranslator
 
     return IndonesianTranslator()
@@ -45,9 +46,7 @@ def predict(artifacts, text):
 
 
 def prepare_result(name, ranked, threshold):
-    emotions = [label for label, score in ranked if score >= threshold]
-    if not emotions and ranked:
-        emotions = [ranked[0][0]]
+    emotions = select_emotions(ranked, threshold)
     try:
         songs = recommend(emotions) if emotions else []
     except (OSError, UnicodeError):
@@ -56,7 +55,7 @@ def prepare_result(name, ranked, threshold):
     return name, ranked, emotions, songs, warning
 
 
-if submit or st.session_state.get("result_input") != (text_input, threshold):
+if submit or st.session_state.get("augmented_result_input") != (text_input, threshold):
     st.session_state.pop("results", None)
 
 if submit:
@@ -68,7 +67,8 @@ if submit:
     if language == "Indonesia":
         try:
             with st.spinner("Menerjemahkan curhatan..."):
-                model_text = load_translator().translate(model_text)
+                modified = os.stat("src/translation.py").st_mtime_ns
+                model_text = load_translator(modified).translate(model_text)
         except ValueError as exc:
             st.warning(str(exc))
             st.stop()
@@ -78,16 +78,26 @@ if submit:
         translation = model_text
 
     with st.spinner(ui["loading"]):
-        models = {name: load_artifacts(name.lower()) for name in ("BiLSTM", "GRU")}
+        models = {}
+        for name in ("BiLSTM", "GRU"):
+            path = f"models/{name.lower()}.keras"
+            modified = os.stat(path).st_mtime_ns if os.path.isfile(path) else None
+            models[name] = load_artifacts(name.lower(), modified)
         with ThreadPoolExecutor(max_workers=2) as pool:
             jobs = {name: pool.submit(predict, model, model_text)
                     for name, model in models.items() if model}
 
-    results = [prepare_result(name, jobs[name].result() if name in jobs else [], threshold)
-               for name in models]
+    results = []
+    for name, artifacts in models.items():
+        ranked = jobs[name].result() if name in jobs else []
+        level = threshold
+        if threshold == "auto":
+            metadata = artifacts[2] if artifacts else {}
+            level = metadata.get("thresholds", metadata.get("threshold", 0.30))
+        results.append(prepare_result(name, ranked, level))
     with st.spinner(ui["covers"]):
         attach_covers([song for _, _, _, songs, _ in results for song in songs])
-    st.session_state.result_input = (text_input, threshold)
+    st.session_state.augmented_result_input = (text_input, threshold)
     st.session_state.results = (translation, results)
 
 if "results" in st.session_state:
