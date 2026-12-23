@@ -22,7 +22,9 @@ def cover_url(track):
         _retry_at = monotonic() + (int(retry) if retry.isdecimal() else 60)
     response.raise_for_status()
     data = response.json()
-    url = data.get("thumbnail_url") or ""
+    if not isinstance(data, dict) or not isinstance(data.get("thumbnail_url"), str):
+        return ""
+    url = data["thumbnail_url"]
     parsed = urlsplit(url)
     host = parsed.hostname or ""
     if data.get("title") and parsed.scheme == "https" and (

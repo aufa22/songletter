@@ -1,0 +1,5210 @@
+{
+  "summary": {
+    "bilstm_attention": {
+      "requested": {
+        "micro_f1": 0.631578947368421,
+        "macro_f1": 0.21875,
+        "precision": 0.6,
+        "recall": 0.6666666666666666,
+        "exact_match": 0.2857142857142857,
+        "hamming_loss": 0.125,
+        "exact": 2,
+        "total": 7,
+        "seen": 1
+      },
+      "previous": {
+        "micro_f1": 0.9230769230769231,
+        "macro_f1": 0.35714285714285715,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "exact_match": 0.8,
+        "hamming_loss": 0.025,
+        "exact": 4,
+        "total": 5,
+        "seen": 0
+      },
+      "additional": {
+        "micro_f1": 0.8,
+        "macro_f1": 0.5987745098039216,
+        "precision": 0.782608695652174,
+        "recall": 0.8181818181818182,
+        "exact_match": 0.7,
+        "hamming_loss": 0.05625,
+        "exact": 14,
+        "total": 20,
+        "seen": 1,
+        "both_correct": 5
+      },
+      "context": {
+        "micro_f1": 0.7927927927927928,
+        "macro_f1": 0.7767164911941788,
+        "precision": 0.8301886792452831,
+        "recall": 0.7586206896551724,
+        "exact_match": 0.625,
+        "hamming_loss": 0.071875,
+        "exact": 25,
+        "total": 40,
+        "seen": 0
+      }
+    },
+    "bilstm_contrast": {
+      "requested": {
+        "micro_f1": 0.8421052631578947,
+        "macro_f1": 0.3988095238095238,
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "exact_match": 0.7142857142857143,
+        "hamming_loss": 0.05357142857142857,
+        "exact": 5,
+        "total": 7,
+        "seen": 1
+      },
+      "previous": {
+        "micro_f1": 1.0,
+        "macro_f1": 0.375,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0,
+        "hamming_loss": 0.0,
+        "exact": 5,
+        "total": 5,
+        "seen": 0
+      },
+      "additional": {
+        "micro_f1": 0.8888888888888888,
+        "macro_f1": 0.6464285714285714,
+        "precision": 0.8695652173913043,
+        "recall": 0.9090909090909091,
+        "exact_match": 0.85,
+        "hamming_loss": 0.03125,
+        "exact": 17,
+        "total": 20,
+        "seen": 1,
+        "both_correct": 8
+      },
+      "context": {
+        "micro_f1": 0.8035714285714286,
+        "macro_f1": 0.7578709705297727,
+        "precision": 0.8333333333333334,
+        "recall": 0.7758620689655172,
+        "exact_match": 0.625,
+        "hamming_loss": 0.06875,
+        "exact": 25,
+        "total": 40,
+        "seen": 0
+      }
+    },
+    "gru_attention": {
+      "requested": {
+        "micro_f1": 0.8421052631578947,
+        "macro_f1": 0.3988095238095238,
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "exact_match": 0.7142857142857143,
+        "hamming_loss": 0.05357142857142857,
+        "exact": 5,
+        "total": 7,
+        "seen": 1
+      },
+      "previous": {
+        "micro_f1": 0.7692307692307693,
+        "macro_f1": 0.29166666666666663,
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "exact_match": 0.6,
+        "hamming_loss": 0.075,
+        "exact": 3,
+        "total": 5,
+        "seen": 0
+      },
+      "additional": {
+        "micro_f1": 0.851063829787234,
+        "macro_f1": 0.6166666666666667,
+        "precision": 0.8,
+        "recall": 0.9090909090909091,
+        "exact_match": 0.75,
+        "hamming_loss": 0.04375,
+        "exact": 15,
+        "total": 20,
+        "seen": 1,
+        "both_correct": 5
+      },
+      "context": {
+        "micro_f1": 0.8347826086956521,
+        "macro_f1": 0.8168171866447729,
+        "precision": 0.8421052631578947,
+        "recall": 0.8275862068965517,
+        "exact_match": 0.675,
+        "hamming_loss": 0.059375,
+        "exact": 27,
+        "total": 40,
+        "seen": 0
+      }
+    },
+    "gru_contrast": {
+      "requested": {
+        "micro_f1": 0.9,
+        "macro_f1": 0.41666666666666663,
+        "precision": 0.8181818181818182,
+        "recall": 1.0,
+        "exact_match": 0.7142857142857143,
+        "hamming_loss": 0.03571428571428571,
+        "exact": 5,
+        "total": 7,
+        "seen": 1
+      },
+      "previous": {
+        "micro_f1": 1.0,
+        "macro_f1": 0.375,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact_match": 1.0,
+        "hamming_loss": 0.0,
+        "exact": 5,
+        "total": 5,
+        "seen": 0
+      },
+      "additional": {
+        "micro_f1": 0.8333333333333334,
+        "macro_f1": 0.6166666666666667,
+        "precision": 0.7692307692307693,
+        "recall": 0.9090909090909091,
+        "exact_match": 0.75,
+        "hamming_loss": 0.05,
+        "exact": 15,
+        "total": 20,
+        "seen": 1,
+        "both_correct": 5
+      },
+      "context": {
+        "micro_f1": 0.8,
+        "macro_f1": 0.7903080258116555,
+        "precision": 0.8070175438596491,
+        "recall": 0.7931034482758621,
+        "exact_match": 0.575,
+        "hamming_loss": 0.071875,
+        "exact": 23,
+        "total": 40,
+        "seen": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "text": "Aku mencintainya dan dia tidak pernah mengkhianatiku",
+      "expected": [
+        "love"
+      ],
+      "translation": "I loved her and she never betrayed me.",
+      "seen": true,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.08188363164663315,
+          "sadness": 0.5609946846961975,
+          "anger": 0.05115137994289398,
+          "fear": 0.1413293182849884,
+          "surprise": 0.013028616085648537,
+          "disgust": 0.00018249981803819537,
+          "neutral": 0.008884930051863194,
+          "love": 0.9830558896064758
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.027249187231063843,
+          "sadness": 0.24044977128505707,
+          "anger": 0.0035883018281310797,
+          "fear": 0.027112208306789398,
+          "surprise": 0.008447165600955486,
+          "disgust": 2.393441718595568e-05,
+          "neutral": 0.008874124847352505,
+          "love": 0.9858941435813904
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.04340745136141777,
+          "sadness": 0.36097452044487,
+          "anger": 0.07281830161809921,
+          "fear": 0.02233908511698246,
+          "surprise": 0.009308491833508015,
+          "disgust": 0.0025305813178420067,
+          "neutral": 0.014387142844498158,
+          "love": 0.9960593581199646
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.026194782927632332,
+          "sadness": 0.08579607307910919,
+          "anger": 0.012622812762856483,
+          "fear": 0.01770407147705555,
+          "surprise": 0.00254691019654274,
+          "disgust": 0.0005018399679102004,
+          "neutral": 0.030476918444037437,
+          "love": 0.9846075177192688
+        }
+      }
+    },
+    {
+      "text": "Aku mencintainya tetapi dia mengkhianatiku",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I loved her but she betrayed me",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.11904151737689972,
+          "sadness": 0.7087138891220093,
+          "anger": 0.0668109580874443,
+          "fear": 0.23739372193813324,
+          "surprise": 0.014646412804722786,
+          "disgust": 0.0005444269045256078,
+          "neutral": 0.007154354825615883,
+          "love": 0.9747319221496582
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.010775508359074593,
+          "sadness": 0.9653828144073486,
+          "anger": 0.003136523999273777,
+          "fear": 0.09909994155168533,
+          "surprise": 0.002121095545589924,
+          "disgust": 0.00012774091737810522,
+          "neutral": 0.00031266699079424143,
+          "love": 0.98740553855896
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.038207873702049255,
+          "sadness": 0.920395016670227,
+          "anger": 0.06231888011097908,
+          "fear": 0.025399452075362206,
+          "surprise": 0.003384743118658662,
+          "disgust": 0.01095693837851286,
+          "neutral": 0.005291576497256756,
+          "love": 0.9733706712722778
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.017303742468357086,
+          "sadness": 0.9602077007293701,
+          "anger": 0.014033290557563305,
+          "fear": 0.032729681581258774,
+          "surprise": 0.0018291252199560404,
+          "disgust": 0.002999684074893594,
+          "neutral": 0.0020257988944649696,
+          "love": 0.9907394051551819
+        }
+      }
+    },
+    {
+      "text": "Dia tidak pernah ada saat aku membutuhkannya",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "He was never there when I needed him.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03766366094350815,
+          "sadness": 0.015179537236690521,
+          "anger": 0.04622342810034752,
+          "fear": 0.000908244343008846,
+          "surprise": 0.18392637372016907,
+          "disgust": 0.0008255857974290848,
+          "neutral": 0.7810471653938293,
+          "love": 0.0023147091269493103
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.004471261519938707,
+          "sadness": 0.2305906116962433,
+          "anger": 0.019962197169661522,
+          "fear": 0.0032595819793641567,
+          "surprise": 0.13377559185028076,
+          "disgust": 0.0013525576796382666,
+          "neutral": 0.64727783203125,
+          "love": 0.004436624236404896
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.024560077115893364,
+          "sadness": 0.011551340110599995,
+          "anger": 0.07001607865095139,
+          "fear": 0.0022148771677166224,
+          "surprise": 0.1276250183582306,
+          "disgust": 0.002096789190545678,
+          "neutral": 0.882652759552002,
+          "love": 0.0036153914406895638
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.008604349568486214,
+          "sadness": 0.5326141119003296,
+          "anger": 0.12413249909877777,
+          "fear": 0.004158508498221636,
+          "surprise": 0.07376119494438171,
+          "disgust": 0.006873448844999075,
+          "neutral": 0.5708999633789062,
+          "love": 0.001046312041580677
+        }
+      }
+    },
+    {
+      "text": "Nilai ujianku kurang memuaskan",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "My test scores aren't good enough.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.7975777983665466,
+          "sadness": 0.6791777610778809,
+          "anger": 0.013439415022730827,
+          "fear": 0.0016620063688606024,
+          "surprise": 0.01788852922618389,
+          "disgust": 0.0017711935797706246,
+          "neutral": 0.010352382436394691,
+          "love": 0.0017929967725649476
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.8748251795768738,
+          "sadness": 0.5676257610321045,
+          "anger": 0.0031454896088689566,
+          "fear": 0.0003137832973152399,
+          "surprise": 0.005206484347581863,
+          "disgust": 0.0005467886221595109,
+          "neutral": 0.004624618217349052,
+          "love": 0.0034815510734915733
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.8536643385887146,
+          "sadness": 0.6587343811988831,
+          "anger": 0.004561512731015682,
+          "fear": 0.0008032823679968715,
+          "surprise": 0.012478052638471127,
+          "disgust": 0.00042275647865608335,
+          "neutral": 0.008011608384549618,
+          "love": 0.0006736579234711826
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.829805850982666,
+          "sadness": 0.5325173139572144,
+          "anger": 0.0041007972322404385,
+          "fear": 0.005879722535610199,
+          "surprise": 0.026682335883378983,
+          "disgust": 0.0015107652870938182,
+          "neutral": 0.005479985848069191,
+          "love": 0.003150687087327242
+        }
+      }
+    },
+    {
+      "text": "Aku senang lulus tapi sedih harus berpisah",
+      "expected": [
+        "joy",
+        "sadness"
+      ],
+      "translation": "I'm happy to graduate but sad to part",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.2457353174686432,
+          "sadness": 0.9665759801864624,
+          "anger": 0.016712265089154243,
+          "fear": 0.0053632804192602634,
+          "surprise": 0.01595534197986126,
+          "disgust": 0.011383580043911934,
+          "neutral": 0.010561293922364712,
+          "love": 0.0011761154746636748
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.5756170749664307,
+          "sadness": 0.8769010901451111,
+          "anger": 0.022464487701654434,
+          "fear": 0.009977642446756363,
+          "surprise": 0.014120282605290413,
+          "disgust": 0.008987362496554852,
+          "neutral": 0.01562693901360035,
+          "love": 0.019537877291440964
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.8008842468261719,
+          "sadness": 0.9642289876937866,
+          "anger": 0.006260411348193884,
+          "fear": 0.0023968617897480726,
+          "surprise": 0.006827355828136206,
+          "disgust": 0.002467431128025055,
+          "neutral": 0.0023522456176579,
+          "love": 0.0027248093392699957
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.8013179302215576,
+          "sadness": 0.877114474773407,
+          "anger": 0.005657916888594627,
+          "fear": 0.017160063609480858,
+          "surprise": 0.0184621699154377,
+          "disgust": 0.00397323165088892,
+          "neutral": 0.002689559943974018,
+          "love": 0.005366676952689886
+        }
+      }
+    },
+    {
+      "text": "Aku salting banget habis digombalin",
+      "expected": [
+        "love"
+      ],
+      "translation": "I was blushing after being seduced.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.1401112973690033,
+          "sadness": 0.003756496589630842,
+          "anger": 0.0020812966395169497,
+          "fear": 0.0020957267843186855,
+          "surprise": 0.03706919401884079,
+          "disgust": 6.534347448905464e-06,
+          "neutral": 0.033230070024728775,
+          "love": 0.9430303573608398
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.028518639504909515,
+          "sadness": 0.003032911568880081,
+          "anger": 0.0018414653604850173,
+          "fear": 0.004699591547250748,
+          "surprise": 0.015891440212726593,
+          "disgust": 2.173258508264553e-06,
+          "neutral": 0.048671577125787735,
+          "love": 0.9690253734588623
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.0962073877453804,
+          "sadness": 0.0026675346307456493,
+          "anger": 0.0049398005940020084,
+          "fear": 0.01508625503629446,
+          "surprise": 0.00832159910351038,
+          "disgust": 0.00011622694000834599,
+          "neutral": 0.006444530561566353,
+          "love": 0.9940868616104126
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.11816535890102386,
+          "sadness": 0.0163168553262949,
+          "anger": 0.014865115284919739,
+          "fear": 0.07085006684064865,
+          "surprise": 0.016584044322371483,
+          "disgust": 0.0013356501003727317,
+          "neutral": 0.01855522394180298,
+          "love": 0.9810381531715393
+        }
+      }
+    },
+    {
+      "text": "Aku tidak lagi merasa takut",
+      "expected": [
+        "neutral"
+      ],
+      "translation": "I'm no longer afraid",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.10820364207029343,
+          "sadness": 0.0917171761393547,
+          "anger": 0.30372533202171326,
+          "fear": 0.9009557962417603,
+          "surprise": 0.24493496119976044,
+          "disgust": 0.2555076777935028,
+          "neutral": 0.09492811560630798,
+          "love": 0.0592341311275959
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03660917654633522,
+          "sadness": 0.0024128833319991827,
+          "anger": 0.1102692037820816,
+          "fear": 0.10267378389835358,
+          "surprise": 0.29447025060653687,
+          "disgust": 0.011243709363043308,
+          "neutral": 0.64433354139328,
+          "love": 0.017037196084856987
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.016277940943837166,
+          "sadness": 0.12433723360300064,
+          "anger": 0.3760904371738434,
+          "fear": 0.389935702085495,
+          "surprise": 0.1782071739435196,
+          "disgust": 0.09744171053171158,
+          "neutral": 0.3335348069667816,
+          "love": 0.018549544736742973
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.008606357499957085,
+          "sadness": 0.030454318970441818,
+          "anger": 0.19898244738578796,
+          "fear": 0.0030103183817118406,
+          "surprise": 0.03906586393713951,
+          "disgust": 0.005796018987894058,
+          "neutral": 0.8283882141113281,
+          "love": 0.000516832631547004
+        }
+      }
+    },
+    {
+      "text": "aku mencintai suamiku, dia tidak pernah mengkhianatiku",
+      "expected": [
+        "love"
+      ],
+      "translation": "I loved my husband, he never betrayed me.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.09890919178724289,
+          "sadness": 0.6436089277267456,
+          "anger": 0.05114378780126572,
+          "fear": 0.16348706185817719,
+          "surprise": 0.013452962972223759,
+          "disgust": 0.0003210080321878195,
+          "neutral": 0.009220633655786514,
+          "love": 0.9739999175071716
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.03799041733145714,
+          "sadness": 0.09581300616264343,
+          "anger": 0.0008014761260710657,
+          "fear": 0.003865531412884593,
+          "surprise": 0.003079172456637025,
+          "disgust": 2.1761932202934986e-06,
+          "neutral": 0.004535756539553404,
+          "love": 0.9911331534385681
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.037419602274894714,
+          "sadness": 0.558366060256958,
+          "anger": 0.0974254310131073,
+          "fear": 0.032126352190971375,
+          "surprise": 0.014301889576017857,
+          "disgust": 0.004659024067223072,
+          "neutral": 0.02308075688779354,
+          "love": 0.9905076026916504
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.013673597015440464,
+          "sadness": 0.23062188923358917,
+          "anger": 0.010552781634032726,
+          "fear": 0.010440940037369728,
+          "surprise": 0.0010634373174980283,
+          "disgust": 0.00041064422111958265,
+          "neutral": 0.024062059819698334,
+          "love": 0.9814869165420532
+        }
+      }
+    },
+    {
+      "text": "aku mencintai suamiku, tapi dia tega mengkhianatiku",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I loved my husband, but he betrayed me.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.15372870862483978,
+          "sadness": 0.7286198735237122,
+          "anger": 0.06509485840797424,
+          "fear": 0.23934346437454224,
+          "surprise": 0.014667362906038761,
+          "disgust": 0.0007942314259707928,
+          "neutral": 0.007342139258980751,
+          "love": 0.9643599987030029
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.009124253876507282,
+          "sadness": 0.9809530377388,
+          "anger": 0.0013319674180820584,
+          "fear": 0.04123527556657791,
+          "surprise": 0.0007942718802951276,
+          "disgust": 3.936059511033818e-05,
+          "neutral": 8.229357626987621e-05,
+          "love": 0.9938432574272156
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.041139114648103714,
+          "sadness": 0.9083802700042725,
+          "anger": 0.08975870907306671,
+          "fear": 0.03408458083868027,
+          "surprise": 0.005819437559694052,
+          "disgust": 0.018492434173822403,
+          "neutral": 0.01209978386759758,
+          "love": 0.938816487789154
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.015099282376468182,
+          "sadness": 0.9719076752662659,
+          "anger": 0.01094354223459959,
+          "fear": 0.026247255504131317,
+          "surprise": 0.0013506285613402724,
+          "disgust": 0.002678971504792571,
+          "neutral": 0.0016478413017466664,
+          "love": 0.9885348081588745
+        }
+      }
+    },
+    {
+      "text": "hari ini nilai ujianku tidak memuaskan",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "Today my exam scores are not satisfying",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.19156895577907562,
+          "sadness": 0.8965832591056824,
+          "anger": 0.05974550172686577,
+          "fear": 0.0009870304493233562,
+          "surprise": 0.034459616988897324,
+          "disgust": 0.004781079478561878,
+          "neutral": 0.059029482305049896,
+          "love": 0.00014401867520064116
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.13063129782676697,
+          "sadness": 0.9803358912467957,
+          "anger": 0.026682008057832718,
+          "fear": 0.0002345612592762336,
+          "surprise": 0.0063171363435685635,
+          "disgust": 0.002534636063501239,
+          "neutral": 0.019662966951727867,
+          "love": 7.752227975288406e-05
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.40715304017066956,
+          "sadness": 0.4186802804470062,
+          "anger": 0.015404694713652134,
+          "fear": 0.0008616523118689656,
+          "surprise": 0.07647648453712463,
+          "disgust": 0.0009129176614806056,
+          "neutral": 0.08476746827363968,
+          "love": 0.00026349269319325686
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.06473429501056671,
+          "sadness": 0.9351964592933655,
+          "anger": 0.023296067491173744,
+          "fear": 0.01264383364468813,
+          "surprise": 0.1267796903848648,
+          "disgust": 0.007665634620934725,
+          "neutral": 0.04058206453919411,
+          "love": 0.0004902031505480409
+        }
+      }
+    },
+    {
+      "text": "hari ini nilai ujianku kurang memuaskan",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "Today my test scores are not satisfying.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.09903788566589355,
+          "sadness": 0.9561854600906372,
+          "anger": 0.04893680661916733,
+          "fear": 0.0016190223395824432,
+          "surprise": 0.027027450501918793,
+          "disgust": 0.008407192304730415,
+          "neutral": 0.038195203989744186,
+          "love": 0.0001785727363312617
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.061350010335445404,
+          "sadness": 0.9933844208717346,
+          "anger": 0.015212398953735828,
+          "fear": 0.0002714688889682293,
+          "surprise": 0.003459816100075841,
+          "disgust": 0.002451641019433737,
+          "neutral": 0.01088738813996315,
+          "love": 9.931929525919259e-05
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.04639783501625061,
+          "sadness": 0.9842724800109863,
+          "anger": 0.013821830973029137,
+          "fear": 0.0055529167875647545,
+          "surprise": 0.046377334743738174,
+          "disgust": 0.0036807155702263117,
+          "neutral": 0.04753698408603668,
+          "love": 0.0002263104688609019
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.049387749284505844,
+          "sadness": 0.951905369758606,
+          "anger": 0.01605946198105812,
+          "fear": 0.012323079630732536,
+          "surprise": 0.06406550854444504,
+          "disgust": 0.005624151788651943,
+          "neutral": 0.03567439317703247,
+          "love": 0.0005846538697369397
+        }
+      }
+    },
+    {
+      "text": "hari ini nilai ujianku memuaskan",
+      "expected": [
+        "joy"
+      ],
+      "translation": "Today my test scores are satisfying",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.8802279233932495,
+          "sadness": 0.4111591875553131,
+          "anger": 0.002408940577879548,
+          "fear": 0.0008990026544779539,
+          "surprise": 0.02166461944580078,
+          "disgust": 0.00031968962866812944,
+          "neutral": 0.0035809543915092945,
+          "love": 0.006856231950223446
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9382175803184509,
+          "sadness": 0.24119475483894348,
+          "anger": 0.0007016264135017991,
+          "fear": 7.511054718634114e-05,
+          "surprise": 0.0026609969791024923,
+          "disgust": 6.782041600672528e-05,
+          "neutral": 0.0020829930435866117,
+          "love": 0.007242224179208279
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9878796339035034,
+          "sadness": 0.16117392480373383,
+          "anger": 0.00028569382266141474,
+          "fear": 0.0006416308460757136,
+          "surprise": 0.008469401858747005,
+          "disgust": 5.743276415159926e-05,
+          "neutral": 0.00032243860187008977,
+          "love": 0.002353833056986332
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9792249202728271,
+          "sadness": 0.16013377904891968,
+          "anger": 0.0005912553751841187,
+          "fear": 0.0036951452493667603,
+          "surprise": 0.009641638956964016,
+          "disgust": 0.0003309736493974924,
+          "neutral": 0.0005871676257811487,
+          "love": 0.005711514037102461
+        }
+      }
+    },
+    {
+      "text": "Aku takut naik lift sendirian",
+      "expected": [
+        "fear"
+      ],
+      "translation": "I'm afraid to take the elevator alone.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.03833915665745735,
+          "sadness": 0.059981733560562134,
+          "anger": 0.1089756041765213,
+          "fear": 0.9820159077644348,
+          "surprise": 0.10124045610427856,
+          "disgust": 0.047598838806152344,
+          "neutral": 0.011945433914661407,
+          "love": 0.0779774934053421
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.030537640675902367,
+          "sadness": 0.050365149974823,
+          "anger": 0.06982789188623428,
+          "fear": 0.9915820956230164,
+          "surprise": 0.07464124262332916,
+          "disgust": 0.030987830832600594,
+          "neutral": 0.002988183405250311,
+          "love": 0.04841671511530876
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.04585549980401993,
+          "sadness": 0.044735878705978394,
+          "anger": 0.012505280785262585,
+          "fear": 0.9863095283508301,
+          "surprise": 0.05667705833911896,
+          "disgust": 0.01757771335542202,
+          "neutral": 0.05242922902107239,
+          "love": 0.10388205200433731
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.08475726842880249,
+          "sadness": 0.052727315574884415,
+          "anger": 0.01862945966422558,
+          "fear": 0.9831852316856384,
+          "surprise": 0.06853550672531128,
+          "disgust": 0.03858881816267967,
+          "neutral": 0.02506387047469616,
+          "love": 0.10636567324399948
+        }
+      }
+    },
+    {
+      "text": "Aku tidak takut naik lift sendirian",
+      "expected": [
+        "neutral"
+      ],
+      "translation": "I'm not afraid to take the elevator alone.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.07565219700336456,
+          "sadness": 0.07715804129838943,
+          "anger": 0.3330020308494568,
+          "fear": 0.021478241309523582,
+          "surprise": 0.16851381957530975,
+          "disgust": 0.018237123265862465,
+          "neutral": 0.6375187039375305,
+          "love": 0.008018581196665764
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.10388590395450592,
+          "sadness": 0.015260010957717896,
+          "anger": 0.14675188064575195,
+          "fear": 0.009001528844237328,
+          "surprise": 0.12042869627475739,
+          "disgust": 0.003035319969058037,
+          "neutral": 0.7855390906333923,
+          "love": 0.005483989603817463
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.019390873610973358,
+          "sadness": 0.13152368366718292,
+          "anger": 0.4129561185836792,
+          "fear": 0.005522380117326975,
+          "surprise": 0.04304501786828041,
+          "disgust": 0.01965959556400776,
+          "neutral": 0.6293937563896179,
+          "love": 0.0030705765821039677
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.04855813831090927,
+          "sadness": 0.1864447295665741,
+          "anger": 0.2390863597393036,
+          "fear": 0.014065820723772049,
+          "surprise": 0.0850861668586731,
+          "disgust": 0.020039338618516922,
+          "neutral": 0.6970849633216858,
+          "love": 0.005135954357683659
+        }
+      }
+    },
+    {
+      "text": "Aku sedih saat mendengar kabar itu",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I was sad when I heard the news.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.03411580249667168,
+          "sadness": 0.9896891713142395,
+          "anger": 0.012151018716394901,
+          "fear": 0.001184404594823718,
+          "surprise": 0.013045452535152435,
+          "disgust": 0.008436908014118671,
+          "neutral": 0.010938872583210468,
+          "love": 7.829692913219333e-05
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.011790066957473755,
+          "sadness": 0.9875678420066833,
+          "anger": 0.0054477183148264885,
+          "fear": 0.012635093182325363,
+          "surprise": 0.005908564664423466,
+          "disgust": 0.002292730612680316,
+          "neutral": 0.013270326890051365,
+          "love": 0.02900310419499874
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.01827826164662838,
+          "sadness": 0.9909454584121704,
+          "anger": 0.014322744682431221,
+          "fear": 0.011166081763803959,
+          "surprise": 0.07235725969076157,
+          "disgust": 0.013650022447109222,
+          "neutral": 0.015249288640916348,
+          "love": 0.0001371244725305587
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.02910175733268261,
+          "sadness": 0.9896584153175354,
+          "anger": 0.010194613598287106,
+          "fear": 0.03172553703188896,
+          "surprise": 0.06207359954714775,
+          "disgust": 0.011946937069296837,
+          "neutral": 0.0038685176987200975,
+          "love": 0.00040630673174746335
+        }
+      }
+    },
+    {
+      "text": "Aku sama sekali tidak sedih saat mendengar kabar itu",
+      "expected": [
+        "neutral"
+      ],
+      "translation": "I wasn't sad when I heard the news.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.026798684149980545,
+          "sadness": 0.9715969562530518,
+          "anger": 0.06133369728922844,
+          "fear": 0.001951548969373107,
+          "surprise": 0.028542568907141685,
+          "disgust": 0.0284483153373003,
+          "neutral": 0.03877803683280945,
+          "love": 0.00012174614676041529
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.029565000906586647,
+          "sadness": 0.9341990947723389,
+          "anger": 0.07767490297555923,
+          "fear": 0.013597708195447922,
+          "surprise": 0.04713848605751991,
+          "disgust": 0.029242804273962975,
+          "neutral": 0.12292341887950897,
+          "love": 0.004313258454203606
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.01172325387597084,
+          "sadness": 0.9027061462402344,
+          "anger": 0.17480416595935822,
+          "fear": 0.004855006467550993,
+          "surprise": 0.2071734070777893,
+          "disgust": 0.03330306336283684,
+          "neutral": 0.042786236852407455,
+          "love": 8.668898954056203e-05
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.030606746673583984,
+          "sadness": 0.8251774311065674,
+          "anger": 0.17760680615901947,
+          "fear": 0.013647087849676609,
+          "surprise": 0.3774077594280243,
+          "disgust": 0.055076368153095245,
+          "neutral": 0.05522141233086586,
+          "love": 0.0003449103678576648
+        }
+      }
+    },
+    {
+      "text": "Aku bahagia tinggal di sini",
+      "expected": [
+        "joy"
+      ],
+      "translation": "I'm happy living here",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.930537223815918,
+          "sadness": 0.019897768273949623,
+          "anger": 0.006314619444310665,
+          "fear": 0.00047808123053982854,
+          "surprise": 0.024049043655395508,
+          "disgust": 0.00023669912479817867,
+          "neutral": 0.02892972156405449,
+          "love": 0.011954487301409245
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9619595408439636,
+          "sadness": 0.005174689926207066,
+          "anger": 0.001837368356063962,
+          "fear": 7.937171176308766e-05,
+          "surprise": 0.011671513319015503,
+          "disgust": 4.659598562284373e-05,
+          "neutral": 0.018885094672441483,
+          "love": 0.010984597727656364
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9876936674118042,
+          "sadness": 0.00330217438749969,
+          "anger": 0.0006562970229424536,
+          "fear": 0.00022744010493624955,
+          "surprise": 0.010306713171303272,
+          "disgust": 5.1160564908059314e-05,
+          "neutral": 0.005008957348763943,
+          "love": 0.009231744334101677
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9827748537063599,
+          "sadness": 0.009113866835832596,
+          "anger": 0.003483149455860257,
+          "fear": 0.003492370480671525,
+          "surprise": 0.035185083746910095,
+          "disgust": 0.0008048670715652406,
+          "neutral": 0.009615970775485039,
+          "love": 0.019134677946567535
+        }
+      }
+    },
+    {
+      "text": "Aku tidak bahagia tinggal di sini",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I'm not happy living here",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.36831554770469666,
+          "sadness": 0.4705447554588318,
+          "anger": 0.12434536963701248,
+          "fear": 0.0012106592766940594,
+          "surprise": 0.05616581812500954,
+          "disgust": 0.003290778025984764,
+          "neutral": 0.19716133177280426,
+          "love": 0.00048527115723118186
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.1718188375234604,
+          "sadness": 0.8872033357620239,
+          "anger": 0.11436021327972412,
+          "fear": 0.0005893062916584313,
+          "surprise": 0.03161315619945526,
+          "disgust": 0.0052327960729599,
+          "neutral": 0.11234921962022781,
+          "love": 0.00016342790331691504
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03040337562561035,
+          "sadness": 0.5408918857574463,
+          "anger": 0.2714495062828064,
+          "fear": 0.00010621051478665322,
+          "surprise": 0.029739459976553917,
+          "disgust": 0.001010419800877571,
+          "neutral": 0.3688960373401642,
+          "love": 9.599782788427547e-05
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03577011078596115,
+          "sadness": 0.6149082779884338,
+          "anger": 0.12234357744455338,
+          "fear": 0.0032155942171812057,
+          "surprise": 0.13411378860473633,
+          "disgust": 0.003983525559306145,
+          "neutral": 0.3968793451786041,
+          "love": 0.0004992206231690943
+        }
+      }
+    },
+    {
+      "text": "Aku marah waktu dia membatalkan janji",
+      "expected": [
+        "anger"
+      ],
+      "translation": "I was angry when he canceled.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.016613908112049103,
+          "sadness": 0.03338075801730156,
+          "anger": 0.7969614267349243,
+          "fear": 0.0013425912475213408,
+          "surprise": 0.1714514195919037,
+          "disgust": 0.07565648853778839,
+          "neutral": 0.23861460387706757,
+          "love": 7.183039269875735e-05
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "anger",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.025731179863214493,
+          "sadness": 0.06929438561201096,
+          "anger": 0.6801443099975586,
+          "fear": 0.003036720212548971,
+          "surprise": 0.18498703837394714,
+          "disgust": 0.06609098613262177,
+          "neutral": 0.3281138241291046,
+          "love": 0.00021099891455378383
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.004271816927939653,
+          "sadness": 0.0075243134051561356,
+          "anger": 0.9227301478385925,
+          "fear": 0.0008666731300763786,
+          "surprise": 0.05201544240117073,
+          "disgust": 0.06203927844762802,
+          "neutral": 0.1676267385482788,
+          "love": 5.7226981880376115e-05
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.007790782488882542,
+          "sadness": 0.012903218157589436,
+          "anger": 0.8893179297447205,
+          "fear": 0.0007127236458472908,
+          "surprise": 0.11361059546470642,
+          "disgust": 0.28061461448669434,
+          "neutral": 0.0689806342124939,
+          "love": 9.619504453439731e-06
+        }
+      }
+    },
+    {
+      "text": "Aku nggak marah waktu dia membatalkan janji",
+      "expected": [
+        "neutral"
+      ],
+      "translation": "I wasn't angry when he canceled.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.014351450838148594,
+          "sadness": 0.028647350147366524,
+          "anger": 0.8650422096252441,
+          "fear": 0.002094172639772296,
+          "surprise": 0.22504135966300964,
+          "disgust": 0.19357354938983917,
+          "neutral": 0.1680200695991516,
+          "love": 9.80534969130531e-05
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.017817525193095207,
+          "sadness": 0.03464815020561218,
+          "anger": 0.7892735004425049,
+          "fear": 0.002066980581730604,
+          "surprise": 0.22060373425483704,
+          "disgust": 0.1232856810092926,
+          "neutral": 0.2318815290927887,
+          "love": 0.0001153282864834182
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.0026860178913921118,
+          "sadness": 0.007817773148417473,
+          "anger": 0.92584627866745,
+          "fear": 0.00048138396232388914,
+          "surprise": 0.10773667693138123,
+          "disgust": 0.042247455567121506,
+          "neutral": 0.13527528941631317,
+          "love": 1.433669967809692e-05
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.012229242362082005,
+          "sadness": 0.02035703882575035,
+          "anger": 0.836316704750061,
+          "fear": 0.0011156984837725759,
+          "surprise": 0.189891055226326,
+          "disgust": 0.11287897825241089,
+          "neutral": 0.17256565392017365,
+          "love": 3.713036858243868e-05
+        }
+      }
+    },
+    {
+      "text": "Aku masih mencintai istriku meski dia membohongiku",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I still love my wife even though she lied to me",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.15485185384750366,
+          "sadness": 0.6276168823242188,
+          "anger": 0.05998128652572632,
+          "fear": 0.13830964267253876,
+          "surprise": 0.020498527213931084,
+          "disgust": 0.000618445104919374,
+          "neutral": 0.008582058362662792,
+          "love": 0.9770715236663818
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.012532610446214676,
+          "sadness": 0.9308337569236755,
+          "anger": 0.0015354217030107975,
+          "fear": 0.015353276394307613,
+          "surprise": 0.0014357806649059057,
+          "disgust": 2.2395544874598272e-05,
+          "neutral": 0.00018366084259469062,
+          "love": 0.9977132081985474
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.06368870288133621,
+          "sadness": 0.7125118374824524,
+          "anger": 0.07660410553216934,
+          "fear": 0.0393068753182888,
+          "surprise": 0.009538532234728336,
+          "disgust": 0.008014028891921043,
+          "neutral": 0.016715727746486664,
+          "love": 0.9838478565216064
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.04330941289663315,
+          "sadness": 0.909908652305603,
+          "anger": 0.027114223688840866,
+          "fear": 0.017431030049920082,
+          "surprise": 0.0031239569652825594,
+          "disgust": 0.004538297187536955,
+          "neutral": 0.00857427716255188,
+          "love": 0.9831238389015198
+        }
+      }
+    },
+    {
+      "text": "Aku masih mencintai istriku dan dia tidak pernah membohongiku",
+      "expected": [
+        "love"
+      ],
+      "translation": "I still love my wife and she never lied to me.",
+      "seen": true,
+      "bilstm_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.07998842746019363,
+          "sadness": 0.44708147644996643,
+          "anger": 0.042473386973142624,
+          "fear": 0.0842922106385231,
+          "surprise": 0.016069553792476654,
+          "disgust": 0.000133788344101049,
+          "neutral": 0.00975892785936594,
+          "love": 0.9872264862060547
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.008262881077826023,
+          "sadness": 0.06072450056672096,
+          "anger": 0.0006977881421335042,
+          "fear": 0.0046242885291576385,
+          "surprise": 0.004388665780425072,
+          "disgust": 8.636024517727492e-07,
+          "neutral": 0.00482985470443964,
+          "love": 0.9962254166603088
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.038835372775793076,
+          "sadness": 0.274689644575119,
+          "anger": 0.05780167505145073,
+          "fear": 0.012846537865698338,
+          "surprise": 0.0072555760852992535,
+          "disgust": 0.0016657989472150803,
+          "neutral": 0.012533335015177727,
+          "love": 0.9972282648086548
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.018459122627973557,
+          "sadness": 0.14550960063934326,
+          "anger": 0.008174646645784378,
+          "fear": 0.001580533804371953,
+          "surprise": 0.0011481181718409061,
+          "disgust": 0.00019240278925281018,
+          "neutral": 0.01819797232747078,
+          "love": 0.9923842549324036
+        }
+      }
+    },
+    {
+      "text": "Aku senang karena ayah selalu mendukung pilihanku",
+      "expected": [
+        "joy"
+      ],
+      "translation": "I'm glad that you've always supported my choices.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9829874038696289,
+          "sadness": 0.03886249661445618,
+          "anger": 0.009667262434959412,
+          "fear": 0.00018101991736330092,
+          "surprise": 0.009359660558402538,
+          "disgust": 0.00019219629757571965,
+          "neutral": 0.006332281045615673,
+          "love": 0.0015655409079045057
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9958358407020569,
+          "sadness": 0.00027584604686126113,
+          "anger": 0.0006209448911249638,
+          "fear": 1.06062761915382e-05,
+          "surprise": 0.006686768960207701,
+          "disgust": 8.447223081020638e-06,
+          "neutral": 0.002545510185882449,
+          "love": 0.005583466496318579
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9784892797470093,
+          "sadness": 0.00941848661750555,
+          "anger": 0.004034167155623436,
+          "fear": 0.0006432424997910857,
+          "surprise": 0.02446741797029972,
+          "disgust": 0.0003014075628016144,
+          "neutral": 0.01361346896737814,
+          "love": 0.010595621541142464
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.980629563331604,
+          "sadness": 0.004887981340289116,
+          "anger": 0.004208801314234734,
+          "fear": 0.0015969147207215428,
+          "surprise": 0.05475204810500145,
+          "disgust": 0.0005735147278755903,
+          "neutral": 0.016948411241173744,
+          "love": 0.008914830163121223
+        }
+      }
+    },
+    {
+      "text": "Aku kecewa karena ayah tidak pernah mendukung pilihanku",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I'm disappointed that you never supported my choices.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.043318405747413635,
+          "sadness": 0.9584683775901794,
+          "anger": 0.08381982892751694,
+          "fear": 0.005231039132922888,
+          "surprise": 0.03413994982838631,
+          "disgust": 0.04736212268471718,
+          "neutral": 0.04005175828933716,
+          "love": 0.00044163913116790354
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.05207367241382599,
+          "sadness": 0.9838794469833374,
+          "anger": 0.025757718831300735,
+          "fear": 0.01968575455248356,
+          "surprise": 0.016120750457048416,
+          "disgust": 0.016265911981463432,
+          "neutral": 0.020214587450027466,
+          "love": 0.012861760333180428
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.012492185458540916,
+          "sadness": 0.9814063906669617,
+          "anger": 0.12370096147060394,
+          "fear": 0.0026404617819935083,
+          "surprise": 0.026005303487181664,
+          "disgust": 0.028376290574669838,
+          "neutral": 0.03450721129775047,
+          "love": 0.0002064232248812914
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.01406128704547882,
+          "sadness": 0.9565700888633728,
+          "anger": 0.03850118815898895,
+          "fear": 0.013936667703092098,
+          "surprise": 0.04021159186959267,
+          "disgust": 0.01581769436597824,
+          "neutral": 0.06953388452529907,
+          "love": 0.001033129869028926
+        }
+      }
+    },
+    {
+      "text": "Aku masih takut pada suara petir",
+      "expected": [
+        "fear"
+      ],
+      "translation": "I'm still afraid of thunder.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.03945382311940193,
+          "sadness": 0.08640070259571075,
+          "anger": 0.08003508299589157,
+          "fear": 0.9745365977287292,
+          "surprise": 0.07317645102739334,
+          "disgust": 0.02069646678864956,
+          "neutral": 0.007927419617772102,
+          "love": 0.17623335123062134
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.006860694848001003,
+          "sadness": 0.04291578382253647,
+          "anger": 0.0486098974943161,
+          "fear": 0.9925572872161865,
+          "surprise": 0.058257363736629486,
+          "disgust": 0.016932182013988495,
+          "neutral": 0.0022303289733827114,
+          "love": 0.03933468461036682
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.020673757418990135,
+          "sadness": 0.06408033519983292,
+          "anger": 0.007942275144159794,
+          "fear": 0.9940760731697083,
+          "surprise": 0.0537678487598896,
+          "disgust": 0.011263957247138023,
+          "neutral": 0.013542265631258488,
+          "love": 0.11303549259901047
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.03085308149456978,
+          "sadness": 0.10250241309404373,
+          "anger": 0.018250655382871628,
+          "fear": 0.9858793616294861,
+          "surprise": 0.06054036691784859,
+          "disgust": 0.03614317625761032,
+          "neutral": 0.007539590820670128,
+          "love": 0.14797380566596985
+        }
+      }
+    },
+    {
+      "text": "Aku sudah tidak takut lagi pada suara petir",
+      "expected": [
+        "neutral"
+      ],
+      "translation": "I'm not afraid of thunder anymore.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "anger",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.0716925859451294,
+          "sadness": 0.2974829375743866,
+          "anger": 0.523008406162262,
+          "fear": 0.10190925002098083,
+          "surprise": 0.13842016458511353,
+          "disgust": 0.09033031761646271,
+          "neutral": 0.42846059799194336,
+          "love": 0.01929343305528164
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.033000510185956955,
+          "sadness": 0.0837661400437355,
+          "anger": 0.30601248145103455,
+          "fear": 0.02506701834499836,
+          "surprise": 0.1892150193452835,
+          "disgust": 0.030419789254665375,
+          "neutral": 0.6060593724250793,
+          "love": 0.004258170258253813
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "anger",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.005416457075625658,
+          "sadness": 0.262600839138031,
+          "anger": 0.5853304862976074,
+          "fear": 0.009489418938755989,
+          "surprise": 0.022305205464363098,
+          "disgust": 0.07269133627414703,
+          "neutral": 0.2767360508441925,
+          "love": 0.0019231910118833184
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.010073771700263023,
+          "sadness": 0.07847440987825394,
+          "anger": 0.313385546207428,
+          "fear": 0.006635975558310747,
+          "surprise": 0.05422293394804001,
+          "disgust": 0.02791423164308071,
+          "neutral": 0.7033124566078186,
+          "love": 0.0009046794730238616
+        }
+      }
+    },
+    {
+      "text": "Aku puas dengan hasil kerja kelompok kami",
+      "expected": [
+        "joy"
+      ],
+      "translation": "I'm satisfied with our group's work.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9209077954292297,
+          "sadness": 0.07827046513557434,
+          "anger": 0.006007235497236252,
+          "fear": 0.00014834768080618232,
+          "surprise": 0.0069593628868460655,
+          "disgust": 9.238562051905319e-05,
+          "neutral": 0.023229757323861122,
+          "love": 0.0010362891480326653
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9590134024620056,
+          "sadness": 0.048115238547325134,
+          "anger": 0.004044612869620323,
+          "fear": 4.278571577742696e-05,
+          "surprise": 0.010196090675890446,
+          "disgust": 0.00012589115067385137,
+          "neutral": 0.01656806655228138,
+          "love": 0.0005954927764832973
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9851405024528503,
+          "sadness": 0.011602082289755344,
+          "anger": 0.0013612947659566998,
+          "fear": 0.00013332872185856104,
+          "surprise": 0.008437646552920341,
+          "disgust": 6.583488720934838e-05,
+          "neutral": 0.008694510906934738,
+          "love": 0.0012527786893770099
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9611591696739197,
+          "sadness": 0.0200272835791111,
+          "anger": 0.005164752714335918,
+          "fear": 0.002591397613286972,
+          "surprise": 0.04208878055214882,
+          "disgust": 0.0008135940879583359,
+          "neutral": 0.021499961614608765,
+          "love": 0.006953749340027571
+        }
+      }
+    },
+    {
+      "text": "Aku kurang puas dengan hasil kerja kelompok kami",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I'm not satisfied with our group's work.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.15046176314353943,
+          "sadness": 0.8398375511169434,
+          "anger": 0.1551455855369568,
+          "fear": 0.0011618766002357006,
+          "surprise": 0.02480744570493698,
+          "disgust": 0.005156243685632944,
+          "neutral": 0.11468572169542313,
+          "love": 0.00014752430433873087
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.10836761444807053,
+          "sadness": 0.9363700151443481,
+          "anger": 0.13104820251464844,
+          "fear": 0.0002376901393290609,
+          "surprise": 0.019045691937208176,
+          "disgust": 0.004868592135608196,
+          "neutral": 0.08207645267248154,
+          "love": 4.332307798904367e-05
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03594661504030228,
+          "sadness": 0.7574953436851501,
+          "anger": 0.25196248292922974,
+          "fear": 0.0001753530086716637,
+          "surprise": 0.033782538026571274,
+          "disgust": 0.0014220676384866238,
+          "neutral": 0.2507437467575073,
+          "love": 6.667085835942999e-05
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.027155596762895584,
+          "sadness": 0.5669228434562683,
+          "anger": 0.12226424366235733,
+          "fear": 0.0023860083892941475,
+          "surprise": 0.15446144342422485,
+          "disgust": 0.003259279765188694,
+          "neutral": 0.4116378426551819,
+          "love": 0.00031309601035900414
+        }
+      }
+    },
+    {
+      "text": "Aku senang pindah rumah tapi sedih meninggalkan tetangga",
+      "expected": [
+        "joy",
+        "sadness"
+      ],
+      "translation": "I'm happy to move but sad to leave the neighbors",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.3011987507343292,
+          "sadness": 0.963391900062561,
+          "anger": 0.014903641305863857,
+          "fear": 0.0013431539991870522,
+          "surprise": 0.009229236282408237,
+          "disgust": 0.0048519521951675415,
+          "neutral": 0.008345364592969418,
+          "love": 0.00020835913892369717
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.6341491341590881,
+          "sadness": 0.8309821486473083,
+          "anger": 0.03024372085928917,
+          "fear": 0.002677519340068102,
+          "surprise": 0.01206603180617094,
+          "disgust": 0.007165549788624048,
+          "neutral": 0.01765330880880356,
+          "love": 0.002266014227643609
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.8189941644668579,
+          "sadness": 0.9468182325363159,
+          "anger": 0.011078597977757454,
+          "fear": 0.000829310913104564,
+          "surprise": 0.004848562180995941,
+          "disgust": 0.001800574827939272,
+          "neutral": 0.004885242320597172,
+          "love": 0.001365921227261424
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.7554987072944641,
+          "sadness": 0.8796666264533997,
+          "anger": 0.007843547500669956,
+          "fear": 0.011171864345669746,
+          "surprise": 0.020230097696185112,
+          "disgust": 0.0043969531543552876,
+          "neutral": 0.004603755660355091,
+          "love": 0.0033920439891517162
+        }
+      }
+    },
+    {
+      "text": "Aku senang pindah rumah dan tidak sedih meninggalkan tetangga",
+      "expected": [
+        "joy"
+      ],
+      "translation": "I'm happy to move and not sad to leave the neighbors",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.48727935552597046,
+          "sadness": 0.673626184463501,
+          "anger": 0.04987530782818794,
+          "fear": 0.000953292881604284,
+          "surprise": 0.015824653208255768,
+          "disgust": 0.0015470919897779822,
+          "neutral": 0.05758264660835266,
+          "love": 0.00041153235360980034
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.798733651638031,
+          "sadness": 0.20195910334587097,
+          "anger": 0.053519804030656815,
+          "fear": 0.00039226876106113195,
+          "surprise": 0.026200219988822937,
+          "disgust": 0.0014842904638499022,
+          "neutral": 0.07979116588830948,
+          "love": 0.00041229440830647945
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9524348378181458,
+          "sadness": 0.018360581248998642,
+          "anger": 0.060368992388248444,
+          "fear": 0.0003267695428803563,
+          "surprise": 0.022348569706082344,
+          "disgust": 0.000853540375828743,
+          "neutral": 0.057240527123212814,
+          "love": 0.0032324930652976036
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9320815205574036,
+          "sadness": 0.020053137093782425,
+          "anger": 0.032050538808107376,
+          "fear": 0.002759390976279974,
+          "surprise": 0.09129273891448975,
+          "disgust": 0.0026680349837988615,
+          "neutral": 0.0592765212059021,
+          "love": 0.007205601315945387
+        }
+      }
+    },
+    {
+      "text": "Aku sedih karena tidak pernah diajak bermain",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I'm sad because I never got invited to play.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.01973014883697033,
+          "sadness": 0.988354504108429,
+          "anger": 0.029083309695124626,
+          "fear": 0.002681001788005233,
+          "surprise": 0.009957869537174702,
+          "disgust": 0.01795693300664425,
+          "neutral": 0.012640762142837048,
+          "love": 0.0001349823724012822
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.0191903505474329,
+          "sadness": 0.9944101572036743,
+          "anger": 0.017041850835084915,
+          "fear": 0.006864858325570822,
+          "surprise": 0.005587157793343067,
+          "disgust": 0.01001543179154396,
+          "neutral": 0.010437052696943283,
+          "love": 0.002668477362021804
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.006392963230609894,
+          "sadness": 0.9918885827064514,
+          "anger": 0.06174642592668533,
+          "fear": 0.0010982403764501214,
+          "surprise": 0.014822009019553661,
+          "disgust": 0.010919861495494843,
+          "neutral": 0.028441455215215683,
+          "love": 5.8786194131243974e-05
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.01099188532680273,
+          "sadness": 0.9711968898773193,
+          "anger": 0.02512374147772789,
+          "fear": 0.01019319798797369,
+          "surprise": 0.027294926345348358,
+          "disgust": 0.009788588620722294,
+          "neutral": 0.0547834187746048,
+          "love": 0.00042350293369963765
+        }
+      }
+    },
+    {
+      "text": "Aku tidak sedih karena akhirnya diajak bermain dan aku senang",
+      "expected": [
+        "joy"
+      ],
+      "translation": "I'm not sad because I ended up being invited and I'm happy",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.2575909197330475,
+          "sadness": 0.9166780114173889,
+          "anger": 0.062200259417295456,
+          "fear": 0.0060381339862942696,
+          "surprise": 0.028409549966454506,
+          "disgust": 0.010473297908902168,
+          "neutral": 0.028350619599223137,
+          "love": 0.0012158903991803527
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.7665486335754395,
+          "sadness": 0.26038888096809387,
+          "anger": 0.04688522219657898,
+          "fear": 0.0009836179669946432,
+          "surprise": 0.07387015968561172,
+          "disgust": 0.0047150286845862865,
+          "neutral": 0.06212026625871658,
+          "love": 0.0014537082752212882
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.8232285976409912,
+          "sadness": 0.3744909167289734,
+          "anger": 0.3018329441547394,
+          "fear": 0.01220872811973095,
+          "surprise": 0.037923067808151245,
+          "disgust": 0.027935722842812538,
+          "neutral": 0.019092459231615067,
+          "love": 0.07215050607919693
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9010201692581177,
+          "sadness": 0.09550122171640396,
+          "anger": 0.0696459710597992,
+          "fear": 0.011923273093998432,
+          "surprise": 0.07376197725534439,
+          "disgust": 0.0097068902105093,
+          "neutral": 0.05096030980348587,
+          "love": 0.026294367387890816
+        }
+      }
+    },
+    {
+      "text": "sayang banget sama istriku yang selalu sabar",
+      "expected": [
+        "love"
+      ],
+      "translation": "Too bad for my patient wife.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.09338779002428055,
+          "sadness": 0.7678597569465637,
+          "anger": 0.26990655064582825,
+          "fear": 0.0732768103480339,
+          "surprise": 0.1331566572189331,
+          "disgust": 0.11556370556354523,
+          "neutral": 0.20902909338474274,
+          "love": 0.016828911378979683
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.13011913001537323,
+          "sadness": 0.35664376616477966,
+          "anger": 0.053251661360263824,
+          "fear": 0.035988178104162216,
+          "surprise": 0.09051864594221115,
+          "disgust": 0.009866634383797646,
+          "neutral": 0.3779750466346741,
+          "love": 0.08710084110498428
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.08426292985677719,
+          "sadness": 0.7441280484199524,
+          "anger": 0.276506245136261,
+          "fear": 0.1854841411113739,
+          "surprise": 0.06193433329463005,
+          "disgust": 0.1582476943731308,
+          "neutral": 0.16184461116790771,
+          "love": 0.16783277690410614
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.07622621208429337,
+          "sadness": 0.7552343010902405,
+          "anger": 0.1549658328294754,
+          "fear": 0.07894361019134521,
+          "surprise": 0.06367400288581848,
+          "disgust": 0.10578601062297821,
+          "neutral": 0.20950594544410706,
+          "love": 0.04996834322810173
+        }
+      }
+    },
+    {
+      "text": "aku masih jatuh cinta sama orang yang sama",
+      "expected": [
+        "love"
+      ],
+      "translation": "I'm still in love with the same person.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.15486177802085876,
+          "sadness": 0.023561732843518257,
+          "anger": 0.01667928323149681,
+          "fear": 0.01590682566165924,
+          "surprise": 0.05135374516248703,
+          "disgust": 9.589023829903454e-05,
+          "neutral": 0.056630540639162064,
+          "love": 0.9454547166824341
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.049578484147787094,
+          "sadness": 0.0018820302793756127,
+          "anger": 0.0029778380412608385,
+          "fear": 0.004232948180288076,
+          "surprise": 0.03218541294336319,
+          "disgust": 4.833554157812614e-06,
+          "neutral": 0.07652492076158524,
+          "love": 0.9582671523094177
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.07802005112171173,
+          "sadness": 0.03436213359236717,
+          "anger": 0.02377505972981453,
+          "fear": 0.006927378475666046,
+          "surprise": 0.014183763414621353,
+          "disgust": 0.000613477430306375,
+          "neutral": 0.01748122088611126,
+          "love": 0.9926361441612244
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.10249382257461548,
+          "sadness": 0.020944299176335335,
+          "anger": 0.015566504560410976,
+          "fear": 0.004383320454508066,
+          "surprise": 0.011967882513999939,
+          "disgust": 0.0007307764608412981,
+          "neutral": 0.031155625358223915,
+          "love": 0.982648491859436
+        }
+      }
+    },
+    {
+      "text": "setiap dia manggil aku cantik aku langsung salting",
+      "expected": [
+        "love"
+      ],
+      "translation": "Every time she calls me pretty, I blush.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.1332997977733612,
+          "sadness": 0.10037346929311752,
+          "anger": 0.012925555929541588,
+          "fear": 0.1266292780637741,
+          "surprise": 0.04444972798228264,
+          "disgust": 0.0001414367143297568,
+          "neutral": 0.007222393993288279,
+          "love": 0.9578683972358704
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.024530671536922455,
+          "sadness": 0.20681801438331604,
+          "anger": 0.003660625545307994,
+          "fear": 0.08771678060293198,
+          "surprise": 0.005682149436324835,
+          "disgust": 2.1730322259827517e-05,
+          "neutral": 0.0034729556646198034,
+          "love": 0.9848915338516235
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.15741348266601562,
+          "sadness": 0.01943323016166687,
+          "anger": 0.009739842265844345,
+          "fear": 0.023959476500749588,
+          "surprise": 0.00991053320467472,
+          "disgust": 0.00024355588539037853,
+          "neutral": 0.0049055470153689384,
+          "love": 0.99332594871521
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.23780491948127747,
+          "sadness": 0.04493214935064316,
+          "anger": 0.014243794605135918,
+          "fear": 0.027035826817154884,
+          "surprise": 0.015174668282270432,
+          "disgust": 0.0015314486809074879,
+          "neutral": 0.019063055515289307,
+          "love": 0.9745127558708191
+        }
+      }
+    },
+    {
+      "text": "tadi pipiku merah karena dirayu gebetan",
+      "expected": [
+        "love"
+      ],
+      "translation": "My cheeks were red from being wooed by a rabbit.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.14593914151191711,
+          "sadness": 0.013885020278394222,
+          "anger": 0.024601243436336517,
+          "fear": 0.008545322343707085,
+          "surprise": 0.23388981819152832,
+          "disgust": 0.0010946935508400202,
+          "neutral": 0.5500192046165466,
+          "love": 0.1100521832704544
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.06956677883863449,
+          "sadness": 0.049046944826841354,
+          "anger": 0.023903008550405502,
+          "fear": 0.03570028394460678,
+          "surprise": 0.13621921837329865,
+          "disgust": 0.0017653453396633267,
+          "neutral": 0.5707411170005798,
+          "love": 0.24798531830310822
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.16689424216747284,
+          "sadness": 0.06923409551382065,
+          "anger": 0.031703103333711624,
+          "fear": 0.037115428596735,
+          "surprise": 0.16262654960155487,
+          "disgust": 0.007991041988134384,
+          "neutral": 0.5300887823104858,
+          "love": 0.06205713003873825
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.1978207379579544,
+          "sadness": 0.27055084705352783,
+          "anger": 0.06743209064006805,
+          "fear": 0.049654871225357056,
+          "surprise": 0.04804805666208267,
+          "disgust": 0.014093051664531231,
+          "neutral": 0.3454125225543976,
+          "love": 0.14977793395519257
+        }
+      }
+    },
+    {
+      "text": "aku mencintai dia dan dia tidak pernah mengkhianatiku",
+      "expected": [
+        "love"
+      ],
+      "translation": "I loved him, and he never betrayed me.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.08779080212116241,
+          "sadness": 0.4987371563911438,
+          "anger": 0.04371921345591545,
+          "fear": 0.11098947376012802,
+          "surprise": 0.009466069750487804,
+          "disgust": 0.00011151021317346022,
+          "neutral": 0.008358597755432129,
+          "love": 0.9854416847229004
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.02847040444612503,
+          "sadness": 0.1354309767484665,
+          "anger": 0.0020350581035017967,
+          "fear": 0.01231749914586544,
+          "surprise": 0.005999286659061909,
+          "disgust": 8.703646017238498e-06,
+          "neutral": 0.008436281234025955,
+          "love": 0.9886531233787537
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.03377607837319374,
+          "sadness": 0.26970571279525757,
+          "anger": 0.07743428647518158,
+          "fear": 0.014773000031709671,
+          "surprise": 0.007472414523363113,
+          "disgust": 0.0019441876793280244,
+          "neutral": 0.016358189284801483,
+          "love": 0.9965326189994812
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.021102476865053177,
+          "sadness": 0.09293120354413986,
+          "anger": 0.013153880834579468,
+          "fear": 0.015294495038688183,
+          "surprise": 0.002261642599478364,
+          "disgust": 0.00045543271698988974,
+          "neutral": 0.03206417337059975,
+          "love": 0.9861427545547485
+        }
+      }
+    },
+    {
+      "text": "aku kehilangan sahabat terbaikku bulan lalu",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I lost my best friend last month.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.3647516369819641,
+          "sadness": 0.6204586625099182,
+          "anger": 0.07727443426847458,
+          "fear": 0.0021527314092963934,
+          "surprise": 0.060436200350522995,
+          "disgust": 0.00542436121031642,
+          "neutral": 0.13034170866012573,
+          "love": 0.0007106076227501035
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.15862049162387848,
+          "sadness": 0.9395816922187805,
+          "anger": 0.04215961694717407,
+          "fear": 0.0023527899757027626,
+          "surprise": 0.029250821098685265,
+          "disgust": 0.00803927518427372,
+          "neutral": 0.06857652217149734,
+          "love": 0.0012557024601846933
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.33170947432518005,
+          "sadness": 0.8110240697860718,
+          "anger": 0.07816880941390991,
+          "fear": 0.002076637465506792,
+          "surprise": 0.02993612550199032,
+          "disgust": 0.006406218744814396,
+          "neutral": 0.11018957197666168,
+          "love": 0.0011952790664508939
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.2778300940990448,
+          "sadness": 0.870811939239502,
+          "anger": 0.05230691283941269,
+          "fear": 0.008496373891830444,
+          "surprise": 0.06510742753744125,
+          "disgust": 0.017101453617215157,
+          "neutral": 0.03646601364016533,
+          "love": 0.0027964068576693535
+        }
+      }
+    },
+    {
+      "text": "aku nangis sendirian di kamar kos semalam",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I cried alone in the boarding room last night.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.04261573776602745,
+          "sadness": 0.906021773815155,
+          "anger": 0.15323075652122498,
+          "fear": 0.05837233364582062,
+          "surprise": 0.06748325377702713,
+          "disgust": 0.09411001950502396,
+          "neutral": 0.07728468626737595,
+          "love": 0.006932028569281101
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.05527473986148834,
+          "sadness": 0.9676104187965393,
+          "anger": 0.06792605668306351,
+          "fear": 0.02275276370346546,
+          "surprise": 0.027981705963611603,
+          "disgust": 0.04632485285401344,
+          "neutral": 0.0494355708360672,
+          "love": 0.009449652396142483
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.01647147163748741,
+          "sadness": 0.9327614903450012,
+          "anger": 0.20856522023677826,
+          "fear": 0.032009102404117584,
+          "surprise": 0.03622840717434883,
+          "disgust": 0.12503571808338165,
+          "neutral": 0.04541997238993645,
+          "love": 0.006554930936545134
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.049510423094034195,
+          "sadness": 0.8100666403770447,
+          "anger": 0.10433723777532578,
+          "fear": 0.1765538901090622,
+          "surprise": 0.10299583524465561,
+          "disgust": 0.07754917442798615,
+          "neutral": 0.1256023496389389,
+          "love": 0.041220907121896744
+        }
+      }
+    },
+    {
+      "text": "dia selingkuh dan aku merasa hancur",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "She cheated on me and I was devastated.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.031703125685453415,
+          "sadness": 0.9544002413749695,
+          "anger": 0.12094482779502869,
+          "fear": 0.0381082221865654,
+          "surprise": 0.033768005669116974,
+          "disgust": 0.10460150241851807,
+          "neutral": 0.03714696690440178,
+          "love": 0.0029936477076262236
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.0032187551259994507,
+          "sadness": 0.9958578944206238,
+          "anger": 0.01663077063858509,
+          "fear": 0.1018277034163475,
+          "surprise": 0.0038989537861198187,
+          "disgust": 0.01865340583026409,
+          "neutral": 0.003056985093280673,
+          "love": 0.026376625522971153
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.015215047635138035,
+          "sadness": 0.9719763994216919,
+          "anger": 0.058618757873773575,
+          "fear": 0.0593375638127327,
+          "surprise": 0.0226338692009449,
+          "disgust": 0.26838570833206177,
+          "neutral": 0.011205400340259075,
+          "love": 0.0028485176153481007
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.022521017119288445,
+          "sadness": 0.8593169450759888,
+          "anger": 0.06054491177201271,
+          "fear": 0.3447849154472351,
+          "surprise": 0.03135427087545395,
+          "disgust": 0.18098105490207672,
+          "neutral": 0.016888629645109177,
+          "love": 0.030953072011470795
+        }
+      }
+    },
+    {
+      "text": "kangen banget suasana rumah sampai rasanya pengen nangis",
+      "expected": [
+        "sadness"
+      ],
+      "translation": "I miss home so much I feel like crying.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.07700585573911667,
+          "sadness": 0.9596961140632629,
+          "anger": 0.04014347493648529,
+          "fear": 0.18600516021251678,
+          "surprise": 0.024882113561034203,
+          "disgust": 0.017354678362607956,
+          "neutral": 0.008579802699387074,
+          "love": 0.03061758726835251
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.0029649995267391205,
+          "sadness": 0.997806966304779,
+          "anger": 0.006923295557498932,
+          "fear": 0.1842191219329834,
+          "surprise": 0.0014230539090931416,
+          "disgust": 0.005700238980352879,
+          "neutral": 0.0005185365444049239,
+          "love": 0.17058734595775604
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.0706341564655304,
+          "sadness": 0.9592432975769043,
+          "anger": 0.08409373462200165,
+          "fear": 0.19958050549030304,
+          "surprise": 0.03863915055990219,
+          "disgust": 0.059714023023843765,
+          "neutral": 0.005304157733917236,
+          "love": 0.22496362030506134
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.0553445965051651,
+          "sadness": 0.9371074438095093,
+          "anger": 0.029953524470329285,
+          "fear": 0.34767845273017883,
+          "surprise": 0.03487528860569,
+          "disgust": 0.044809430837631226,
+          "neutral": 0.009487788192927837,
+          "love": 0.3325883746147156
+        }
+      }
+    },
+    {
+      "text": "akhirnya lolos seleksi beasiswa juga",
+      "expected": [
+        "joy"
+      ],
+      "translation": "Finally passed the scholarship selection as well",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.825069010257721,
+          "sadness": 0.06516247987747192,
+          "anger": 0.029551828280091286,
+          "fear": 0.0007805794011801481,
+          "surprise": 0.05279751867055893,
+          "disgust": 0.0009992565028369427,
+          "neutral": 0.11931043118238449,
+          "love": 0.0019983018282800913
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.7549052834510803,
+          "sadness": 0.03398578613996506,
+          "anger": 0.06283942610025406,
+          "fear": 0.002876172075048089,
+          "surprise": 0.05523001775145531,
+          "disgust": 0.002728173043578863,
+          "neutral": 0.24851588904857635,
+          "love": 0.0050802575424313545
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.5222651362419128,
+          "sadness": 0.13116569817066193,
+          "anger": 0.1344229131937027,
+          "fear": 0.038669403642416,
+          "surprise": 0.31300145387649536,
+          "disgust": 0.03664074465632439,
+          "neutral": 0.21132896840572357,
+          "love": 0.018724912777543068
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.4807797968387604,
+          "sadness": 0.029533183202147484,
+          "anger": 0.1485052853822708,
+          "fear": 0.013281064108014107,
+          "surprise": 0.22654077410697937,
+          "disgust": 0.017841124907135963,
+          "neutral": 0.41618022322654724,
+          "love": 0.011173644103109837
+        }
+      }
+    },
+    {
+      "text": "aku seneng banget bisa liburan bareng teman",
+      "expected": [
+        "joy"
+      ],
+      "translation": "I'm so happy to have a holiday with my friends.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9108453989028931,
+          "sadness": 0.08626950532197952,
+          "anger": 0.007637115195393562,
+          "fear": 0.0015155894216150045,
+          "surprise": 0.021625306457281113,
+          "disgust": 0.00023852966842241585,
+          "neutral": 0.012833868153393269,
+          "love": 0.034574203193187714
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9626314640045166,
+          "sadness": 0.013493476435542107,
+          "anger": 0.00830821506679058,
+          "fear": 0.00039703617221675813,
+          "surprise": 0.049513231962919235,
+          "disgust": 0.0004356958670541644,
+          "neutral": 0.01885455660521984,
+          "love": 0.009939856827259064
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9751502871513367,
+          "sadness": 0.007693694904446602,
+          "anger": 0.003985101822763681,
+          "fear": 0.0015437977854162455,
+          "surprise": 0.035279303789138794,
+          "disgust": 0.00041492507443763316,
+          "neutral": 0.012629382312297821,
+          "love": 0.025562956929206848
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy"
+        ],
+        "scores": {
+          "joy": 0.9721893072128296,
+          "sadness": 0.011577294208109379,
+          "anger": 0.007082107476890087,
+          "fear": 0.003685446223244071,
+          "surprise": 0.06896170973777771,
+          "disgust": 0.001408129115588963,
+          "neutral": 0.017321208491921425,
+          "love": 0.018504686653614044
+        }
+      }
+    },
+    {
+      "text": "aku nggak sedih kok malah bahagia banget",
+      "expected": [
+        "joy"
+      ],
+      "translation": "I'm not sad. I'm happy.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.35694706439971924,
+          "sadness": 0.9408265352249146,
+          "anger": 0.02837691828608513,
+          "fear": 0.0014240223681554198,
+          "surprise": 0.009619676508009434,
+          "disgust": 0.0038727871142327785,
+          "neutral": 0.013783594593405724,
+          "love": 0.00033650832483544946
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.6188545227050781,
+          "sadness": 0.7404634356498718,
+          "anger": 0.038906410336494446,
+          "fear": 0.0002690117107704282,
+          "surprise": 0.01856239140033722,
+          "disgust": 0.0022787463385611773,
+          "neutral": 0.025716574862599373,
+          "love": 0.00024537392891943455
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.5187143087387085,
+          "sadness": 0.5289778113365173,
+          "anger": 0.2501051425933838,
+          "fear": 0.00016434094868600368,
+          "surprise": 0.018308011814951897,
+          "disgust": 0.0018460979918017983,
+          "neutral": 0.08264739066362381,
+          "love": 0.0003856931871268898
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.6059601306915283,
+          "sadness": 0.49345266819000244,
+          "anger": 0.05330920219421387,
+          "fear": 0.0037013927940279245,
+          "surprise": 0.09256700426340103,
+          "disgust": 0.0038605681620538235,
+          "neutral": 0.06328523904085159,
+          "love": 0.002044337335973978
+        }
+      }
+    },
+    {
+      "text": "aku marah karena hasil kerjaku diambil orang",
+      "expected": [
+        "anger"
+      ],
+      "translation": "I'm angry because my work was taken.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.027011683210730553,
+          "sadness": 0.08968780934810638,
+          "anger": 0.8246117830276489,
+          "fear": 0.0027675279416143894,
+          "surprise": 0.12312664091587067,
+          "disgust": 0.12584884464740753,
+          "neutral": 0.20388804376125336,
+          "love": 0.00016772178059909493
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.03347949683666229,
+          "sadness": 0.1449059695005417,
+          "anger": 0.7868611812591553,
+          "fear": 0.0023469848092645407,
+          "surprise": 0.139480322599411,
+          "disgust": 0.13802656531333923,
+          "neutral": 0.19811518490314484,
+          "love": 0.0001688627089606598
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.0057821013033390045,
+          "sadness": 0.035979174077510834,
+          "anger": 0.9457469582557678,
+          "fear": 0.0008506806916557252,
+          "surprise": 0.028872843831777573,
+          "disgust": 0.07381685823202133,
+          "neutral": 0.09183543920516968,
+          "love": 0.00015947305655572563
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.015424826182425022,
+          "sadness": 0.03130931779742241,
+          "anger": 0.8419051170349121,
+          "fear": 0.0024144076742231846,
+          "surprise": 0.14377236366271973,
+          "disgust": 0.27683308720588684,
+          "neutral": 0.11124817281961441,
+          "love": 8.176120900316164e-05
+        }
+      }
+    },
+    {
+      "text": "kesal banget dia datang terlambat lagi",
+      "expected": [
+        "anger"
+      ],
+      "translation": "I'm so upset he came so late again.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.13626660406589508,
+          "sadness": 0.9270942211151123,
+          "anger": 0.06954905390739441,
+          "fear": 0.032144613564014435,
+          "surprise": 0.05059422552585602,
+          "disgust": 0.024175193160772324,
+          "neutral": 0.052564892917871475,
+          "love": 0.007551353424787521
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.0861242339015007,
+          "sadness": 0.9558427929878235,
+          "anger": 0.06665132194757462,
+          "fear": 0.04734308272600174,
+          "surprise": 0.039583753794431686,
+          "disgust": 0.04435038939118385,
+          "neutral": 0.04522167518734932,
+          "love": 0.02967674657702446
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.04436356946825981,
+          "sadness": 0.9482473134994507,
+          "anger": 0.11576631665229797,
+          "fear": 0.03739190474152565,
+          "surprise": 0.11567946523427963,
+          "disgust": 0.05250575393438339,
+          "neutral": 0.05135875940322876,
+          "love": 0.003882023273035884
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.06459950655698776,
+          "sadness": 0.9216148853302002,
+          "anger": 0.04886194318532944,
+          "fear": 0.059852536767721176,
+          "surprise": 0.09081578254699707,
+          "disgust": 0.030130326747894287,
+          "neutral": 0.052961040288209915,
+          "love": 0.006194514688104391
+        }
+      }
+    },
+    {
+      "text": "aku takut besok gak bisa jawab pertanyaan dosen",
+      "expected": [
+        "fear"
+      ],
+      "translation": "I'm afraid I can't answer the professor's question tomorrow.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.027808353304862976,
+          "sadness": 0.10211649537086487,
+          "anger": 0.13772982358932495,
+          "fear": 0.9817702174186707,
+          "surprise": 0.08236291259527206,
+          "disgust": 0.060544390231370926,
+          "neutral": 0.011339581571519375,
+          "love": 0.07527052611112595
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.008864697068929672,
+          "sadness": 0.030326219275593758,
+          "anger": 0.05849924683570862,
+          "fear": 0.9908924102783203,
+          "surprise": 0.11465553194284439,
+          "disgust": 0.055526986718177795,
+          "neutral": 0.00284239137545228,
+          "love": 0.016794493421912193
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.018011245876550674,
+          "sadness": 0.08789441734552383,
+          "anger": 0.0284743495285511,
+          "fear": 0.9853028059005737,
+          "surprise": 0.13853833079338074,
+          "disgust": 0.02532639540731907,
+          "neutral": 0.029684685170650482,
+          "love": 0.08969072997570038
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.03659644350409508,
+          "sadness": 0.08467192202806473,
+          "anger": 0.03117862157523632,
+          "fear": 0.9827027320861816,
+          "surprise": 0.12016913294792175,
+          "disgust": 0.06120195612311363,
+          "neutral": 0.026238372549414635,
+          "love": 0.0699763298034668
+        }
+      }
+    },
+    {
+      "text": "aku panik dengar langkah kaki di belakangku",
+      "expected": [
+        "fear"
+      ],
+      "translation": "I panicked. I heard footsteps behind me.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.2313663214445114,
+          "sadness": 0.4446258246898651,
+          "anger": 0.18887272477149963,
+          "fear": 0.10508063435554504,
+          "surprise": 0.13693450391292572,
+          "disgust": 0.0217478908598423,
+          "neutral": 0.2494203746318817,
+          "love": 0.14456824958324432
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.28837689757347107,
+          "sadness": 0.4513678550720215,
+          "anger": 0.16988065838813782,
+          "fear": 0.12237512320280075,
+          "surprise": 0.2611478865146637,
+          "disgust": 0.06392892450094223,
+          "neutral": 0.24007999897003174,
+          "love": 0.12201683223247528
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.14038154482841492,
+          "sadness": 0.5401567816734314,
+          "anger": 0.14073528349399567,
+          "fear": 0.3881845772266388,
+          "surprise": 0.27831757068634033,
+          "disgust": 0.06959741562604904,
+          "neutral": 0.1789892464876175,
+          "love": 0.20918655395507812
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.21426187455654144,
+          "sadness": 0.35610145330429077,
+          "anger": 0.12955184280872345,
+          "fear": 0.3028380572795868,
+          "surprise": 0.16590067744255066,
+          "disgust": 0.053728941828012466,
+          "neutral": 0.17853997647762299,
+          "love": 0.30229511857032776
+        }
+      }
+    },
+    {
+      "text": "aku jijik melihat kecoa di dalam gelasku",
+      "expected": [
+        "disgust"
+      ],
+      "translation": "I'm disgusted to see a cockroach in my glass.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.02257351204752922,
+          "sadness": 0.03330279886722565,
+          "anger": 0.41408899426460266,
+          "fear": 0.29494109749794006,
+          "surprise": 0.12131226062774658,
+          "disgust": 0.9594129920005798,
+          "neutral": 0.009828003123402596,
+          "love": 7.848809036659077e-05
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.024564124643802643,
+          "sadness": 0.014337662607431412,
+          "anger": 0.372368186712265,
+          "fear": 0.29766079783439636,
+          "surprise": 0.21726982295513153,
+          "disgust": 0.9663844704627991,
+          "neutral": 0.007449726108461618,
+          "love": 0.00020473635231610388
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.002647047396749258,
+          "sadness": 0.024468891322612762,
+          "anger": 0.19607025384902954,
+          "fear": 0.31282785534858704,
+          "surprise": 0.1596943438053131,
+          "disgust": 0.9826313257217407,
+          "neutral": 0.003406069241464138,
+          "love": 5.793388481833972e-06
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.015072876587510109,
+          "sadness": 0.04677847400307655,
+          "anger": 0.38696542382240295,
+          "fear": 0.22553741931915283,
+          "surprise": 0.14040549099445343,
+          "disgust": 0.9553945064544678,
+          "neutral": 0.003575435373932123,
+          "love": 3.618459595600143e-05
+        }
+      }
+    },
+    {
+      "text": "bau sampah itu bikin aku mual",
+      "expected": [
+        "disgust"
+      ],
+      "translation": "The smell of shit makes me sick.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.023195317015051842,
+          "sadness": 0.20828059315681458,
+          "anger": 0.7190544605255127,
+          "fear": 0.047499336302280426,
+          "surprise": 0.13823385536670685,
+          "disgust": 0.6238722205162048,
+          "neutral": 0.06928911805152893,
+          "love": 0.0005606726626865566
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.01973142847418785,
+          "sadness": 0.3093114495277405,
+          "anger": 0.6676063537597656,
+          "fear": 0.015103700570762157,
+          "surprise": 0.09964902698993683,
+          "disgust": 0.6320760846138,
+          "neutral": 0.0558585487306118,
+          "love": 0.0003332732885610312
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "anger"
+        ],
+        "scores": {
+          "joy": 0.013651805929839611,
+          "sadness": 0.12925775349140167,
+          "anger": 0.6669899821281433,
+          "fear": 0.07151804864406586,
+          "surprise": 0.042904797941446304,
+          "disgust": 0.7587688565254211,
+          "neutral": 0.05997151881456375,
+          "love": 0.0042493618093431
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.042150307446718216,
+          "sadness": 0.13541777431964874,
+          "anger": 0.5142033696174622,
+          "fear": 0.09621990472078323,
+          "surprise": 0.12500429153442383,
+          "disgust": 0.6031867265701294,
+          "neutral": 0.1664895862340927,
+          "love": 0.005538724362850189
+        }
+      }
+    },
+    {
+      "text": "aku kaget ternyata dia sudah pindah ke luar negeri",
+      "expected": [
+        "surprise"
+      ],
+      "translation": "I'm surprised he moved abroad.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.011982953175902367,
+          "sadness": 0.0008508797036483884,
+          "anger": 0.018663037568330765,
+          "fear": 0.0017459657974541187,
+          "surprise": 0.9650074243545532,
+          "disgust": 0.012612719088792801,
+          "neutral": 0.1531739979982376,
+          "love": 0.0029470042791217566
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.019889239221811295,
+          "sadness": 0.0013157727662473917,
+          "anger": 0.06716042011976242,
+          "fear": 0.2298164814710617,
+          "surprise": 0.8636674880981445,
+          "disgust": 0.041302818804979324,
+          "neutral": 0.11482349038124084,
+          "love": 0.007994099520146847
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.04738715663552284,
+          "sadness": 0.00583734130486846,
+          "anger": 0.007714426144957542,
+          "fear": 0.0048455242067575455,
+          "surprise": 0.9819831848144531,
+          "disgust": 0.0015621224883943796,
+          "neutral": 0.014400949701666832,
+          "love": 1.1726745015039342e-06
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.1152484267950058,
+          "sadness": 0.10214477777481079,
+          "anger": 0.12205375730991364,
+          "fear": 0.028080912306904793,
+          "surprise": 0.9477477669715881,
+          "disgust": 0.039848387241363525,
+          "neutral": 0.009567600674927235,
+          "love": 5.597516428679228e-05
+        }
+      }
+    },
+    {
+      "text": "nggak nyangka ternyata kita satu sekolah",
+      "expected": [
+        "surprise"
+      ],
+      "translation": "Didn't think we were going to school together.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03447640314698219,
+          "sadness": 0.04976934194564819,
+          "anger": 0.32013577222824097,
+          "fear": 0.0007088351412676275,
+          "surprise": 0.2566280663013458,
+          "disgust": 0.008922310546040535,
+          "neutral": 0.5443310141563416,
+          "love": 0.0001948485878529027
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.05200173705816269,
+          "sadness": 0.02607421763241291,
+          "anger": 0.12670758366584778,
+          "fear": 0.0013226381270214915,
+          "surprise": 0.18348146975040436,
+          "disgust": 0.002731560729444027,
+          "neutral": 0.7540510892868042,
+          "love": 0.0008920943946577609
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "surprise",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03381899371743202,
+          "sadness": 0.056686729192733765,
+          "anger": 0.2795221507549286,
+          "fear": 0.001907134661450982,
+          "surprise": 0.37958481907844543,
+          "disgust": 0.004844665993005037,
+          "neutral": 0.5279810428619385,
+          "love": 0.00025549507699906826
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.08302318304777145,
+          "sadness": 0.08703212440013885,
+          "anger": 0.24691908061504364,
+          "fear": 0.003914972767233849,
+          "surprise": 0.3290243148803711,
+          "disgust": 0.006996951997280121,
+          "neutral": 0.5641690492630005,
+          "love": 0.0014514910290017724
+        }
+      }
+    },
+    {
+      "text": "aku naik bus jam tujuh pagi",
+      "expected": [
+        "neutral"
+      ],
+      "translation": "I got on the bus at seven in the morning.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.08742896467447281,
+          "sadness": 0.0009087048238143325,
+          "anger": 0.016159556806087494,
+          "fear": 0.0004367193905636668,
+          "surprise": 0.29294079542160034,
+          "disgust": 0.000277364015346393,
+          "neutral": 0.7262990474700928,
+          "love": 0.0028346844483166933
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.06141318008303642,
+          "sadness": 0.0033184317871928215,
+          "anger": 0.016125069931149483,
+          "fear": 0.0009865611791610718,
+          "surprise": 0.1080535426735878,
+          "disgust": 0.00025875779101625085,
+          "neutral": 0.8758016228675842,
+          "love": 0.00310854846611619
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.09473732113838196,
+          "sadness": 0.012061246670782566,
+          "anger": 0.010524062439799309,
+          "fear": 0.002809877274557948,
+          "surprise": 0.15437550842761993,
+          "disgust": 0.0008335152524523437,
+          "neutral": 0.7246592044830322,
+          "love": 0.0025930474512279034
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.16307654976844788,
+          "sadness": 0.0525735504925251,
+          "anger": 0.12584106624126434,
+          "fear": 0.021123891696333885,
+          "surprise": 0.1467663198709488,
+          "disgust": 0.011043931357562542,
+          "neutral": 0.6819216012954712,
+          "love": 0.020671775564551353
+        }
+      }
+    },
+    {
+      "text": "besok ada rapat di ruang sebelah",
+      "expected": [
+        "neutral"
+      ],
+      "translation": "There's a meeting tomorrow in the next room.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.04900278523564339,
+          "sadness": 0.006291013676673174,
+          "anger": 0.22776921093463898,
+          "fear": 0.0014461760874837637,
+          "surprise": 0.14134787023067474,
+          "disgust": 0.0030959327705204487,
+          "neutral": 0.748326301574707,
+          "love": 0.0009366348967887461
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.02714136615395546,
+          "sadness": 0.0028173639439046383,
+          "anger": 0.06733047962188721,
+          "fear": 0.0033198927994817495,
+          "surprise": 0.2606039047241211,
+          "disgust": 0.0018416362581774592,
+          "neutral": 0.8318591117858887,
+          "love": 0.002473717089742422
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.03680860251188278,
+          "sadness": 0.009255172684788704,
+          "anger": 0.15350551903247833,
+          "fear": 0.0068332236260175705,
+          "surprise": 0.14458659291267395,
+          "disgust": 0.01075134240090847,
+          "neutral": 0.796131432056427,
+          "love": 0.004154485184699297
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.07921167463064194,
+          "sadness": 0.050120290368795395,
+          "anger": 0.26594629883766174,
+          "fear": 0.014011568389832973,
+          "surprise": 0.15793801844120026,
+          "disgust": 0.017965417355298996,
+          "neutral": 0.6962114572525024,
+          "love": 0.008262197487056255
+        }
+      }
+    },
+    {
+      "text": "aku masih sayang pacarku tapi dia mendua dan hatiku remuk",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I still love my boyfriend but he's both and my heart is broken",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.20893746614456177,
+          "sadness": 0.5849512815475464,
+          "anger": 0.06900227069854736,
+          "fear": 0.15861880779266357,
+          "surprise": 0.0201824102550745,
+          "disgust": 0.000649771187454462,
+          "neutral": 0.007528762798756361,
+          "love": 0.9768611788749695
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.11359734833240509,
+          "sadness": 0.39509621262550354,
+          "anger": 0.006162348203361034,
+          "fear": 0.012071502394974232,
+          "surprise": 0.00906460639089346,
+          "disgust": 6.33981908322312e-05,
+          "neutral": 0.0020892308093607426,
+          "love": 0.9932556748390198
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.08831465989351273,
+          "sadness": 0.33812013268470764,
+          "anger": 0.05057303234934807,
+          "fear": 0.0383741594851017,
+          "surprise": 0.00777194369584322,
+          "disgust": 0.0028174687176942825,
+          "neutral": 0.01798572577536106,
+          "love": 0.9898610711097717
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.09669901430606842,
+          "sadness": 0.3387334942817688,
+          "anger": 0.02138807252049446,
+          "fear": 0.010700417682528496,
+          "surprise": 0.0038608266040682793,
+          "disgust": 0.0017428811406716704,
+          "neutral": 0.0219879113137722,
+          "love": 0.9814450144767761
+        }
+      }
+    },
+    {
+      "text": "dia membohongiku berkali-kali dan aku sedih karena masih mencintainya",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "She lied to me so many times and I was sad that I still loved her.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.016968080773949623,
+          "sadness": 0.8407664895057678,
+          "anger": 0.010527584701776505,
+          "fear": 0.6472924947738647,
+          "surprise": 0.03789937496185303,
+          "disgust": 0.0006837908877059817,
+          "neutral": 0.0014658014988526702,
+          "love": 0.4631320834159851
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.000296967540634796,
+          "sadness": 0.986787736415863,
+          "anger": 0.0008188672945834696,
+          "fear": 0.46831393241882324,
+          "surprise": 0.0006918538711033762,
+          "disgust": 2.3940901883179322e-05,
+          "neutral": 7.628869934706017e-05,
+          "love": 0.9763928055763245
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.027027983218431473,
+          "sadness": 0.8977425694465637,
+          "anger": 0.05474049597978592,
+          "fear": 0.10602637380361557,
+          "surprise": 0.01990300975739956,
+          "disgust": 0.005254786927253008,
+          "neutral": 0.00948368851095438,
+          "love": 0.9519999027252197
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.040972691029310226,
+          "sadness": 0.9300438165664673,
+          "anger": 0.018893420696258545,
+          "fear": 0.2148372381925583,
+          "surprise": 0.011863247491419315,
+          "disgust": 0.014715692959725857,
+          "neutral": 0.00963466614484787,
+          "love": 0.6435785293579102
+        }
+      }
+    },
+    {
+      "text": "aku cinta istriku tapi rasanya sakit sekali setelah diselingkuhi",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I love my wife, but it hurts so much after cheating.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.15713167190551758,
+          "sadness": 0.8231910467147827,
+          "anger": 0.05076543986797333,
+          "fear": 0.20772945880889893,
+          "surprise": 0.01680070534348488,
+          "disgust": 0.0010116087505593896,
+          "neutral": 0.004532861523330212,
+          "love": 0.958136260509491
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.03860938549041748,
+          "sadness": 0.9724794626235962,
+          "anger": 0.0032331477850675583,
+          "fear": 0.029300076887011528,
+          "surprise": 0.0033243042416870594,
+          "disgust": 0.0002051981136901304,
+          "neutral": 0.0002416699571767822,
+          "love": 0.9846442937850952
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.045535609126091,
+          "sadness": 0.9303407669067383,
+          "anger": 0.052256807684898376,
+          "fear": 0.04685412347316742,
+          "surprise": 0.006106322631239891,
+          "disgust": 0.014529800973832607,
+          "neutral": 0.008177435025572777,
+          "love": 0.9352620244026184
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.04364311322569847,
+          "sadness": 0.9642508625984192,
+          "anger": 0.016792675480246544,
+          "fear": 0.06802034378051758,
+          "surprise": 0.004290441516786814,
+          "disgust": 0.009973653592169285,
+          "neutral": 0.0053261760622262955,
+          "love": 0.8965712785720825
+        }
+      }
+    },
+    {
+      "text": "aku menangis saat membaca pesan perpisahan dari orang yang kucintai",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I cried when I read the farewell messages of my loved ones.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.12282629311084747,
+          "sadness": 0.7170130610466003,
+          "anger": 0.0565415695309639,
+          "fear": 0.5447190999984741,
+          "surprise": 0.04763861745595932,
+          "disgust": 0.004276961088180542,
+          "neutral": 0.0090645682066679,
+          "love": 0.7524104714393616
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.06363929808139801,
+          "sadness": 0.7206599116325378,
+          "anger": 0.012884791940450668,
+          "fear": 0.13602055609226227,
+          "surprise": 0.014364547096192837,
+          "disgust": 0.0005561615689657629,
+          "neutral": 0.005279301665723324,
+          "love": 0.9583984017372131
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.06058473512530327,
+          "sadness": 0.7271814942359924,
+          "anger": 0.24080541729927063,
+          "fear": 0.25600141286849976,
+          "surprise": 0.07304468750953674,
+          "disgust": 0.0529354028403759,
+          "neutral": 0.06303028017282486,
+          "love": 0.7598890066146851
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.10363972187042236,
+          "sadness": 0.6373552083969116,
+          "anger": 0.07976562529802322,
+          "fear": 0.3390931785106659,
+          "surprise": 0.0627775639295578,
+          "disgust": 0.042021337896585464,
+          "neutral": 0.06911905109882355,
+          "love": 0.5966387391090393
+        }
+      }
+    },
+    {
+      "text": "aku sangat menyayanginya meski dia menghancurkan kepercayaanku",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I loved him so much even though he broke my trust.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.212981715798378,
+          "sadness": 0.5061720013618469,
+          "anger": 0.030872177332639694,
+          "fear": 0.07927718758583069,
+          "surprise": 0.012216995470225811,
+          "disgust": 0.00019248735043220222,
+          "neutral": 0.003889204701408744,
+          "love": 0.9798128008842468
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.15581564605236053,
+          "sadness": 0.29104191064834595,
+          "anger": 0.003097824053838849,
+          "fear": 0.007394228596240282,
+          "surprise": 0.006778517737984657,
+          "disgust": 3.8981743273325264e-05,
+          "neutral": 0.002002076245844364,
+          "love": 0.9892628788948059
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.16313329339027405,
+          "sadness": 0.18202652037143707,
+          "anger": 0.02865416184067726,
+          "fear": 0.014887036755681038,
+          "surprise": 0.014540519565343857,
+          "disgust": 0.0017200162401422858,
+          "neutral": 0.017473949119448662,
+          "love": 0.9854804277420044
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.10957320034503937,
+          "sadness": 0.5626935362815857,
+          "anger": 0.031183000653982162,
+          "fear": 0.044812437146902084,
+          "surprise": 0.008216981776058674,
+          "disgust": 0.005015766713768244,
+          "neutral": 0.020462024956941605,
+          "love": 0.9588857293128967
+        }
+      }
+    },
+    {
+      "text": "aku patah hati ditinggal menikah padahal aku masih cinta",
+      "expected": [
+        "love",
+        "sadness"
+      ],
+      "translation": "I'm heartbroken about being married when I still love.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.13623429834842682,
+          "sadness": 0.4100431203842163,
+          "anger": 0.026636656373739243,
+          "fear": 0.41297605633735657,
+          "surprise": 0.060520850121974945,
+          "disgust": 0.002185913734138012,
+          "neutral": 0.012524822726845741,
+          "love": 0.7649263739585876
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.036081261932849884,
+          "sadness": 0.2246822714805603,
+          "anger": 0.012404358014464378,
+          "fear": 0.20977526903152466,
+          "surprise": 0.026085618883371353,
+          "disgust": 0.0004927249392494559,
+          "neutral": 0.03828771412372589,
+          "love": 0.9095829129219055
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.04466438665986061,
+          "sadness": 0.8272172808647156,
+          "anger": 0.14174026250839233,
+          "fear": 0.2685622572898865,
+          "surprise": 0.04984855651855469,
+          "disgust": 0.027617769315838814,
+          "neutral": 0.03540727123618126,
+          "love": 0.8148927688598633
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.06825651228427887,
+          "sadness": 0.7819429039955139,
+          "anger": 0.06361604481935501,
+          "fear": 0.4414050877094269,
+          "surprise": 0.09632573276758194,
+          "disgust": 0.06201544404029846,
+          "neutral": 0.056751251220703125,
+          "love": 0.10090238600969315
+        }
+      }
+    },
+    {
+      "text": "tadi aku salting dan bahagia banget waktu gebetanku mengajakku jalan",
+      "expected": [
+        "love",
+        "joy"
+      ],
+      "translation": "I was blushing and so happy when my baby asked me out.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.7435387372970581,
+          "sadness": 0.044143762439489365,
+          "anger": 0.003950321581214666,
+          "fear": 0.00386933796107769,
+          "surprise": 0.008396602235734463,
+          "disgust": 2.1353664124035276e-05,
+          "neutral": 0.001219270983710885,
+          "love": 0.9634140133857727
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.6016602516174316,
+          "sadness": 0.02114889584481716,
+          "anger": 0.0017352420836687088,
+          "fear": 0.0008319636690430343,
+          "surprise": 0.005904616322368383,
+          "disgust": 6.893572390254121e-06,
+          "neutral": 0.000930474663618952,
+          "love": 0.9883437752723694
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.7962097525596619,
+          "sadness": 0.0010262258583679795,
+          "anger": 0.0014056330546736717,
+          "fear": 0.005071461666375399,
+          "surprise": 0.00434342585504055,
+          "disgust": 5.750834316131659e-05,
+          "neutral": 0.0009332359186373651,
+          "love": 0.9870192408561707
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.8630486130714417,
+          "sadness": 0.002786052180454135,
+          "anger": 0.00107776268851012,
+          "fear": 0.013051330111920834,
+          "surprise": 0.004711680579930544,
+          "disgust": 0.00018006967729888856,
+          "neutral": 0.0018432991346344352,
+          "love": 0.9672970175743103
+        }
+      }
+    },
+    {
+      "text": "senang banget bisa menghabiskan akhir pekan sama orang yang aku cintai",
+      "expected": [
+        "love",
+        "joy"
+      ],
+      "translation": "It's nice to spend the weekend with the one I love.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.6393659710884094,
+          "sadness": 0.005162685643881559,
+          "anger": 0.0024696385953575373,
+          "fear": 0.00180079007986933,
+          "surprise": 0.014473546296358109,
+          "disgust": 3.908602593583055e-06,
+          "neutral": 0.00222969357855618,
+          "love": 0.9793241024017334
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.6848148107528687,
+          "sadness": 0.0004140153469052166,
+          "anger": 0.00229689572006464,
+          "fear": 0.000480316870380193,
+          "surprise": 0.008631150238215923,
+          "disgust": 1.198141262648278e-06,
+          "neutral": 0.005927314516156912,
+          "love": 0.9678135514259338
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.5885262489318848,
+          "sadness": 0.0023024403490126133,
+          "anger": 0.004250887781381607,
+          "fear": 0.0014567202888429165,
+          "surprise": 0.011211974546313286,
+          "disgust": 8.294164581457153e-05,
+          "neutral": 0.006414978764951229,
+          "love": 0.9755801558494568
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.7298259735107422,
+          "sadness": 0.0013259295374155045,
+          "anger": 0.003176269121468067,
+          "fear": 0.006097215227782726,
+          "surprise": 0.011159679852426052,
+          "disgust": 0.00026671402156352997,
+          "neutral": 0.014543245546519756,
+          "love": 0.922171413898468
+        }
+      }
+    },
+    {
+      "text": "aku sayang dia dan bahagia akhirnya bisa bertemu lagi",
+      "expected": [
+        "love",
+        "joy"
+      ],
+      "translation": "I love him and I'm happy to finally meet him again.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.6824010610580444,
+          "sadness": 0.005551687907427549,
+          "anger": 0.0020662907045334578,
+          "fear": 0.0010519424686208367,
+          "surprise": 0.0027523867320269346,
+          "disgust": 7.570274647150654e-07,
+          "neutral": 0.0009253968019038439,
+          "love": 0.9941099882125854
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.7969908118247986,
+          "sadness": 0.00416486756876111,
+          "anger": 0.0008596452535130084,
+          "fear": 0.00020340754417702556,
+          "surprise": 0.0037007492501288652,
+          "disgust": 1.91465369425714e-06,
+          "neutral": 0.0004696699616033584,
+          "love": 0.987859308719635
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.6617461442947388,
+          "sadness": 0.0026073928456753492,
+          "anger": 0.003143503563478589,
+          "fear": 0.0007190519827418029,
+          "surprise": 0.0027461282443255186,
+          "disgust": 5.268361564958468e-05,
+          "neutral": 0.0014037309447303414,
+          "love": 0.9933381676673889
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "love"
+        ],
+        "scores": {
+          "joy": 0.7971978783607483,
+          "sadness": 0.0017790691927075386,
+          "anger": 0.0009992675622925162,
+          "fear": 0.0009248974383808672,
+          "surprise": 0.0027440031990408897,
+          "disgust": 6.399942503776401e-05,
+          "neutral": 0.00297110085375607,
+          "love": 0.9724118113517761
+        }
+      }
+    },
+    {
+      "text": "aku cinta dia tapi aku marah karena dia terus mengatur hidupku",
+      "expected": [
+        "love",
+        "anger"
+      ],
+      "translation": "I love her, but I'm mad because she keeps running my life.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.09632744640111923,
+          "sadness": 0.2633543312549591,
+          "anger": 0.08836773782968521,
+          "fear": 0.09379725158214569,
+          "surprise": 0.027032624930143356,
+          "disgust": 0.000302640488371253,
+          "neutral": 0.026876894757151604,
+          "love": 0.9803000688552856
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.10341478139162064,
+          "sadness": 0.10523588955402374,
+          "anger": 0.015637025237083435,
+          "fear": 0.030791759490966797,
+          "surprise": 0.033453088253736496,
+          "disgust": 8.259081369033083e-05,
+          "neutral": 0.0101257199421525,
+          "love": 0.9855456352233887
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.02703206054866314,
+          "sadness": 0.27459800243377686,
+          "anger": 0.24675855040550232,
+          "fear": 0.015976985916495323,
+          "surprise": 0.012803173623979092,
+          "disgust": 0.011078785173594952,
+          "neutral": 0.025236504152417183,
+          "love": 0.9895961284637451
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "love"
+        ],
+        "scores": {
+          "joy": 0.06620422005653381,
+          "sadness": 0.29316937923431396,
+          "anger": 0.14938406646251678,
+          "fear": 0.040353793650865555,
+          "surprise": 0.03712938725948334,
+          "disgust": 0.015568525530397892,
+          "neutral": 0.09276382625102997,
+          "love": 0.9678611755371094
+        }
+      }
+    },
+    {
+      "text": "sakit hati dan marah waktu tahu temanku menyebarkan rahasiaku",
+      "expected": [
+        "anger",
+        "sadness"
+      ],
+      "translation": "Heartache and anger when I found out my friend shared my secret.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.08119796961545944,
+          "sadness": 0.09562569111585617,
+          "anger": 0.3326910436153412,
+          "fear": 0.003787275869399309,
+          "surprise": 0.11124035716056824,
+          "disgust": 0.008750004693865776,
+          "neutral": 0.6351158022880554,
+          "love": 0.001271721557714045
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.024968059733510017,
+          "sadness": 0.447391539812088,
+          "anger": 0.21907047927379608,
+          "fear": 0.002750442363321781,
+          "surprise": 0.13456447422504425,
+          "disgust": 0.015773992985486984,
+          "neutral": 0.44271138310432434,
+          "love": 0.00042088431655429304
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "anger",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.01770329289138317,
+          "sadness": 0.022407257929444313,
+          "anger": 0.8187299370765686,
+          "fear": 0.006895305123180151,
+          "surprise": 0.056007448583841324,
+          "disgust": 0.180729940533638,
+          "neutral": 0.2972220778465271,
+          "love": 0.0010551054729148746
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger",
+          "neutral"
+        ],
+        "scores": {
+          "joy": 0.06523580104112625,
+          "sadness": 0.19485841691493988,
+          "anger": 0.4065855145454407,
+          "fear": 0.021552525460720062,
+          "surprise": 0.16072866320610046,
+          "disgust": 0.07762117683887482,
+          "neutral": 0.4711471199989319,
+          "love": 0.007063337601721287
+        }
+      }
+    },
+    {
+      "text": "aku bahagia diterima kuliah tapi sedih harus pindah kota",
+      "expected": [
+        "joy",
+        "sadness"
+      ],
+      "translation": "I'm happy to be accepted to college but sad to have to move the city",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.5835213661193848,
+          "sadness": 0.9316734671592712,
+          "anger": 0.014237690716981888,
+          "fear": 0.004849326331168413,
+          "surprise": 0.013744963333010674,
+          "disgust": 0.006868558935821056,
+          "neutral": 0.00643211230635643,
+          "love": 0.0017585639143362641
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.8552513718605042,
+          "sadness": 0.633354127407074,
+          "anger": 0.02145286649465561,
+          "fear": 0.004947099834680557,
+          "surprise": 0.01803237944841385,
+          "disgust": 0.005886373110115528,
+          "neutral": 0.010803506709635258,
+          "love": 0.01325772050768137
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.7466946244239807,
+          "sadness": 0.9220259189605713,
+          "anger": 0.016999009996652603,
+          "fear": 0.002874037018045783,
+          "surprise": 0.011528647504746914,
+          "disgust": 0.004009697120636702,
+          "neutral": 0.010036716237664223,
+          "love": 0.0029348242096602917
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.7054029703140259,
+          "sadness": 0.873166561126709,
+          "anger": 0.011831545270979404,
+          "fear": 0.015421082265675068,
+          "surprise": 0.021706681698560715,
+          "disgust": 0.006260501220822334,
+          "neutral": 0.008557057939469814,
+          "love": 0.005492945201694965
+        }
+      }
+    },
+    {
+      "text": "senang melihat teman menikah tapi aku sedih teringat almarhum ibuku",
+      "expected": [
+        "joy",
+        "sadness"
+      ],
+      "translation": "It's nice to see a married friend but I'm sad to remember my late mother",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.20853321254253387,
+          "sadness": 0.9450045824050903,
+          "anger": 0.03842255845665932,
+          "fear": 0.004582445602864027,
+          "surprise": 0.020440664142370224,
+          "disgust": 0.013688968494534492,
+          "neutral": 0.028303906321525574,
+          "love": 0.0006832820945419371
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.2613152265548706,
+          "sadness": 0.9350241422653198,
+          "anger": 0.04988233745098114,
+          "fear": 0.007288936525583267,
+          "surprise": 0.020905684679746628,
+          "disgust": 0.018321536481380463,
+          "neutral": 0.03696893900632858,
+          "love": 0.002817566506564617
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.3404618799686432,
+          "sadness": 0.9615945219993591,
+          "anger": 0.03233746811747551,
+          "fear": 0.0024126560892909765,
+          "surprise": 0.015636080875992775,
+          "disgust": 0.007385746110230684,
+          "neutral": 0.03253684937953949,
+          "love": 0.0006512135150842369
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "sadness"
+        ],
+        "scores": {
+          "joy": 0.2837582528591156,
+          "sadness": 0.9657481908798218,
+          "anger": 0.012071523815393448,
+          "fear": 0.019681565463542938,
+          "surprise": 0.02824351005256176,
+          "disgust": 0.008621933870017529,
+          "neutral": 0.008248529396951199,
+          "love": 0.0017824475653469563
+        }
+      }
+    },
+    {
+      "text": "aku senang dapat kerja tapi takut tidak mampu",
+      "expected": [
+        "fear",
+        "joy"
+      ],
+      "translation": "I'm happy to get a job but I'm afraid I can't.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "joy",
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.5018292665481567,
+          "sadness": 0.1656414419412613,
+          "anger": 0.039295464754104614,
+          "fear": 0.9175478219985962,
+          "surprise": 0.0275851022452116,
+          "disgust": 0.027847666293382645,
+          "neutral": 0.002605606336146593,
+          "love": 0.1699364185333252
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.570963978767395,
+          "sadness": 0.06486846506595612,
+          "anger": 0.08720827847719193,
+          "fear": 0.8820537328720093,
+          "surprise": 0.06872522085905075,
+          "disgust": 0.025491002947092056,
+          "neutral": 0.005146783776581287,
+          "love": 0.23563702404499054
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.7673308849334717,
+          "sadness": 0.02042294666171074,
+          "anger": 0.0007725720060989261,
+          "fear": 0.9328106641769409,
+          "surprise": 0.029793063178658485,
+          "disgust": 0.0014169267378747463,
+          "neutral": 0.0027167487423866987,
+          "love": 0.18951068818569183
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.6941652297973633,
+          "sadness": 0.028230886906385422,
+          "anger": 0.004008308984339237,
+          "fear": 0.9301903247833252,
+          "surprise": 0.10091450810432434,
+          "disgust": 0.01814253441989422,
+          "neutral": 0.0025161600206047297,
+          "love": 0.04769229143857956
+        }
+      }
+    },
+    {
+      "text": "aku takut kehilangan orang yang kusayangi",
+      "expected": [
+        "fear",
+        "love"
+      ],
+      "translation": "I'm afraid of losing someone I care about.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.09686452150344849,
+          "sadness": 0.13626353442668915,
+          "anger": 0.062445346266031265,
+          "fear": 0.9698672294616699,
+          "surprise": 0.03006250038743019,
+          "disgust": 0.008765588514506817,
+          "neutral": 0.0029268369544297457,
+          "love": 0.3234154284000397
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.03191887587308884,
+          "sadness": 0.06965603679418564,
+          "anger": 0.06138058751821518,
+          "fear": 0.9902041554450989,
+          "surprise": 0.04813292995095253,
+          "disgust": 0.01217452622950077,
+          "neutral": 0.0025862930342555046,
+          "love": 0.11475731432437897
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.04291139915585518,
+          "sadness": 0.1268206238746643,
+          "anger": 0.02682267501950264,
+          "fear": 0.9649723172187805,
+          "surprise": 0.05734929442405701,
+          "disgust": 0.013368707150220871,
+          "neutral": 0.011955681256949902,
+          "love": 0.5397448539733887
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.04151920601725578,
+          "sadness": 0.10337094217538834,
+          "anger": 0.02159173972904682,
+          "fear": 0.9874895215034485,
+          "surprise": 0.09751802682876587,
+          "disgust": 0.05053005740046501,
+          "neutral": 0.00796003732830286,
+          "love": 0.10890743881464005
+        }
+      }
+    },
+    {
+      "text": "aku terkejut sekaligus bahagia saat namaku diumumkan sebagai pemenang",
+      "expected": [
+        "joy",
+        "surprise"
+      ],
+      "translation": "I was surprised and happy when my name was announced winner.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.2381340116262436,
+          "sadness": 0.0004940505023114383,
+          "anger": 0.0006855741376057267,
+          "fear": 0.0002655585412867367,
+          "surprise": 0.8800509572029114,
+          "disgust": 0.00017719226889312267,
+          "neutral": 0.042225901037454605,
+          "love": 0.020382774993777275
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "joy",
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.3452052175998688,
+          "sadness": 0.00798590574413538,
+          "anger": 0.05159617215394974,
+          "fear": 0.06400243937969208,
+          "surprise": 0.7883076071739197,
+          "disgust": 0.016863932833075523,
+          "neutral": 0.0941331535577774,
+          "love": 0.06907909363508224
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "joy",
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.6856979131698608,
+          "sadness": 0.0006178813637234271,
+          "anger": 0.0006906552007421851,
+          "fear": 0.0014583381125703454,
+          "surprise": 0.9192827343940735,
+          "disgust": 0.0002649454982019961,
+          "neutral": 0.0040648621506989,
+          "love": 3.495513738016598e-06
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "joy",
+          "surprise"
+        ],
+        "scores": {
+          "joy": 0.4228180944919586,
+          "sadness": 0.06417213380336761,
+          "anger": 0.04395465552806854,
+          "fear": 0.010825499892234802,
+          "surprise": 0.9120239615440369,
+          "disgust": 0.009477796033024788,
+          "neutral": 0.002279942389577627,
+          "love": 1.5801539120730013e-05
+        }
+      }
+    },
+    {
+      "text": "aku sedih dan takut harus menghadapi semuanya sendirian",
+      "expected": [
+        "fear",
+        "sadness"
+      ],
+      "translation": "I'm sad and afraid I have to face it all by myself.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.02255123108625412,
+          "sadness": 0.3441639542579651,
+          "anger": 0.022535070776939392,
+          "fear": 0.9892278909683228,
+          "surprise": 0.02445932663977146,
+          "disgust": 0.04572676122188568,
+          "neutral": 0.0009967819787561893,
+          "love": 0.01271822676062584
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "sadness",
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.0031686401925981045,
+          "sadness": 0.5169957876205444,
+          "anger": 0.01936306804418564,
+          "fear": 0.9971733689308167,
+          "surprise": 0.004903312306851149,
+          "disgust": 0.022330543026328087,
+          "neutral": 0.00012842084106523544,
+          "love": 0.029093485325574875
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "sadness",
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.022946501150727272,
+          "sadness": 0.6719074249267578,
+          "anger": 0.012719178572297096,
+          "fear": 0.9469040632247925,
+          "surprise": 0.02209203504025936,
+          "disgust": 0.015393054112792015,
+          "neutral": 0.016874995082616806,
+          "love": 0.1322399377822876
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "fear"
+        ],
+        "scores": {
+          "joy": 0.03986704349517822,
+          "sadness": 0.2550942897796631,
+          "anger": 0.010590723715722561,
+          "fear": 0.9733870625495911,
+          "surprise": 0.03219936415553093,
+          "disgust": 0.03491112217307091,
+          "neutral": 0.01088673621416092,
+          "love": 0.08025694638490677
+        }
+      }
+    },
+    {
+      "text": "aku marah dan jijik saat melihat dia meludah ke makanan",
+      "expected": [
+        "anger",
+        "disgust"
+      ],
+      "translation": "I was angry and disgusted when I saw him spitting into the food.",
+      "seen": false,
+      "bilstm_attention": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.007563191000372171,
+          "sadness": 0.007121048867702484,
+          "anger": 0.8113827109336853,
+          "fear": 0.011343578808009624,
+          "surprise": 0.19485121965408325,
+          "disgust": 0.9147493243217468,
+          "neutral": 0.016401078552007675,
+          "love": 6.795758508815197e-06
+        }
+      },
+      "bilstm_contrast": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.01016836054623127,
+          "sadness": 0.004521625116467476,
+          "anger": 0.7640193700790405,
+          "fear": 0.012576033361256123,
+          "surprise": 0.21929694712162018,
+          "disgust": 0.9252474904060364,
+          "neutral": 0.01470650639384985,
+          "love": 1.9649336536531337e-05
+        }
+      },
+      "gru_attention": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.00391358882188797,
+          "sadness": 0.0022376244887709618,
+          "anger": 0.8643903136253357,
+          "fear": 0.04821298271417618,
+          "surprise": 0.05352645367383957,
+          "disgust": 0.9647809863090515,
+          "neutral": 0.025861620903015137,
+          "love": 0.00010891842975979671
+        }
+      },
+      "gru_contrast": {
+        "labels": [
+          "anger",
+          "disgust"
+        ],
+        "scores": {
+          "joy": 0.014618974179029465,
+          "sadness": 0.0068267714232206345,
+          "anger": 0.8350839018821716,
+          "fear": 0.011037870310246944,
+          "surprise": 0.12251704931259155,
+          "disgust": 0.869397759437561,
+          "neutral": 0.02832084149122238,
+          "love": 2.0459845472942106e-05
+        }
+      }
+    }
+  ]
+}

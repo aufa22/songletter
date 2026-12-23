@@ -1,0 +1,49 @@
+"""Run from the repository root with python -m unittest test_web."""
+import unittest
+from unittest.mock import patch
+import requests
+from streamlit.testing.v1 import AppTest
+
+
+class WebTest(unittest.TestCase):
+    @patch("src.covers.cover_url", side_effect=requests.Timeout)
+    def test_letters(self, lookup):
+        app = AppTest.from_file("app.py", default_timeout=120).run()
+
+        def send(text):
+            app.text_area[0].set_value(text)
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            self.assertFalse(app.error)
+
+        for text in ["  ", "🥹💔", "123!!"]:
+            send(text)
+            self.assertTrue(app.warning)
+            self.assertNotIn("results", app.session_state)
+        send("Aku salting banget digombalin 🥹")
+        _, results = app.session_state.results
+        self.assertEqual(len(results), 2)
+        urls = []
+        for _, ranked, labels, songs, warning in results:
+            self.assertEqual(len(ranked), 6)
+            self.assertTrue(labels)
+            self.assertFalse(warning)
+            self.assertEqual(len(songs), 5)
+            self.assertFalse(any(s['cover'] for s in songs))
+            urls.extend(s['url'] for s in songs)
+        self.assertEqual(len(set(urls)), 10)
+        self.assertTrue(lookup.called)
+        app.selectbox[0].select("English").run()
+        self.assertEqual(app.button[0].label, "Send letter")
+        self.assertEqual(app.session_state.results[1], results)
+        send("I am very happy " * 50)
+        self.assertIn("32", app.info[0].value)
+        app.selectbox[1].select(0.55).run()
+        self.assertNotIn("results", app.session_state)
+        send("I love my friends & family! <3")
+        self.assertFalse(app.info)
+        self.assertTrue(app.session_state.results[1])
+        with patch("src.recommender.load_catalog", side_effect=FileNotFoundError):
+            send("Today was good.")
+            for result in app.session_state.results[1]:
+                self.assertEqual(result[-1], "catalog_error")

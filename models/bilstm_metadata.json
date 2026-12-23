@@ -1,0 +1,39 @@
+{
+  "labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust",
+    "neutral",
+    "love"
+  ],
+  "attention_heads": 4,
+  "synthetic_count": 3281,
+  "max_len": 32,
+  "threshold": 0.3,
+  "seconds": 31.72,
+  "best_epoch": 3,
+  "parameters": 1004008,
+  "thresholds": {
+    "joy": 0.38,
+    "sadness": 0.48,
+    "anger": 0.42,
+    "fear": 0.74,
+    "surprise": 0.36,
+    "disgust": 0.51,
+    "neutral": 0.27,
+    "love": 0.42
+  },
+  "positive_weights": {
+    "joy": 1.0,
+    "sadness": 2.0352869033813477,
+    "anger": 1.643499732017517,
+    "fear": 3.6091442108154297,
+    "surprise": 1.6790202856063843,
+    "disgust": 3.6305978298187256,
+    "neutral": 1.0643330812454224,
+    "love": 2.4223248958587646
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "model": "gru",
+  "labels": [
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust",
+    "neutral",
+    "love"
+  ],
+  "attention_heads": 4,
+  "synthetic_count": 5139,
+  "max_len": 32,
+  "threshold": 0.3,
+  "seconds": 124.05,
+  "best_epoch": 2,
+  "parameters": 1004136,
+  "pair_count": 929,
+  "margin": 0.5,
+  "pair_weight": 0.35,
+  "thresholds": {
+    "joy": 0.33,
+    "sadness": 0.39,
+    "anger": 0.31,
+    "fear": 0.52,
+    "surprise": 0.33,
+    "disgust": 0.57,
+    "neutral": 0.31,
+    "love": 0.33
+  },
+  "positive_weights": {
+    "joy": 1.0,
+    "sadness": 1.887864589691162,
+    "anger": 1.6606334447860718,
+    "fear": 3.4763901233673096,
+    "surprise": 1.7002509832382202,
+    "disgust": 3.6765055656433105,
+    "neutral": 1.068022608757019,
+    "love": 2.248934030532837
+  },
+  "micro_f1": 0.6195579865474167,
+  "macro_f1": 0.5832688880888028,
+  "precision": 0.5530482977038796,
+  "recall": 0.7042513863216266,
+  "exact_match": 0.4392850562004791,
+  "hamming_loss": 0.1185507646950433,
+  "per_label": {
+    "joy": {
+      "precision": 0.723331709693132,
+      "recall": 0.7722308892355694,
+      "f1-score": 0.7469818913480886,
+      "support": 1923.0
+    },
+    "sadness": {
+      "precision": 0.5845272206303725,
+      "recall": 0.5382585751978892,
+      "f1-score": 0.5604395604395604,
+      "support": 379.0
+    },
+    "anger": {
+      "precision": 0.3585237258347979,
+      "recall": 0.5619834710743802,
+      "f1-score": 0.43776824034334766,
+      "support": 726.0
+    },
+    "fear": {
+      "precision": 0.5555555555555556,
+      "recall": 0.6632653061224489,
+      "f1-score": 0.6046511627906976,
+      "support": 98.0
+    },
+    "surprise": {
+      "precision": 0.3917525773195876,
+      "recall": 0.44903988183161003,
+      "f1-score": 0.4184445973847213,
+      "support": 677.0
+    },
+    "disgust": {
+      "precision": 0.5463917525773195,
+      "recall": 0.43089430894308944,
+      "f1-score": 0.4818181818181818,
+      "support": 123.0
+    },
+    "neutral": {
+      "precision": 0.53125,
+      "recall": 0.8276440962506995,
+      "f1-score": 0.647123167796981,
+      "support": 1787.0
+    },
+    "love": {
+      "precision": 0.7310606060606061,
+      "recall": 0.8109243697478992,
+      "f1-score": 0.7689243027888446,
+      "support": 238.0
+    }
+  },
+  "test_count": 5427,
+  "unseen_count": 5385,
+  "unseen": {
+    "micro_f1": 0.6182927736846022,
+    "macro_f1": 0.5819513919966413,
+    "precision": 0.5517332979147297,
+    "recall": 0.7031144211238998,
+    "exact_match": 0.43676880222841225,
+    "hamming_loss": 0.11905756731662025
+  },
+  "multilabel_count": 513,
+  "multilabel_exact": 103,
+  "fallback_count": 14,
+  "examples": {
+    "I love you so much. I am grateful to have you in my life.": {
+      "joy": 0.8240752816200256,
+      "sadness": 0.0037584551610052586,
+      "anger": 0.002637905767187476,
+      "fear": 0.003314155852422118,
+      "surprise": 0.008360065519809723,
+      "disgust": 0.00030905180028639734,
+      "neutral": 0.006049187853932381,
+      "love": 0.9425287246704102
+    },
+    "He gave me flowers on our date and I couldn't stop blushing.": {
+      "joy": 0.057720333337783813,
+      "sadness": 0.2455580085515976,
+      "anger": 0.1444391906261444,
+      "fear": 0.14199022948741913,
+      "surprise": 0.027234401553869247,
+      "disgust": 0.02699175663292408,
+      "neutral": 0.12645217776298523,
+      "love": 0.9060015082359314
+    },
+    "I was embarrassed when I fell in front of my class.": {
+      "joy": 0.08991949260234833,
+      "sadness": 0.6611618995666504,
+      "anger": 0.06144050508737564,
+      "fear": 0.6622837781906128,
+      "surprise": 0.11714918911457062,
+      "disgust": 0.08312651515007019,
+      "neutral": 0.031565409153699875,
+      "love": 0.16121900081634521
+    },
+    "I love you so much, thank you for being here!": {
+      "joy": 0.9804394841194153,
+      "sadness": 0.0002789778227452189,
+      "anger": 0.0004371982940938324,
+      "fear": 0.0006924383342266083,
+      "surprise": 0.0024376625660806894,
+      "disgust": 3.217996345483698e-05,
+      "neutral": 0.0014431265881285071,
+      "love": 0.8365176320075989
+    },
+    "I'm so happy but scared about tomorrow.": {
+      "joy": 0.8627305626869202,
+      "sadness": 0.011132213287055492,
+      "anger": 0.0014896487118676305,
+      "fear": 0.88765549659729,
+      "surprise": 0.06801687926054001,
+      "disgust": 0.008103984408080578,
+      "neutral": 0.0010758030693978071,
+      "love": 0.041088130325078964
+    },
+    "I am so sad and angry that you lied to me.": {
+      "joy": 0.013578132726252079,
+      "sadness": 0.7271665334701538,
+      "anger": 0.32450228929519653,
+      "fear": 0.0132400281727314,
+      "surprise": 0.10652410984039307,
+      "disgust": 0.26818662881851196,
+      "neutral": 0.017124388366937637,
+      "love": 0.0003059818991459906
+    },
+    "I'm scared and nervous about my exam.": {
+      "joy": 0.018958333879709244,
+      "sadness": 0.11022821813821793,
+      "anger": 0.010398638434708118,
+      "fear": 0.9921340346336365,
+      "surprise": 0.041369080543518066,
+      "disgust": 0.027115900069475174,
+      "neutral": 0.0017017694190144539,
+      "love": 0.15239405632019043
+    },
+    "I feel excited but also a little nervous about tomorrow...": {
+      "joy": 0.7698543071746826,
+      "sadness": 0.03436489403247833,
+      "anger": 0.011083517223596573,
+      "fear": 0.7656407952308655,
+      "surprise": 0.06973708420991898,
+      "disgust": 0.01963258534669876,
+      "neutral": 0.01462599541991949,
+      "love": 0.07655032724142075
+    }
+  },
+  "fixed_threshold": {
+    "micro_f1": 0.6087201521448193,
+    "macro_f1": 0.5569015344848776,
+    "precision": 0.5240116420082465,
+    "recall": 0.7260964543774155,
+    "exact_match": 0.40667035194398377,
+    "hamming_loss": 0.12794822185369448
+  },
+  "merged_seven": {
+    "micro_f1": 0.6269639383510399,
+    "macro_f1": 0.5610762055661185,
+    "precision": 0.5607601713062098,
+    "recall": 0.7108924329826942,
+    "exact_match": 0.4562373318592224,
+    "hamming_loss": 0.1312485193082208
+  }
+}

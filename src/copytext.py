@@ -2,6 +2,8 @@
 
 COPY = {
     "Indonesia": {
+        "words": "Tulis beberapa kata tentang perasaanmu. Emoji boleh ikut disertakan.",
+        "truncated": "Model hanya membaca {n} token pertama dalam bahasa Inggris. Coba ringkas ceritamu agar bagian penting ikut terbaca.",
         "covers": "Memuat sampul dari Spotify…",
         "language": "Bahasa curhatan",
         "question": "Apa yang kamu rasakan?",
@@ -20,10 +22,12 @@ COPY = {
         "link": "Buka {title} oleh {artist} di Spotify",
         "footer": "Pilih lagu untuk membuka Spotify. Lagu diacak sesuai emosi yang terdeteksi.",
         "emotions": {"love": "Cinta", "joy": "Senang", "sadness": "Sedih", "anger": "Marah",
-                     "fear": "Takut", "surprise": "Terkejut", "disgust": "Jijik", "neutral": "Netral"},
+                     "fear": "Takut", "neutral": "Netral"},
         "moods": {"Romantic": "Romantis", "Happy": "Ceria", "Sad": "Sedih", "Energetic": "Bersemangat", "Calm": "Tenang"},
     },
     "English": {
+        "words": "Describe how you feel in words. You can include emojis too.",
+        "truncated": "The models only read the first {n} English tokens. Try shortening your letter to include the key details.",
         "covers": "Loading artwork from Spotify…",
         "language": "Language",
         "question": "How are you feeling?",

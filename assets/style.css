@@ -18,11 +18,11 @@ header[data-testid="stHeader"]{display:none}
 .st-key-desk [role="group"],.st-key-desk .stTextArea div:has(>textarea){
   color:var(--ink);background:#fff4de66;border:1.5px solid var(--ink);border-radius:9px;
   font:1.68cqw var(--type);min-height:0;box-shadow:none}
-.st-key-desk [role="group"]{height:3.6cqw}
+.st-key-desk [role="group"]{height:max(34px,3.6cqw)}
 .st-key-language [role="group"]{border:0;background:transparent;font:2cqw Elite}
 .st-key-desk [role="group"] svg{color:var(--ink)}
 .st-key-letter{top:52%;left:8.7%;width:48.5%!important}
-.st-key-letter textarea{height:7.1cqw!important;min-height:0!important;resize:none;font:1.6cqw/1.28 var(--type);color:var(--ink);-webkit-text-fill-color:var(--ink);padding:1.05cqw}
+.st-key-letter textarea{height:7.1cqw!important;min-height:0!important;resize:none;font:max(16px,1.6cqw)/1.28 var(--type);color:var(--ink);-webkit-text-fill-color:var(--ink);padding:1.05cqw}
 .st-key-letter textarea::placeholder{opacity:.75}
 .st-key-letter [data-testid="stWidgetInstructions"]{display:none}
 .st-key-send{top:70.5%;left:16%;width:32%!important}
@@ -46,7 +46,7 @@ header[data-testid="stHeader"]{display:none}
 .score>div,.score i{display:block;background:#643e2726;border-radius:2em;height:.78em}
 .score i{background:var(--bar,#536b72)}
 .score span:last-child{text-align:right}
-.note summary{cursor:pointer;font:1.42cqw var(--type);margin:.7em 0;color:#364b60}
+.note summary{cursor:pointer;font:max(13px,1.42cqw) var(--type);margin:.7em 0;color:#364b60}
 .stApp .track{display:grid;grid-template-columns:23% 1fr 10%;align-items:center;gap:4%;padding:1.05cqw 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .photo{--photos:url(photos.webp);background-size:1000% 100%;background-repeat:no-repeat;aspect-ratio:1;border-radius:8px}
 .photo[style*="https"]{background-size:contain,1000% 100%}
@@ -62,19 +62,19 @@ header[data-testid="stHeader"]{display:none}
  .st-key-desk>div:has(.brand){top:4%}
  .brand{font-size:8.5cqw}
  .st-key-language{width:36%!important;top:1.7%}
- .st-key-desk [role="group"]{font-size:3.8cqw;height:10cqw}
+ .st-key-desk [role="group"]{font-size:max(13px,3.8cqw);height:10cqw}
  .st-key-desk>div:has(.question){left:5%;top:24%;width:70%}
  .stApp h1.question{font-size:8cqw}
  .st-key-letter{top:46%;left:5%;width:70%!important}
- .st-key-letter textarea{font-size:4cqw;height:17cqw!important;padding:2cqw}
- .st-key-send{top:65%;left:11%;width:56%!important}
+ .st-key-letter textarea{font-size:max(16px,4cqw);height:max(60px,17cqw)!important;padding:2cqw}
+ .st-key-send{top:66%;left:11%;width:56%!important}
  .st-key-send button{height:12cqw}
  .st-key-send button p,.st-key-send button span{font-size:5cqw}
  :is(.st-key-threshold_Indonesia,.st-key-threshold_English){width:74%!important;top:86%}
  .letters{grid-template-columns:1fr;font-size:4cqw}
  .stApp .note h2{font-size:8cqw}
- .note summary{font-size:3.6cqw}
- .score,.artist{font-size:3.6cqw}
+ .note summary{font-size:max(13px,3.6cqw)}
+ .score,.artist{font-size:max(13px,3.6cqw)}
  .artist b{font-size:4.6cqw}
  .arrow{font-size:5cqw}
  .stApp .track{padding:2cqw 0}

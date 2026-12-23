@@ -2,10 +2,8 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import streamlit as st
-import tensorflow as tf
-from tensorflow.keras.preprocessing.text import tokenizer_from_json
-from src.preprocessing import prepare_texts
-from src.recommender import recommend
+import csv
+from src.recommender import MOODS, recommend
 
 from src.thresholds import select_emotions
 from src.copytext import COPY
@@ -19,6 +17,9 @@ ui = COPY[language]
 
 @st.cache_resource(show_spinner=False)
 def load_artifacts(choice, modified):
+    import tensorflow as tf
+    from tensorflow.keras.preprocessing.text import tokenizer_from_json
+
     model_path = f"models/{choice}.keras"
     tokenizer_path = f"models/{choice}_tokenizer.json"
     metadata_path = f"models/{choice}_metadata.json"
@@ -39,23 +40,25 @@ def load_translator(modified):
 
 
 def predict(artifacts, text):
+    from src.preprocessing import prepare_texts
     model, tokenizer, meta = artifacts
     x, _ = prepare_texts([text], max_len=meta["max_len"], tokenizer=tokenizer)
     scores = model(x, training=False).numpy()[0]
     return sorted(zip(meta["labels"], scores), key=lambda item: item[1], reverse=True)
 
 
-def prepare_result(name, ranked, threshold):
+def prepare_result(name, ranked, threshold, exclude=()):
+    ranked = [(label, score) for label, score in ranked if label in MOODS]
     emotions = select_emotions(ranked, threshold)
     try:
-        songs = recommend(emotions) if emotions else []
-    except (OSError, UnicodeError):
+        songs = recommend(emotions, exclude=exclude) if emotions else []
+    except (OSError, UnicodeError, csv.Error):
         return name, ranked, emotions, [], "catalog_error"
     warning = "" if songs else "no_songs"
     return name, ranked, emotions, songs, warning
 
 
-if submit or st.session_state.get("augmented_result_input") != (text_input, threshold):
+if submit or st.session_state.get("six_emotion_result_input") != (text_input, threshold):
     st.session_state.pop("results", None)
 
 if submit:
@@ -63,6 +66,9 @@ if submit:
     model_text = text_input.strip()
     if not model_text:
         st.warning(ui["empty"])
+        st.stop()
+    if not any(c.isalpha() for c in model_text):
+        st.warning(ui["words"])
         st.stop()
     if language == "Indonesia":
         try:
@@ -82,11 +88,18 @@ if submit:
         for name in ("BiLSTM", "GRU"):
             path = f"models/{name.lower()}.keras"
             modified = os.stat(path).st_mtime_ns if os.path.isfile(path) else None
-            models[name] = load_artifacts(name.lower(), modified)
+            try:
+                models[name] = load_artifacts(name.lower(), modified)
+            except (OSError, ValueError, TypeError, KeyError):
+                models[name] = None
         with ThreadPoolExecutor(max_workers=2) as pool:
             jobs = {name: pool.submit(predict, model, model_text)
                     for name, model in models.items() if model}
 
+    from src.preprocessing import clean_text
+    truncated = [meta["max_len"] for _, tokenizer, meta in filter(None, models.values())
+                 if len(tokenizer.texts_to_sequences([clean_text(model_text)])[0]) > meta["max_len"]]
+    st.session_state.truncation_limit = min(truncated, default=None)
     results = []
     for name, artifacts in models.items():
         ranked = jobs[name].result() if name in jobs else []
@@ -94,14 +107,17 @@ if submit:
         if threshold == "auto":
             metadata = artifacts[2] if artifacts else {}
             level = metadata.get("thresholds", metadata.get("threshold", 0.30))
-        results.append(prepare_result(name, ranked, level))
+        used = {song["url"] for _, _, _, tracks, _ in results for song in tracks}
+        results.append(prepare_result(name, ranked, level, exclude=used))
     with st.spinner(ui["covers"]):
         attach_covers([song for _, _, _, songs, _ in results for song in songs])
-    st.session_state.augmented_result_input = (text_input, threshold)
+    st.session_state.six_emotion_result_input = (text_input, threshold)
     st.session_state.results = (translation, results)
 
 if "results" in st.session_state:
     translation, results = st.session_state.results
+    if st.session_state.get("truncation_limit"):
+        st.info(ui["truncated"].format(n=st.session_state.truncation_limit))
     if translation:
         with st.expander(ui["translation"]):
             st.text(translation)

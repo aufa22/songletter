@@ -6,7 +6,18 @@ venv/
 .ipynb_checkpoints/
 data/*
 !data/README.md
+!data/data_moods_spotify.csv
 models/*
 !models/README.md
 .streamlit/
 .DS_Store
+
+# Only ship final Attention checkpoints and their inference files.
+!models/bilstm.keras
+!models/bilstm_metadata.json
+!models/bilstm_tokenizer.json
+!models/bilstm_history.csv
+!models/gru.keras
+!models/gru_metadata.json
+!models/gru_tokenizer.json
+!models/gru_history.csv

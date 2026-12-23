@@ -1,252 +1,241 @@
-# Songletter
+# Songletter 💌
 
-Klasifikasi Emosi Multilabel pada Teks Menggunakan BiLSTM dan GRU untuk Rekomendasi Musik Berbasis Web
+**Klasifikasi Emosi Multilabel pada Teks Menggunakan BiLSTM dan GRU untuk Rekomendasi Musik Berbasis Web**
 
-Proyek ini membangun sistem yang:
-1. menerima teks berbahasa Indonesia atau Inggris dari pengguna,
-2. memprediksi beberapa emosi sekaligus (*multi-label classification*) menggunakan model BiLSTM dan GRU,
-3. mengubah hasil prediksi emosi menjadi rekomendasi musik,
-4. menampilkan hasilnya melalui aplikasi web berbasis Streamlit.
+UAP Machine Learning · Modul 6 · Kelas 7A · [@aufa22](https://github.com/aufa22)
 
-## Dataset
+[Instalasi](#instalasi) · [Dataset](#dataset) · [Arsitektur](#arsitektur) · [Hasil evaluasi](#hasil-evaluasi) · [Analisis kesalahan](results/analisis/README.md) · [Lima grafik dalam PDF](results/analisis/Songletter.pdf)
 
-Menggunakan **GoEmotions** dari Google Research:
-https://huggingface.co/datasets/google-research-datasets/go_emotions
+**Live demo** · Deployment publik belum tersedia. Aplikasi dapat dijalankan secara lokal dengan dua model yang disertakan.
 
-GoEmotions berisi komentar Reddit berbahasa Inggris dengan anotasi 27 kategori emosi dan satu kategori `neutral`. Skrip mengunduh [TSV resmi Google Research](https://github.com/google-research/google-research/tree/master/goemotions/data) dan memetakan label ke enam kelompok Ekman ditambah neutral dan love. Songletter memisahkan love dari joy. Setiap teks dapat memuat beberapa kelompok.
+![Tampilan Songletter dengan kolom surat dan hasil kedua model](results/web/songletter-1366.png)
 
-Mode Indonesia menerjemahkan teks di server Songletter sebelum meneruskannya ke model emosi berbahasa Inggris. Saat pertama kali dipakai, aplikasi mengunduh [konversi CTranslate2](https://huggingface.co/Sams200/opus-mt-id-en) dari model [OPUS-MT Indonesia–Inggris oleh Helsinki-NLP](https://huggingface.co/Helsinki-NLP/opus-mt-id-en). Curhatan diproses di server Songletter dan tidak dikirim ke layanan penerjemahan eksternal. Skor pengujian GoEmotions mengukur model pada teks bahasa Inggris asli.
+## Latar belakang dan tujuan
 
-## Struktur repository
+“Aku senang akhirnya lulus, tapi sedih harus berpisah.” Satu pilihan mood sulit mewakili kedua perasaan dalam kalimat ini. Songletter meminta pengguna menulis surat singkat, lalu menampilkan emosi yang dikenali oleh dua model beserta rekomendasi lagu untuk masing-masing hasil.
 
-```text
-songletter/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── config/
-│   └── labels.json
-├── data/
-│   └── README.md
-├── models/
-│   └── README.md
-├── notebooks/
-│   └── README.md
-└── src/
-    ├── __init__.py
-    ├── data_loader.py
-    ├── preprocessing.py
-    ├── model.py
-    ├── train.py
-    ├── evaluate.py
-    └── recommender.py
-```
+Proyek ini menguji kemampuan BiLSTM dan GRU mengenali beberapa emosi sekaligus. Kedua arsitektur memakai data, mekanisme attention, dan prosedur evaluasi yang sama. Rekomendasi musik memakai pemetaan mood yang dirancang terpisah sehingga hubungan antara prediksi teks dan pilihan lagu dapat ditelusuri.
+
+## Cara menggunakan Songletter
+
+1. Pilih bahasa sesuai teks yang akan ditulis, Indonesia atau Inggris.
+2. Tulis curhatan hingga 800 karakter. Gunakan kalimat singkat karena model membaca 32 token pertama setelah praproses bahasa Inggris.
+3. Biarkan **Ambang otomatis** aktif untuk memakai ambang hasil validasi. Pilihan manual menerapkan satu ambang ke semua emosi.
+4. Tekan **Kirim surat**. Bandingkan label dan skor BiLSTM dengan GRU. Buka **Skor lainnya** atau **Lihat hasil terjemahan** untuk menelusuri prediksi.
+5. Pilih judul lagu untuk membuka halaman track di Spotify. Daftar lagu bisa berubah saat surat yang sama dikirim ulang.
+
+<details>
+<summary>Pratinjau HP dan tablet</summary>
+
+<img src="results/web/songletter-390.png" width="30%" alt="Satu kolom hasil di layar HP">
+<img src="results/web/songletter-768.png" width="60%" alt="Dua kolom hasil di layar tablet">
+
+[Lihat hasil pengujian tampilan dan fungsi](results/web/README.md)
+
+</details>
 
 ## Instalasi
 
-Eksperimen ini menggunakan Python 3.12.14.
+Gunakan **Python 3.12**, Git, dan koneksi internet untuk instalasi. Pengujian dilakukan pada Windows dengan Python 3.12.14. [Model final](models/README.md) sudah disertakan sehingga aplikasi dapat dicoba tanpa pelatihan ulang.
 
 ```bash
 git clone https://github.com/aufa22/songletter.git
 cd songletter
-
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
-
-pip install -r requirements.txt
 ```
 
-## Alur menjalankan proyek
+### Windows PowerShell
 
-### 1. Latih model
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+### Linux dan macOS
 
 ```bash
-python -m src.train --model bilstm --epochs 8
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Untuk GRU:
+Buka alamat lokal yang dicetak Streamlit, biasanya [localhost:8501](http://localhost:8501). Jalankan perintah dari direktori utama proyek. Tekan Ctrl+C di terminal untuk menghentikan server.
 
-```bash
-python -m src.train --model gru --epochs 8
+Saat pertama kali menerima teks Indonesia, server mengunduh [model OPUS-MT dalam format CTranslate2](https://huggingface.co/Sams200/opus-mt-id-en). Jika unduhan gagal, periksa akses ke Hugging Face atau coba surat berbahasa Inggris dengan mode English. Terjemahan berjalan di server aplikasi. Permintaan sampul ke Spotify hanya menggunakan URL lagu.
+
+## Dataset
+
+### GoEmotions
+
+Songletter memakai pembagian resmi [GoEmotions dari Google Research](https://github.com/google-research/google-research/tree/master/goemotions/data), yang juga tersedia melalui [Hugging Face, konfigurasi simplified](https://huggingface.co/datasets/google-research-datasets/go_emotions). Dataset berisi komentar Reddit dalam bahasa Inggris. [Pemuat data](src/data_loader.py) mengunduh TSV asli saat pelatihan atau evaluasi pertama.
+
+| Bagian | Teks asli | Tujuan |
+|---|---:|---|
+| Latih | 43.410 | Mempelajari kosakata dan bobot model |
+| Validasi | 5.426 | Memilih epoch dan ambang setiap emosi |
+| Uji | 5.427 | Membandingkan hasil prediksi |
+| **Total** | **54.263** | **5.397 teks memiliki beberapa label setelah pemetaan** |
+
+[Augmentasi](src/augment.py) menambahkan 3.281 teks sintetis ke data latih, termasuk 1.445 contoh multilabel. Rasio tambahan sekitar 7,56% dari data latih asli. Total akhir **46.691 teks latih**. Validasi dan pengujian hanya menggunakan data asli.
+
+![Jumlah teks per label, seluruh pembagian asli](results/analisis/distribusi.png)
+
+Satu komentar dapat masuk beberapa batang. Senang muncul pada 19.793 teks dan Takut pada 929 teks. Pembobotan kelas memperbesar kontribusi kesalahan pada contoh positif yang jarang muncul.
+
+### Delapan label pelatihan dan enam emosi web
+
+Dari 27 kategori emosi dan Netral, pemetaan Ekman menghasilkan enam kelompok emosi. Songletter mempertahankan Netral dan memisahkan Cinta dari Senang. Kedua model menghasilkan delapan skor. Web menyaring Jijik dan Terkejut **sebelum** menerapkan ambang. Jika tak ada skor yang lolos, web memilih skor tertinggi dari enam emosi aktif.
+
+| Emosi web | Label model | Mood musik |
+|---|---|---|
+| Senang | joy | Happy, Energetic |
+| Sedih | sadness | Sad, Calm |
+| Cinta | love | Romantic |
+| Marah | anger | Energetic, Calm |
+| Takut | fear | Calm |
+| Netral | neutral | Calm, Happy |
+
+### Katalog musik
+
+[Katalog utama](data/README.md) berisi 686 lagu dari [Musicblogger](https://www.kaggle.com/datasets/musicblogger/spotify-music-data-to-identify-the-moods) dengan tambahan tautan Spotify. **Status lisensi sumber tercatat Unknown. Izin redistribusi publik belum terkonfirmasi.** Kurasi tambahan tersedia di [playlists.csv](config/playlists.csv), [catalog.csv](config/catalog.csv) dan [romance.csv](config/romance.csv). Setelah penggabungan, terdapat 883 ID unik. Tanpa CSV utama, tersedia 205 ID kurasi. Variabel lingkungan `SONGLETTER_CATALOG` dapat menunjuk CSV pengganti.
+
+[Rekomendasi](src/recommender.py) mengutamakan playlist pribadi pada empat dari lima posisi per model. Posisi terakhir mengutamakan katalog lain. Jika kandidat terbatas, sumber lain mengisi tempat yang tersisa. Pemilihan diacak dengan artis berbeda per daftar dan ID lagu berbeda antarmodel. [Sampul](src/covers.py) dimuat melalui [Spotify oEmbed](https://developer.spotify.com/documentation/embeds/reference/oembed) dengan ilustrasi lokal sebagai cadangan. Model emosi hanya dilatih pada teks.
+
+## Arsitektur
+
+```mermaid
+flowchart TD
+  A[Surat pengguna] --> B{Bahasa}
+  B -->|Indonesia| C[Normalisasi slang dan terjemahan]
+  B -->|Inggris| D[Pembersihan dan tokenisasi]
+  C --> D
+  D --> E[Padding atau pemotongan hingga 32 token]
+  E --> F[Embedding dan BiLSTM]
+  E --> G[Embedding dan GRU]
+  F --> H[Attention 4 kepala dan sigmoid]
+  G --> I[Attention 4 kepala dan sigmoid]
+  H --> J[Seleksi emosi BiLSTM]
+  I --> K[Seleksi emosi GRU]
+  J --> L[Rekomendasi BiLSTM]
+  K --> M[Rekomendasi GRU]
 ```
 
-Model terbaik disimpan di folder `models/` beserta tokenizer dan metadata label.
+[Normalisasi](src/translation.py) mengubah beberapa istilah sehari-hari, misalnya *salting* menjadi *tersipu*. [Praproses](src/preprocessing.py) mengubah huruf menjadi kecil, membersihkan URL dan spasi, lalu menggunakan tokenizer masing-masing model. Kata di luar kosakata dipetakan ke token OOV.
 
-### 2. Evaluasi model
+| Konfigurasi | BiLSTM Attention | GRU Attention |
+|---|---|---|
+| Arah pembacaan | Maju dan mundur | Maju |
+| Unit recurrent | 32 per arah | 64 |
+| Parameter | 1.004.008 | 1.004.136 |
+| Kosakata maksimum dan dimensi embedding | 15.000 × 64 | 15.000 × 64 |
+| Attention | 4 kepala aditif | 4 kepala aditif |
+| Lapisan klasifikasi | Dense 64, ReLU | Dense 64, ReLU |
+| Keluaran | 8 sigmoid | 8 sigmoid |
 
-```bash
-python -m src.evaluate --model bilstm
-python -m src.evaluate --model gru
-python -m src.compare
-```
+Setiap kepala attention mempelajari bobot untuk posisi kata. Posisi padding diabaikan. Empat ringkasan berbobot digabungkan sebelum klasifikasi. Sigmoid memberi skor independen per label sehingga persentase tidak harus berjumlah 100%. Detail tersedia di [model.py](src/model.py).
 
-Evaluasi mencakup micro-F1, macro-F1, precision, recall, dan subset accuracy.
+### Pelatihan dan pemilihan ambang
 
-### 3. Jalankan aplikasi web
+[Pelatihan](src/train.py) menggunakan Adam, weighted binary cross-entropy, batch 256, seed 42, dropout 0,35 dan 0,25, serta batas delapan epoch. Bobot positif tiap label adalah akar rasio frekuensi label terbanyak terhadap frekuensi label tersebut, dibatasi hingga 6. [Pencarian ambang](src/thresholds.py) mengoptimalkan Macro-F1 pada validasi dengan mencoba nilai 0,05 hingga 0,90 per label.
 
-```bash
-streamlit run app.py
-```
+![Kurva loss pelatihan dan validasi](results/analisis/loss.png)
 
-Aplikasi membutuhkan salah satu checkpoint hasil pelatihan. Jika checkpoint belum tersedia, aplikasi akan menampilkan petunjuk untuk melatih model terlebih dahulu.
+Kedua model mencapai loss validasi terendah pada epoch 3. Loss latih terus turun saat loss validasi naik pada epoch 4 dan 5. Pola ini mengindikasikan overfitting. Early stopping menghentikan pelatihan setelah dua epoch tanpa perbaikan dan memulihkan bobot epoch 3.
 
-## Rancangan metode
+## Hasil evaluasi
 
-- **Masukan:** teks bebas.
-- **Representasi:** tokenisasi dan padding sequence.
-- **Model:** embedding → BiLSTM atau GRU → attention pooling → dense → sigmoid.
-- **Keluaran:** probabilitas untuk setiap label emosi.
-- **Keputusan multilabel:** mode otomatis menggunakan ambang tiap emosi dari data validasi. Ambang manual berlaku untuk semua emosi. Jika semua skor di bawah ambang, sistem memilih skor tertinggi.
-- **Rekomendasi musik:** pemilihan acak hingga lima artis berbeda berdasarkan emosi dan mood lagu.
+**Cakupan angka di bawah adalah delapan label pada 5.427 teks uji bahasa Inggris.** Evaluasi ini tidak mengukur kualitas terjemahan, tampilan enam emosi, atau kepuasan pendengar terhadap rekomendasi.
 
-Karena satu teks dapat memiliki beberapa emosi, lapisan keluaran menggunakan `sigmoid` (bukan `softmax`) dan fungsi loss `binary_crossentropy`.
-
-## Pengembangan lanjutan
-
-- Uji stabilitas hasil dengan beberapa seed.
-- Tambahkan confusion analysis per label dan kurva precision-recall.
-- Ganti katalog musik contoh dengan API katalog musik yang sah/berizin.
-- Untuk rekomendasi personal, tambahkan preferensi genre, bahasa, dan tempo.
-
-## Batasan
-
-Songletter membaca `data/data_moods_spotify.csv` atau file bernama sama di folder induk proyek. Katalog lokal berasal dari [Musicblogger di Kaggle](https://www.kaggle.com/datasets/musicblogger/spotify-music-data-to-identify-the-moods), dengan tambahan kolom `Link Spotify`. Lisensi tercatat Unknown. CSV tidak disertakan dalam Git. Pemetaan emosi ke mood merupakan aturan aplikasi. Prediksi emosi bukan diagnosis psikologis.
-## Attention dan augmentasi seimbang
-
-Lapisan setelah BiLSTM atau GRU mempelajari empat distribusi bobot atas token. Softmax mengabaikan padding, lalu empat ringkasan berbobot digabungkan sebelum klasifikasi sigmoid. Skor setiap emosi memakai ambang tersendiri dari data validasi. Aplikasi tidak memaksa label melalui aturan kata kunci.
-
-Sebanyak 43.410 contoh asli dan 3.281 contoh sintetis membentuk 46.691 teks latih. Data tambahan mencakup 1.445 contoh multilabel, pasangan afirmasi dan negasi serta variasi konteks. Jumlah kemunculan per label di bagian sintetis berkisar dari 419 hingga 740, sebelumnya 24 hingga 829. Distribusi keseluruhan masih tidak seimbang. Data validasi berisi 5.426 contoh resmi.
-
-Kedua model dilatih dari awal dengan seed 42 dan mencapai loss validasi minimum pada epoch ke-3. Perbandingan terhadap versi pooling rata-rata sebelumnya mengukur perubahan arsitektur dan data sekaligus. Bobot positif dan ambang dihitung ulang dengan metode yang sama. Pengujian berulang pada kumpulan contoh yang sama dapat membuat perkiraan kemampuan generalisasi terlalu optimistis.
-
-| Versi | Micro-F1 | Macro-F1 | Seluruh label tepat | Tepat khusus 513 teks multilabel |
-|---|---:|---:|---:|---:|
-| BiLSTM sebelumnya | 58,57% | 51,73% | 43,43% | 57 |
-| BiLSTM attention | 61,89% | 58,22% | 45,68% | 99 |
-| GRU sebelumnya | 59,01% | 52,27% | 43,76% | 87 |
-| GRU attention | 63,49% | 59,27% | 45,79% | 107 |
-
-![F1 per emosi pada 5.427 teks uji GoEmotions](results/attention.png)
-
-Untuk membandingkan versi, siapkan model sebelumnya beserta tokenizer dan metadata di `models/pre_attention/` dan laporan JSON sebelumnya di `results/pre_attention/`. Jalankan `python -m src.train`, `python -m src.evaluate`, `python -m src.compare`, lalu `python -m src.context_eval`. [Laporan konteks](results/context.json) mencatat 40 curhatan buatan terpisah dan 22 contoh diagnostik. Pada 40 curhatan, BiLSTM meningkat dari 18 menjadi 25 hasil tepat penuh dan GRU dari 18 menjadi 27. Tidak ada duplikat persis setelah penerjemahan, tetapi satu contoh memiliki kemiripan kosinus 0,93 dengan data latih. Sampel ini kecil dan labelnya belum divalidasi penilai lain.
-
-### Contoh diagnostik
-
-Persentase berikut merupakan skor sigmoid yang dibulatkan. Tanda * menandai teks yang juga ditemukan dalam data latih baru setelah normalisasi. Contoh diagnostik tidak masuk perhitungan skor 40 curhatan.
-
-| Teks | BiLSTM lama | BiLSTM baru | GRU lama | GRU baru |
-|---|---|---|---|---|
-| hari ini nilai ujianku memuaskan | Joy 83% | Joy 88% | Neutral 37% | Joy 99% |
-| hari ini nilai ujianku tidak memuaskan | Joy 74% | Sadness 90% | Surprise 55%, Joy 52% | Joy 41% |
-| hari ini nilai ujianku kurang memuaskan | Joy 52%, Neutral 37% | Sadness 96% | Anger 42%, Neutral 39% | Sadness 98% |
-| aku mencintai suamiku, tapi dia tega mengkhianatiku | Love 98%, Sadness 65% | Love 96%, Sadness 73% | Love 100% | Love 94%, Sadness 91% |
-| aku mencintai suamiku, dia tidak pernah mengkhianatiku | Love 97%, Sadness 64% | Love 97%, Sadness 64% | Love 99% | Love 99%, Sadness 56% |
-| aku senang lulus tapi sedih harus berpisah | Sadness 70%, Joy 61% | Sadness 97% | Sadness 81%, Joy 66% | Sadness 96%, Joy 80% |
-| aku salting banget digombalin | Love 96% | Love 99% | Love 97%, Joy 59% | Love 100% |
-| salting bangettt hari ini | Love 90% | Love 95% | Love 98%, Joy 63% | Love 100% |
-| hari ini aku dikasih bunga sama cowoku, jadi salting | Love 98% | Love 95% | Love 89%, Sadness 62% | Love 98% |
-| aku tidak pernah merasa dicintai | Love 92% | Love 96% | Sadness 61%, Love 60% | Love 77% |
-| aku sudah berusaha keras, tapi tetap gagal | Sadness 73% | Sadness 72% | Sadness 92% | Sadness 85% |
-| aku tidak bahagia | Joy 86% | Sadness 65% | Joy 74% | Sadness 46%, Neutral 41% |
-| aku sangat bahagia | Joy 97% | Joy 94% | Joy 98% | Joy 99% |
-| I am not happy with my grade. | Joy 83% | Sadness 74% | Joy 85% | Sadness 62%, Neutral 44% |
-| He betrayed me. * | Sadness 76% | Sadness 86% | Sadness 89% | Sadness 93% |
-| I was devastated when he betrayed me. | Sadness 87% | Sadness 96% | Sadness 96% | Sadness 96% |
-| I love him, but he betrayed me. | Love 99% | Love 98%, Sadness 66% | Love 100% | Love 99%, Sadness 82% |
-| I love him, he never betrayed me. | Love 99% | Love 99% | Love 100% | Love 100% |
-| I am sad today. | Sadness 87% | Sadness 99% | Sadness 97% | Sadness 100% |
-| I am not sad today. | Sadness 83% | Sadness 84% | Sadness 84%, Anger 34% | Neutral 71% |
-| I am happy with my results. * | Joy 96% | Joy 96% | Joy 98% | Joy 98% |
-| I am not happy with my results. * | Joy 87% | Sadness 89% | Joy 91% | Sadness 96% |
-
-## Augmentasi curhatan kontekstual sebelum attention
-
-Pada eksperimen awal, [generator](src/augment.py) menambahkan 1.547 contoh sintetis bahasa Inggris ke 43.410 teks latih. Sebanyak 1.139 contoh tambahan memiliki beberapa label, termasuk 203 dengan Cinta dan Sedih. Label berasal dari templat yang dikombinasikan secara deterministik (seed 42). Contoh tambahan tidak sama persis dengan data resmi setelah normalisasi. Tiga pasangan memiliki kemiripan kosinus setidaknya 0,90 dengan validasi atau uji berdasarkan TF-IDF n-gram karakter 3–5. Templat berulang membatasi variasi alami.
-
-Model sebelum dan sesudah memakai pembobotan positif dari distribusi latih masing-masing, pencarian ambang Macro-F1 pada 5.426 teks validasi yang sama, serta satu seed. Kedua model baru mencapai loss validasi terendah di epoch keempat. Prediksi web memakai hasil model tanpa penggantian label berbasis kata kunci. Saat lebih dari satu emosi muncul, lagu dipilih bergantian dari tiap kategorinya.
-
-| Model | Micro-F1 resmi | Macro-F1 resmi | Tepat penuh resmi | Tepat penuh khusus 513 teks multilabel |
-|---|---:|---:|---:|---:|
-| BiLSTM awal berbobot | 59,46% | 52,76% | 41,46% | 91 |
-| BiLSTM augmentasi | 58,57% | 51,73% | 43,43% | 57 |
-| GRU awal berbobot | 59,12% | 51,94% | 37,77% | 108 |
-| GRU augmentasi | 59,01% | 52,27% | 43,76% | 87 |
-
-![Perbandingan pada 5.427 teks uji resmi](results/augmentasi.png)
-
-Eksperimen sebelumnya membandingkan `models/weighted8/` dan `models/pre_attention/`. [Uji Indonesia](config/context_test.tsv) memuat 40 kasus buatan dengan label acuan dari penyusun eksperimen, termasuk 18 multilabel. Semua diterjemahkan dengan jalur yang sama seperti web. Tidak ada kecocokan persis antara terjemahan dan data latih setelah normalisasi. [Rincian tiap contoh](results/pre_attention/context.json) mencatat terjemahan, kemiripan terdekat, serta label keluaran dua versi. Hasil uji kecil ini bersifat eksploratif. Data tidak dianotasi secara independen.
-
-| Model | Micro-F1 Indonesia | Tepat penuh | Tepat penuh multilabel | Tepat penuh Cinta + Sedih |
-|---|---:|---:|---:|---:|
-| BiLSTM awal berbobot | 66,67% | 17/40 | 8/18 | 0/6 |
-| BiLSTM augmentasi | 72,41% | 18/40 | 9/18 | 4/6 |
-| GRU awal berbobot | 70,37% | 18/40 | 6/18 | 0/6 |
-| GRU augmentasi | 72,73% | 18/40 | 6/18 | 0/6 |
-
-Uji tambahan di luar 40 contoh menunjukkan BiLSTM masih memprediksi Sedih ketika pengkhianatan disangkal. Dalam contoh yang sama GRU hanya memilih Cinta untuk kedua versi kalimat. Hasil resmi menunjukkan penurunan jumlah prediksi multilabel yang tepat penuh meski ketepatan keseluruhan meningkat.
-
-## Optimasi delapan emosi sebelum augmentasi
-
-Setiap label positif mendapat bobot akar kuadrat dari rasio frekuensi label terbanyak terhadap frekuensi label itu di data latih, dibatasi hingga 6. Target negatif tetap berbobot 1. Model memakai binary cross-entropy berbobot dan early stopping berdasarkan loss validasi berbobot. Untuk masing-masing model, pencarian ambang dilakukan bergantian per label mulai dari 0,30, antara 0,05 dan 0,90 dengan langkah 0,01 hingga tiga putaran. Tujuannya memaksimalkan Macro-F1 pada 5.426 contoh validasi termasuk aturan skor tertinggi.
-
-| Model | Konfigurasi | Micro-F1 | Macro-F1 | Semua label tepat |
-|---|---|---:|---:|---:|
-| BiLSTM | Awal | 56,72% | 35,56% | 47,71% |
-| BiLSTM | Ambang saja | 53,34% | 44,40% | 36,36% |
-| BiLSTM | Bobot saja | 57,50% | 50,28% | 37,50% |
-| BiLSTM | Keduanya | 59,46% | 52,76% | 41,46% |
-| GRU | Awal | 59,30% | 42,05% | 44,00% |
-| GRU | Ambang saja | 58,89% | 49,40% | 42,01% |
-| GRU | Bobot saja | 58,08% | 49,92% | 36,47% |
-| GRU | Keduanya | 59,12% | 51,94% | 37,77% |
-
-Pada 5.427 teks uji bahasa Inggris, kedua model lebih sering mengenali emosi langka tetapi juga memberi lebih banyak label tambahan yang salah. Seluruh label tepat pada 91 dari 513 teks multilabel untuk BiLSTM dan 108 dari 513 untuk GRU. Hasil diperoleh dengan satu seed. Persentase di aplikasi menunjukkan skor sigmoid per emosi, belum dikalibrasi. Terjemahan Indonesia berada di luar evaluasi ini.
-
-![Perbandingan hasil](results/optimasi.png)
-
-## Delapan emosi sebelum optimasi
-
-BiLSTM dan GRU belajar delapan label. GoEmotions memuat 2.086 teks latih, 252 validasi dan 238 uji dengan label love. Label ini juga mencakup kasih sayang nonromantis.
-
-Label di web mengikuti skor model, ambang dan pilihan skor tertinggi jika semua di bawah ambang. Input Indonesia melalui normalisasi slang dan penerjemahan lokal. Katalog [romance.csv](config/romance.csv) menambahkan 12 lagu untuk Cinta. Jika ada beberapa label, rekomendasi bergiliran mengikuti tiap emosi. Hasil dapat keliru pada sarkasme, negasi dan ungkapan sayang kepada teman atau keluarga.
-
-| Model dan evaluasi | Micro-F1 | Macro-F1 | Semua label tepat | F1 Love |
-|---|---:|---:|---:|---:|
-| BiLSTM awal, 7 label | 58,25% | 33,01% | 49,20% | — |
-| BiLSTM baru, 8 label | 56,72% | 35,56% | 47,71% | 75,30% |
-| BiLSTM baru, disetarakan ke 7 | 57,59% | 30,35% | 49,59% | — |
-| GRU awal, 7 label | 59,92% | 37,12% | 45,64% | — |
-| GRU baru, 8 label | 59,30% | 42,05% | 44,00% | 73,82% |
-| GRU baru, disetarakan ke 7 | 60,18% | 37,96% | 45,79% | — |
-
-Evaluasi memakai 5.427 teks uji bahasa Inggris dan ambang 0,30. Untuk perbandingan setara, evaluasi menggabungkan love dan joy dengan operasi OR pada label rujukan dan prediksi setelah ambang diterapkan. Selisih micro-F1 terhadap model awal sebesar −0,66 poin persentase untuk BiLSTM dan +0,26 untuk GRU. Setiap konfigurasi diuji satu kali dengan seed 42. Kedua model baru mencapai loss validasi minimum pada epoch keempat. F1 fear tetap rendah (BiLSTM 1,98%, GRU 0%).
-
-![F1 delapan label sebelum optimasi](results/baseline8/perbandingan.png)
-
-## Hasil eksperimen awal
-
-Sebanyak 54.263 komentar dibagi mengikuti data resmi Google Research menjadi 43.410 teks latih, 5.426 validasi dan 5.427 uji. Tokenizer hanya belajar dari teks latih. Setiap komentar diubah menjadi maksimal 32 token dan setiap token diwakili vektor 64 dimensi. Posisi padding diabaikan saat pemrosesan urutan dan perataan fitur.
-
-BiLSTM membaca urutan maju dan mundur dengan 32 unit per arah. GRU membaca urutan maju dengan 64 unit. Keduanya belajar memperkecil kesalahan pada tujuh label menggunakan Adam, batch 256 dan seed 42. Loss validasi terendah terjadi pada epoch ke-4. Pelatihan berhenti setelah dua epoch berikutnya tanpa perbaikan dan bobot terbaik dipulihkan.
-
-| Metrik uji pada ambang 0,30 | BiLSTM | GRU |
+| Metrik | BiLSTM | GRU |
 |---|---:|---:|
-| Micro-F1 | 58,25% | 59,92% |
-| Macro-F1 | 33,01% | 37,12% |
-| Precision micro | 56,37% | 55,67% |
-| Recall micro | 60,25% | 64,88% |
-| Semua label tepat | 49,20% | 45,64% |
-| Semua label tepat khusus teks berlabel jamak | 35/459 | 70/459 |
-| Waktu latih lokal | 33,41 dtk | 31,25 dtk |
+| Micro-F1 | 61,89% | **63,49%** |
+| Macro-F1 | 58,22% | **59,27%** |
+| Presisi mikro | 56,71% | **57,78%** |
+| Recall mikro | 68,11% | **70,46%** |
+| Exact match | 45,68% | **45,79%** |
+| Hamming loss ↓ | 11,50% | **11,11%** |
+| Seluruh label tepat pada 513 contoh multilabel | 99 | **107** |
 
-![F1 per emosi dan loss validasi](results/baseline7/perbandingan.png)
+**GRU unggul 1,60 poin persentase pada Micro-F1**, tetapi hanya enam teks lebih banyak yang seluruh labelnya tepat. Micro-F1 menggabungkan keputusan lintas label. Macro-F1 memberi bobot sama untuk tiap emosi. Exact match menuntut kecocokan seluruh label, sedangkan Hamming loss menghitung proporsi keputusan label yang salah.
 
-Micro-F1 menggabungkan keputusan dari seluruh label. Macro-F1 memberi bobot sama pada setiap kategori. Skor tepat penuh mensyaratkan semua label benar tanpa tambahan. BiLSTM lebih sering tepat penuh secara keseluruhan, sedangkan GRU mengenali lebih banyak label benar dan lebih sering tepat pada teks dengan emosi campuran. Contoh uji manual di Streamlit untuk “I'm so happy and so sad at the same time.” menghasilkan sadness pada BiLSTM dan sadness serta joy pada GRU.
+![F1 per emosi](results/analisis/f1.png)
 
-Dari 5.427 teks uji, 42 juga muncul pada data latih setelah penyeragaman huruf dan penghapusan spasi tepi. Pada 5.385 teks sisanya, micro-F1 BiLSTM sebesar 58,06% dan GRU 59,75%.
+### Analisis kesalahan
 
-Hasil ini berasal dari satu kali percobaan per arsitektur pada konfigurasi akhir. F1 GRU untuk fear dan disgust masih nol. Data uji memuat 98 contoh fear dan 123 disgust, jauh lebih sedikit dibandingkan 2.104 joy. Prioritas berikutnya adalah menentukan ambang tiap emosi menggunakan data validasi. Evaluasi ini mengukur prediksi emosi, belum mengukur kecocokan lagu.
+- **Senang** — GRU menemukan 1.510 dari 1.923 kasus, dibandingkan 1.360 oleh BiLSTM. Jumlah prediksi Senang yang berlebih ikut naik dari 419 menjadi 618.
+- **Netral** — BiLSTM menambahkan Netral secara keliru pada 1.389 teks dan GRU pada 1.465 teks. Pola ini dapat mengubah pilihan mood musik.
+- **Emosi campuran** — Saat targetnya Cinta dan Sedih, prediksi Cinta saja kehilangan satu label dan gagal pada exact match. Pengguna bisa menerima daftar yang terlalu romantis.
+- **Negasi** — Pada contoh “aku nggak sedih kok malah bahagia banget”, BiLSTM memilih Sedih dan GRU memilih Senang serta Sedih. Hasil dapat dipengaruhi terjemahan maupun model klasifikasi.
+
+<details>
+<summary>Confusion matrix kedua model</summary>
+
+Baris menunjukkan kondisi aktual, kolom menunjukkan prediksi. Setiap matriks mewakili satu keputusan biner pada 5.427 teks.
+
+![Matriks BiLSTM](results/analisis/matrix_bilstm.png)
+![Matriks GRU](results/analisis/matrix_gru.png)
+
+</details>
+
+[Analisis terperinci](results/analisis/README.md) · [Prediksi per ID](results/analisis/predictions.csv) · [Hasil BiLSTM](results/bilstm.json) · [Hasil GRU](results/gru.json)
+
+### Eksperimen tambahan dan batasan
+
+Pada [40 curhatan Indonesia](results/context.json), Micro-F1 Attention mencapai 79,28% untuk BiLSTM dan 83,48% untuk GRU. Kumpulan diagnostik ini kecil, berlabel manual, dan dipakai berulang. Angkanya belum mewakili pengguna umum.
+
+[Eksperimen kontras](results/contrast/README.md) menambahkan 929 pasangan kalimat dan penalti untuk perbedaan skor. BiLSTM membaik dari 4 menjadi 7 pasangan tepat pada 9 pasangan tambahan yang disaring. Namun Micro-F1 resmi turun menjadi 61,60% untuk BiLSTM dan 61,96% untuk GRU. Kedua versi Attention awal dipertahankan agar perbandingan memakai prosedur yang sama dengan hasil agregat lebih tinggi. Eksperimen menggunakan satu seed dan mengubah data serta fungsi loss bersamaan.
+
+## Reproduksi dan pengujian
+
+Perintah berikut memakai Python dari lingkungan virtual aktif. Di PowerShell, ganti `python` dengan `.\.venv\Scripts\python.exe` bila lingkungan belum diaktifkan.
+
+```bash
+python -m unittest test_web test_catalog test_contrast
+python -m src.attention_audit
+python -m src.attention_plots
+```
+
+Audit menghitung ulang prediksi dari checkpoint final dan mencocokkan metrik dengan laporan tersimpan. Uji web memakai penerjemah Indonesia, sehingga membutuhkan koneksi internet jika model penerjemah belum tersimpan.
+
+<details>
+<summary>Pelatihan ulang dan eksperimen opsional</summary>
+
+Gunakan salinan kerja terpisah karena pelatihan standar menimpa model dan evaluasi menulis ulang laporan.
+
+```bash
+python -m src.train --model both --epochs 8
+python -m src.evaluate
+python -m src.compare
+python -m src.attention_audit
+python -m src.attention_plots
+```
+
+Eksperimen berikut memakai subfolder `contrast/` dan memerlukan checkpoint Attention pembanding.
+
+```bash
+python -m src.train --contrast
+python -m src.contrast_eval
+python -m src.contrast_report
+```
+
+</details>
+
+## Struktur repository
+
+| Lokasi | Isi |
+|---|---|
+| [app.py](app.py) | Antarmuka Streamlit dan eksekusi dua model |
+| [src/](src/) | Praproses, pelatihan, evaluasi, penerjemahan dan rekomendasi |
+| [models/](models/) | Dua checkpoint final, tokenizer, metadata dan riwayat loss |
+| [data/](data/) dan [config/](config/) | Katalog, konfigurasi label dan kalimat diagnostik |
+| [assets/](assets/) | Gambar, CSS, font dan lisensi font |
+| [results/](results/) | Laporan, grafik evaluasi, eksperimen dan tangkapan layar |
+| [requirements.txt](requirements.txt) | Dependensi Python |
+
+## Referensi
+
+- [Demszky dkk. (2020), GoEmotions: A Dataset of Fine-Grained Emotions](https://aclanthology.org/2020.acl-main.372/)
+- [OPUS-MT Indonesia–Inggris](https://huggingface.co/Helsinki-NLP/opus-mt-id-en)
+- [Panduan atribusi Spotify](https://developer.spotify.com/documentation/design)
+- [Acuan struktur dokumentasi UAP oleh Haidar Dimas Heryanto](https://github.com/Dimashery/Modul_6_ML-UAP_Haidar-Dimas-Heryanto)

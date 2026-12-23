@@ -34,8 +34,8 @@ def metrics(actual, predicted, labels=LABELS):
                 hamming_loss=hamming_loss(actual, predicted))
 
 
-def evaluate(name, data):
-    base = ROOT / "models"
+def evaluate(name, data, variant=""):
+    base = ROOT / "models" / variant
     meta = json.loads((base / f"{name}_metadata.json").read_text())
     tokenizer = tokenizer_from_json((base / f"{name}_tokenizer.json").read_text(encoding="utf8"))
     model = tf.keras.models.load_model(base / f"{name}.keras", compile=False)
@@ -70,7 +70,7 @@ def evaluate(name, data):
         return merged
 
     result["merged_seven"] = metrics(merge_love(actual), merge_love(pred), LABELS[:-1])
-    folder = ROOT / "results"
+    folder = ROOT / "results" / variant
     folder.mkdir(exist_ok=True)
     (folder / f"{name}.json").write_text(json.dumps(result, indent=2), encoding="utf8")
     print(name, metrics(actual, pred))
