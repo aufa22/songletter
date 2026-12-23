@@ -1,6 +1,10 @@
-tensorflow==2.20.0
+# Preserve the training environment and use a CPU wheel on Community Cloud.
+tensorflow==2.20.0 ; python_version < "3.14"
+tensorflow-cpu==2.22.1 ; python_version >= "3.14" and sys_platform == "linux"
+tensorflow==2.22.1 ; python_version >= "3.14" and sys_platform != "linux"
 keras==3.16.0
-numpy==2.2.6
+numpy==2.2.6 ; python_version < "3.14"
+numpy==2.3.5 ; python_version >= "3.14"
 pandas>=2.0
 scikit-learn==1.10.0
 streamlit==1.68.0
