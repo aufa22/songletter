@@ -6,7 +6,9 @@ UAP Machine Learning · Modul 6 · Kelas 7A · [@aufa22](https://github.com/aufa
 
 [Instalasi](#instalasi) · [Dataset](#dataset) · [Arsitektur](#arsitektur) · [Hasil evaluasi](#hasil-evaluasi) · [Analisis kesalahan](results/analisis/README.md) · [Lima grafik dalam PDF](results/analisis/Songletter.pdf)
 
-**Live demo** · Deployment publik belum tersedia. Aplikasi dapat dijalankan secara lokal dengan dua model yang disertakan.
+**[Buka live demo Songletter](https://songletter.streamlit.app/)** · Streamlit Community Cloud · Bisa dicoba tanpa login.
+
+Untuk demo, coba tulis “Aku senang lulus tapi sedih harus berpisah” lalu tekan **Kirim surat**. Gunakan contoh tanpa informasi pribadi. Pemuatan pertama bisa lebih lama saat server menyiapkan model.
 
 ![Tampilan Songletter dengan kolom surat dan hasil kedua model](results/web/songletter-1366.png)
 
