@@ -10,7 +10,9 @@ UAP Machine Learning · Modul 6 · Kelas 7A · [@aufa22](https://github.com/aufa
 
 Untuk demo, coba tulis “Aku senang lulus tapi sedih harus berpisah” lalu tekan **Kirim surat**. Gunakan contoh tanpa informasi pribadi. Pemuatan pertama bisa lebih lama saat server menyiapkan model.
 
-![Tampilan Songletter dengan kolom surat dan hasil kedua model](results/web/songletter-1366.png)
+**Midnight Drizzle** memakai ilustrasi piksel, animasi hujan, uap minuman, dan kucing tidur. Animasi mengikuti pengaturan pengurangan gerakan di perangkat. Huruf Jersey 10 dan VT323 beserta lisensinya tersedia di [assets](assets/).
+
+![Ilustrasi latar jendela Midnight Drizzle sebelum animasi ditambahkan](assets/midnight.webp)
 
 ## Latar belakang dan tujuan
 
@@ -27,7 +29,7 @@ Proyek ini menguji kemampuan BiLSTM dan GRU mengenali beberapa emosi sekaligus. 
 5. Pilih judul lagu untuk membuka halaman track di Spotify. Daftar lagu bisa berubah saat surat yang sama dikirim ulang.
 
 <details>
-<summary>Pratinjau HP dan tablet</summary>
+<summary>Arsip desain sebelumnya di HP dan tablet</summary>
 
 <img src="results/web/songletter-390.png" width="30%" alt="Satu kolom hasil di layar HP">
 <img src="results/web/songletter-768.png" width="60%" alt="Dua kolom hasil di layar tablet">

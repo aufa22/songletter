@@ -1,4 +1,4 @@
-"""Display the Songletter stationery and recommendation cards."""
+"""Display the Songletter moonlit desk and recommendation cards."""
 import base64
 from html import escape
 from pathlib import Path
@@ -12,9 +12,10 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 @st.cache_data
 def stylesheet(css):
+    types = {".webp": "image/webp", ".svg": "image/svg+xml", ".ttf": "font/ttf"}
     for path in ASSETS.iterdir():
-        if path.suffix in (".woff2", ".webp"):
-            mime = "font/woff2" if path.suffix == ".woff2" else "image/webp"
+        if path.suffix in types and f"url({path.name})" in css:
+            mime = types[path.suffix]
             encoded = base64.b64encode(path.read_bytes()).decode("ascii")
             css = css.replace(f"url({path.name})", f"url(data:{mime};base64,{encoded})")
     return f"<style>{css}</style>"
@@ -23,6 +24,12 @@ def stylesheet(css):
 def compose():
     st.html(stylesheet((ASSETS / "style.css").read_text(encoding="utf8")))
     with st.container(key="desk", gap=None):
+        st.html("""
+            <div class="night" aria-hidden="true">
+                <div class="window"></div>
+                <div class="steam"><i></i><i></i><i></i></div>
+                <div class="cat"></div>
+            </div>""")
         st.html('<div class="brand">Songletter</div>')
         ui = COPY[st.session_state.get("language", "Indonesia")]
         language = st.selectbox(ui["language"], list(COPY),
@@ -30,11 +37,11 @@ def compose():
         ui = COPY[language]
         question = ui["question"]
         first_line, second_line = question.rsplit(" ", 1)
-        st.html(f'<h1 class="question">{first_line}<br>{second_line}</h1>')
-        text = st.text_area(question, max_chars=800, height=90,
+        st.html(f'<h1 class="question">{first_line} <br>{second_line}</h1>')
+        text = st.text_area(question, max_chars=800, height=120,
                             label_visibility="collapsed", key="letter",
                             placeholder=ui["placeholder"])
-        submit = st.button(ui["send"], icon=":material/send:", icon_position="right",
+        submit = st.button(ui["send"],
                            type="primary", key="send", width="stretch")
         levels = ["auto"] + [n / 100 for n in range(10, 91, 5)]
 
@@ -63,14 +70,6 @@ def score_row(label, score, ui):
 def result_card(name, ranked, labels, songs, warning, ui):
     if not ranked:
         return f'<section class="note"><h2>{name}</h2>{ui["missing"]}</section>'
-    values = dict(ranked)
-    tags = []
-    for label in labels:
-        title = escape(ui["emotions"].get(label, label.title()))
-        if label in values:
-            title += f" {values[label]:.0%}"
-        tags.append(f'<span class="{escape(label)}">{title}</span>')
-    tags = "".join(tags)
     scores = "".join(score_row(*pair, ui) for pair in ranked if pair[0] in labels)
     rest = "".join(score_row(*pair, ui) for pair in ranked if pair[0] not in labels)
     if rest:
@@ -88,9 +87,9 @@ def result_card(name, ranked, labels, songs, warning, ui):
             <a class="track" href="{escape(song['url'])}" target="_blank" rel="noopener noreferrer"
                aria-label="{link}" title="{ui['open']} · {mood}">
               <span class="photo" style="background-image:{artwork}var(--photos);background-position:{'center, ' if artwork else ''}{photo / 9:.5%} center"></span>
-              <span class="artist"><b>{title}</b>{artist}</span><span class="arrow">↗</span>
+              <span class="artist"><b>{title}</b>{artist}</span><span class="listen" aria-hidden="true"></span>
             </a>""")
-    return f"""<section class="note"><h2>{name}</h2><div class="tags">{tags}</div>
+    return f"""<section class="note"><h2>{name}</h2>
         {scores}{rest}
         <img class="spotify-logo" alt="Spotify" src="https://developer-assets.spotifycdn.com/images/guidelines/design/full-logo-framed.svg">
         {ui.get(warning, "")}{''.join(tracks)}</section>"""
