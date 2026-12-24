@@ -1,8 +1,8 @@
 """Resolve only the recommended tracks via Spotify oEmbed."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 from time import monotonic
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import requests
 import streamlit as st
@@ -43,9 +43,27 @@ def _lookup(track):
         return ""
 
 
-def attach_covers(songs):
-    tracks = list(dict.fromkeys(song["url"] for song in songs))
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        urls = dict(zip(tracks, pool.map(_lookup, tracks)))
-    for song in songs:
-        song["cover"] = urls[song["url"]]
+@st.cache_resource
+def _artwork_pool():
+    return ThreadPoolExecutor(max_workers=4, thread_name_prefix="spotify-art")
+
+
+@st.fragment(parallel=True)
+def show_artwork(items):
+    """Reveal artwork as it arrives without rebuilding cards or delaying scores."""
+    if not items:
+        return
+    slot = st.empty()
+    jobs = {_artwork_pool().submit(_lookup, song["url"]): (index, song)
+            for index, song in items if "cover" not in song}
+    styles = []
+    for future in as_completed(jobs):
+        index, song = jobs[future]
+        song["cover"] = url = future.result()
+        if url:
+            # Only approved Spotify image hosts reach this point.
+            safe = quote(url, safe=":/?&=%_-.")
+            styles.append(f'.photo[data-cover="{index}"]::after{{background-image:url("{safe}")}}')
+            # Pure style tags go to Streamlit's global event container, which a
+            # parallel fragment cannot write to. Keep this update local.
+            slot.html("<span hidden></span><style>" + "".join(styles) + "</style>")

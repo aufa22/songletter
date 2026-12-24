@@ -49,9 +49,13 @@ class WebTest(unittest.TestCase):
         self.assertNotIn("results", app.session_state)
         self.assertEqual(app.text_area[0].value, "")
         self.assertEqual(app.session_state.room_mood, "love")
+        lookup.side_effect = None
+        lookup.return_value = "https://i.scdn.co/image/test-cover"
         send(" aku mencintai pacarku")
         translation, predictions = app.session_state.results
         self.assertTrue(translation)
+        self.assertTrue(all(song.get("cover") == lookup.return_value
+                            for _, _, _, tracks, _ in predictions for song in tracks))
         for _, _, labels, *_ in predictions:
             self.assertIn("love", labels)
         app.button(key="start").click().run()

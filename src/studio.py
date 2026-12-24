@@ -30,7 +30,7 @@ def open_letter():
 
 
 def compose():
-    css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css", "morning.css", "studio.css"))
+    css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css", "morning.css", "studio.css", "pocket.css"))
     css += "".join(theme_rules(name) for name in SCENES)
     st.html(stylesheet(css))
     with st.container(key="desk", gap=None):
@@ -71,13 +71,18 @@ def compose():
                                      format_func=format_level,
                                      label_visibility="collapsed")
             st.session_state.selected_level = threshold
+            st.html('<div class="pocket" aria-hidden="true"><i class="flap"></i>'
+                    '<i class="seal"></i><span class="waiting"><i></i><i></i><i></i></span></div>')
         st.button(ui["again"],
                   key="start", on_click=open_letter, width="stretch")
         caption = "Lihat rekomendasi" if language == "Indonesia" else "See recommendations"
-        st.html(f'<a class="jump" href="#songs">{caption} &#8595;</a>')
+        st.html(f'<a class="jump" href="#songs">{caption} <span aria-hidden="true">&#8595;</span></a>')
         phase = "reopen" if st.session_state.reopening else "intro"
         st.html(f'<span class="opened {phase}" hidden></span>')
         preview = st.empty()
+        # Trusted, static click listener only. Never interpolate letter text into JS.
+        motion = (ASSETS / "pocket.js").read_text(encoding="utf8")
+        st.html(f"<script>{motion}</script>", unsafe_allow_javascript=True)
     return language, text, threshold, submit, preview
 
 
@@ -87,7 +92,7 @@ def mood_preview(results, ui):
         summary = " · ".join(f"{ui['emotions'].get(key, key.title())} {score:.0%}"
                              for key, score in ranked if key in labels)
         rows.append(f'<div><b>{name}</b> {summary or ui["missing"]}</div>')
-    return '<div class="preview">' + "".join(rows) + '</div>'
+    return '<div class="preview" aria-live="polite">' + "".join(rows) + '</div>'
 
 
 def score_row(label, score, ui):
@@ -114,7 +119,7 @@ def result_card(name, ranked, labels, songs, warning, ui):
         tracks.append(f"""
             <a class="track" href="{escape(song['url'])}" target="_blank" rel="noopener noreferrer"
                aria-label="{link}" title="{ui['open']} · {mood}">
-              <span class="photo" style="background-image:{artwork}var(--photos);background-position:{'center, ' if artwork else ''}{photo / 9:.5%} center"></span>
+              <span class="photo" data-cover="{photo}" style="background-image:{artwork}var(--photos);background-position:{'center, ' if artwork else ''}{photo / 9:.5%} center"></span>
               <span class="artist"><b>{title}</b>{artist}</span><span class="listen" aria-hidden="true"></span>
             </a>""")
     return f"""<section class="note"><h2>{name}</h2>

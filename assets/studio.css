@@ -50,7 +50,7 @@
  .postmark{bottom:98%}
  .st-key-start{opacity:0;visibility:hidden;transform:translateY(15px)}
 }
-.stApp:not(:has(#songs)) .st-key-desk:has(.opened) .st-key-stationery{
+.st-key-desk:has(.opened) .st-key-stationery{
  opacity:1;visibility:visible;transform:none;
  transition:transform 1s cubic-bezier(.19,.85,.26,1.06) .32s,opacity .35s .32s,visibility 0s .32s;
 }
@@ -111,11 +111,11 @@
 }
 .st-key-stationery:before{clip-path:polygon(5% 0,95% 0,95% 71%,50% 91%,5% 71%)}
 .st-key-stationery:after{clip-path:polygon(0 54%,6% 54%,6% 70%,41% 83%,43% 78%,57% 78%,59% 83%,94% 70%,94% 54%,100% 54%,100% 100%,0 100%)}
-.st-key-stationery:before,.st-key-stationery>div{
+.st-key-stationery:before,.st-key-stationery>div:not(:has(.pocket)){
  transform:translateY(46cqh);transition:transform .52s ease-in
 }
-.stApp:not(:has(#songs)) .st-key-desk:has(.opened) .st-key-stationery{
- &:before,>div{transform:none;transition:transform .76s cubic-bezier(.2,.7,.3,1) .7s}
+.st-key-desk:has(.opened) .st-key-stationery{
+ &:before,>div:not(:has(.pocket)){transform:none;transition:transform .76s cubic-bezier(.2,.7,.3,1) .7s}
 }
 .st-key-desk>div:has(.preview){left:1.6%;width:32%;top:30%;height:32%;overflow:auto}
 .preview{font:clamp(18px,2cqw,40px)/1.05 var(--type);color:#fff3da;text-align:center;animation:reveal 1s}
@@ -134,12 +134,8 @@
  @starting-style{
   .stApp:not(:has(#songs)) .st-key-desk:has(.opened.intro) .st-key-stationery{
    opacity:0;transform:translateY(98%) rotate(-5deg);
-   &:before,>div{transform:translateY(46cqh)}
+   &:before,>div:not(:has(.pocket)){transform:translateY(46cqh)}
   }
- }
- .stApp:not(:has(#songs)) .st-key-desk:has(.opened.reopen) .st-key-stationery{
-  transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .18s;
-  &:before,>div{transition:transform .4s cubic-bezier(.2,.8,.3,1)}
  }
  .stApp:not(:has(#songs)) .st-key-desk:has(.opened) .st-key-start{transition:none}
 }

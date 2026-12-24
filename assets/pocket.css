@@ -1,0 +1,84 @@
+/* The envelope stays on the desk. Only the sheet and its fields slide. */
+.st-key-stationery>div:has(.pocket){
+ inset:0;pointer-events:none;z-index:2;overflow:visible
+}
+.pocket{position:absolute;inset:0;perspective:110cqh;pointer-events:none}
+.flap{
+ position:absolute;left:1%;width:98%;top:67%;height:22%;
+ transform-origin:50% 0;transform:rotateX(180deg);opacity:0;
+ background:linear-gradient(#d7db93,#96a657);
+ clip-path:polygon(0 0,100% 0,100% 15%,55% 99%,45% 99%,0 15%);
+ transition:transform .24s ease-out,opacity .16s
+}
+.flap:before{content:"";position:absolute;inset:4% 1% 5%;clip-path:inherit;
+ background:linear-gradient(168deg,#b5bf72 0 40%,#a9b264 40% 67%,#97a252 67%)}
+.seal{
+ position:absolute;inset:0;background:url(letter.webp) center/100% 100%;
+ clip-path:ellipse(9.5% 7% at 49.8% 86%);transform-origin:50% 86%;
+ transform:scale(.7);opacity:0;transition:transform .18s,opacity .14s
+}
+.waiting{position:absolute;top:49%;width:100%;display:flex;justify-content:center;gap:3%;opacity:0}
+.waiting i{width:2.5%;aspect-ratio:1;background:var(--ice);box-shadow:0 0 10px var(--ice)}
+.st-key-desk[data-mail="sending"]:not(:has(.preview)){
+ .waiting{opacity:1;transition:opacity .2s .65s}
+ .waiting i{animation:dot-hop .84s ease-in-out infinite alternate}
+ .waiting i:nth-child(2){animation-delay:-.25s}
+ .waiting i:last-child{animation-delay:-.5s}
+}
+@keyframes dot-hop{to{transform:translateY(-120%);opacity:.45}}
+/* Defer to the server-rendered result when the click has completed. */
+.st-key-desk:is([data-mail="sending"],:has(.preview)):not([data-mail="opening"]){
+ .st-key-stationery{
+  pointer-events:none;
+  &:after{clip-path:polygon(0 67%,6% 67%,6% 70%,41% 83%,43% 78%,57% 78%,59% 83%,94% 70%,94% 67%,100% 67%,100% 100%,0 100%);
+   transition:clip-path .2s .43s}
+  &:before,>div:not(:has(.pocket)){
+   transform:translateY(71cqh);transition:transform .53s cubic-bezier(.48,0,.34,1),visibility 0s .53s
+  }
+  >div:not(:has(.pocket)){visibility:hidden}
+  &:before{clip-path:polygon(5% 0,95% 0,95% 71%,50% 91%,5% 71%);opacity:0;transition:transform .53s cubic-bezier(.48,0,.34,1),opacity .1s .46s}
+ }
+ .flap{transform:rotateX(0);opacity:1;transition:transform .32s ease-in-out .43s,opacity .12s .43s}
+ .seal{opacity:1;transform:scale(1);transition:transform .26s cubic-bezier(.1,1.8,.55,1) .7s,opacity .08s .7s}
+}
+.st-key-desk:is([data-mail="opening"],:has(.opened.reopen)):not([data-mail="sending"]):not(:has(.preview)),
+.st-key-desk[data-mail="opening"]{
+ .st-key-stationery:before,.st-key-stationery>div:not(:has(.pocket)){
+  transform:none;visibility:visible;opacity:1;transition:transform .48s cubic-bezier(.21,.68,.26,1),opacity .12s
+ }
+}
+.st-key-desk[data-mail="opening"]{
+ .st-key-start,>div:has(.jump),>div:has(.preview){opacity:0!important;pointer-events:none;animation:none!important}
+}
+.st-key-desk:has(.preview) .st-key-stationery{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ice) 53%,transparent));transition:filter 1s}
+.st-key-desk>div:has(.preview){top:25%;height:20%}
+.preview{animation:reveal .56s ease-out both}
+.preview div+div{margin-top:.35em}
+.stApp:has(#songs) .st-key-desk{
+ .st-key-start{top:46%;width:24%!important}
+ .st-key-start button{height:clamp(36px,7cqh,78px)}
+ >div:has(.jump){top:56%}
+ .st-key-start,>div:has(.jump){animation:reveal .45s ease-out both}
+}
+.jump span{display:inline-block;animation:guide 1.5s ease-in-out infinite}
+@keyframes guide{50%{transform:translateY(18%)}}
+.st-key-stationery:after{transition:clip-path .22s}
+.st-key-desk:has(.opened) [data-stale="true"]{opacity:1}
+.stMain{scroll-behavior:smooth}
+.photo{position:relative}
+.photo:after{content:"";position:absolute;inset:0;background:center/cover no-repeat}
+.stApp:has(.opened) .stSpinner{position:absolute;clip-path:inset(100%);pointer-events:none}
+@media(max-aspect-ratio:6/5),(max-width:760px){
+ .st-key-desk>div:has(.preview){top:36%;height:15%}
+ .preview{font-size:clamp(17px,2.8cqh,24px)}
+ .preview b{font-size:1.1em;display:inline;margin-right:.3em}
+ .stApp:has(#songs) .st-key-desk{
+  .st-key-start{top:51%;width:62%!important}
+  .st-key-start button{height:6cqh}
+  >div:has(.jump){top:60%}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .stMain{scroll-behavior:auto}
+ .st-key-desk .st-key-stationery:before{transition:none!important}
+}

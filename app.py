@@ -7,7 +7,7 @@ from src.recommender import MOODS, recommend
 
 from src.thresholds import select_emotions
 from src.copytext import COPY
-from src.covers import attach_covers
+from src.covers import show_artwork
 from src.studio import compose, mood_preview, result_card
 from src.themes import dominant_mood, room_state
 
@@ -138,8 +138,6 @@ if submit:
     if any(ranked for _, ranked, *_ in results):
         st.session_state.room_mood = dominant_mood(results)
         room.html(room_state(st.session_state.room_mood))
-    with st.spinner(ui["covers"]):
-        attach_covers([song for _, _, _, songs, _ in results for song in songs])
     st.session_state.six_emotion_result_input = (text_input, threshold)
     st.session_state.results = (translation, results)
 
@@ -155,3 +153,5 @@ if "results" in st.session_state:
     cards = [result_card(*result, ui) for result in results]
     st.html('<div class="letters">' + "".join(cards) + '</div>')
     st.html(f'<div class="foot">{ui["footer"]}</div>')
+    show_artwork([(i + (5 if name == "GRU" else 0), song)
+                  for name, _, _, songs, _ in results for i, song in enumerate(songs)])
