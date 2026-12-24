@@ -10,7 +10,7 @@ UAP Machine Learning · Modul 6 · Kelas 7A · [@aufa22](https://github.com/aufa
 
 Untuk demo, coba tulis “Aku senang lulus tapi sedih harus berpisah” lalu tekan **Kirim surat**. Gunakan contoh tanpa informasi pribadi. Pemuatan pertama bisa lebih lama saat server menyiapkan model.
 
-**Misty Morning** menyambut pengguna dengan rak buku, lentera, danau berkabut, perahu dan burung yang bergerak. **Midnight Drizzle** tampil saat Sedih dominan. Setelah surat dikirim, [pemilih tema](src/themes.py) membandingkan emosi yang ditampilkan oleh setidaknya satu model. Untuk setiap kandidat, aplikasi menghitung rata-rata skor mentah dari kedua model sebelum pembulatan. Skor rata-rata tertinggi menentukan tampilan. Jika hanya satu model tersedia, aplikasi memakai skornya. Jika seri, urutan prioritasnya Sedih, Cinta, Senang, Marah, Takut, lalu Netral. Pemilihan ini hanya mengubah tampilan. Prediksi dan rekomendasi lagu kedua model tetap terpisah.
+**Misty Morning** menyambut pengguna dengan jendela persegi panjang, rak buku, dan lampu gantung. Cahaya pagi bergerak dari danau berkabut hingga ke rak dan meja. **Midnight Drizzle** tampil saat Sedih dominan. Setelah surat dikirim, [pemilih tema](src/themes.py) membandingkan emosi yang ditampilkan oleh setidaknya satu model. Untuk setiap kandidat, aplikasi menghitung rata-rata skor mentah dari kedua model sebelum pembulatan. Skor rata-rata tertinggi menentukan tampilan. Jika hanya satu model tersedia, aplikasi memakai skornya. Jika seri, urutan prioritasnya Sedih, Cinta, Senang, Marah, Takut, lalu Netral. Pemilihan ini hanya mengubah tampilan. Prediksi dan rekomendasi lagu kedua model tetap terpisah.
 
 | Tema | Animasi | Contoh uji lokal dengan ambang otomatis |
 |---|---|---|
