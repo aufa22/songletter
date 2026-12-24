@@ -13,3 +13,4 @@ ctranslate2==4.9.3
 sentencepiece==0.2.3
 huggingface-hub==2.8.0
 requests>=2.31
+langdetect==1.0.9

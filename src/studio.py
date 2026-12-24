@@ -23,6 +23,7 @@ def stylesheet(css):
 
 
 def open_letter():
+    st.session_state.reopening = "results" in st.session_state
     st.session_state.writing = True
     st.session_state.pop("results", None)
     st.session_state.letter = ""
@@ -41,6 +42,11 @@ def compose():
         language = st.selectbox(ui["language"], list(COPY),
                                 label_visibility="collapsed", key="language")
         ui = COPY[language]
+        if not st.session_state.get("writing"):
+            # Reserve the slot but never mount the paper on the welcome screen.
+            st.empty()
+            st.button(ui["start"], key="start", on_click=open_letter, width="stretch")
+            return language, "", "auto", False, None
         with st.container(key="stationery", gap=None):
             question = ui["question"]
             st.html(f'<h1 class="question">{question}</h1>')
@@ -65,12 +71,12 @@ def compose():
                                      format_func=format_level,
                                      label_visibility="collapsed")
             st.session_state.selected_level = threshold
-        st.button("Tulis surat" if language == "Indonesia" else "Write a letter",
+        st.button(ui["again"],
                   key="start", on_click=open_letter, width="stretch")
         caption = "Lihat rekomendasi" if language == "Indonesia" else "See recommendations"
         st.html(f'<a class="jump" href="#songs">{caption} &#8595;</a>')
-        if st.session_state.get("writing"):
-            st.html('<span class="opened" hidden></span>')
+        phase = "reopen" if st.session_state.reopening else "intro"
+        st.html(f'<span class="opened {phase}" hidden></span>')
         preview = st.empty()
     return language, text, threshold, submit, preview
 

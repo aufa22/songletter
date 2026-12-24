@@ -34,10 +34,11 @@ Proyek ini menguji kemampuan BiLSTM dan GRU mengenali beberapa emosi sekaligus. 
 ## Cara menggunakan Songletter
 
 1. Pilih bahasa sesuai teks yang akan ditulis, Indonesia atau Inggris.
+   Dalam mode English, jika langdetect mengenali teks Indonesia dengan skor minimal 0,90, aplikasi menerjemahkannya sebelum prediksi. Untuk curhatan Indonesia yang singkat atau bercampur bahasa, pilih Indonesia karena deteksi otomatis bisa keliru.
 2. Tekan **Tulis surat** atau **Write a letter** untuk membuka amplop. Tulis curhatan hingga 800 karakter. Gunakan kalimat singkat karena model membaca 32 token pertama setelah praproses bahasa Inggris.
 3. Biarkan **Ambang otomatis** aktif untuk memakai ambang hasil validasi. Pilihan manual menerapkan satu ambang ke semua emosi.
 4. Tekan **Kirim surat**. Bandingkan label dan skor BiLSTM dengan GRU. Tekan **Lihat rekomendasi** atau gulir ke bawah. Buka **Skor lainnya** atau **Lihat hasil terjemahan** untuk menelusuri prediksi.
-5. Pilih judul lagu untuk membuka halaman track di Spotify. Untuk memulai lagi dengan kertas kosong, tekan **Tulis surat**. Daftar lagu bisa berubah saat surat yang sama dikirim ulang.
+5. Pilih judul lagu untuk membuka halaman track di Spotify. Untuk memulai lagi dengan kertas kosong, tekan **Tulis surat baru** atau **Write new letter**. Daftar lagu bisa berubah saat surat yang sama dikirim ulang.
 
 <details>
 <summary>Arsip desain sebelumnya di HP dan tablet</summary>

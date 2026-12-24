@@ -62,6 +62,28 @@ def prepare_result(name, ranked, threshold, exclude=()):
     return name, ranked, emotions, songs, warning
 
 
+@st.cache_resource
+def language_detector():
+    from langdetect.detector_factory import DetectorFactory, PROFILES_DIRECTORY
+
+    factory = DetectorFactory()
+    factory.seed = 0
+    factory.load_profile(PROFILES_DIRECTORY)
+    return factory
+
+
+def likely_indonesian(text):
+    from langdetect.lang_detect_exception import LangDetectException
+
+    detector = language_detector().create()
+    detector.append(text)
+    try:
+        return any(item.lang == "id" and item.prob >= 0.90
+                   for item in detector.get_probabilities())
+    except LangDetectException:
+        return False
+
+
 if submit or st.session_state.get("six_emotion_result_input") != (text_input, threshold):
     st.session_state.pop("results", None)
 
@@ -74,9 +96,9 @@ if submit:
     if not any(c.isalpha() for c in model_text):
         st.warning(ui["words"])
         st.stop()
-    if language == "Indonesia":
+    if language == "Indonesia" or likely_indonesian(model_text):
         try:
-            with st.spinner("Menerjemahkan curhatan..."):
+            with st.spinner("Menerjemahkan curhatan..." if language == "Indonesia" else "Translating Indonesian..."):
                 modified = os.stat("src/translation.py").st_mtime_ns
                 model_text = load_translator(modified).translate(model_text)
         except ValueError as exc:

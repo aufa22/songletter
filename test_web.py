@@ -10,6 +10,8 @@ class WebTest(unittest.TestCase):
     def test_letters(self, lookup):
         app = AppTest.from_file("app.py", default_timeout=120).run()
 
+        self.assertFalse(app.text_area)
+        self.assertEqual(app.button(key="start").label, "Tulis surat")
         app.button(key="start").click().run()
         self.assertTrue(app.session_state.writing)
 
@@ -25,6 +27,7 @@ class WebTest(unittest.TestCase):
             self.assertNotIn("results", app.session_state)
         send("Aku salting banget digombalin 🥹")
         self.assertEqual(app.session_state.room_mood, "love")
+        self.assertEqual(app.button(key="start").label, "Tulis surat baru")
         _, results = app.session_state.results
         self.assertEqual(len(results), 2)
         urls = []
@@ -40,12 +43,20 @@ class WebTest(unittest.TestCase):
         app.selectbox[0].select("English").run()
         self.assertEqual(app.session_state.room_mood, "love")
         self.assertEqual(app.button[0].label, "Send letter")
+        self.assertEqual(app.button(key="start").label, "Write new letter")
         self.assertEqual(app.session_state.results[1], results)
         app.button(key="start").click().run()
         self.assertNotIn("results", app.session_state)
         self.assertEqual(app.text_area[0].value, "")
         self.assertEqual(app.session_state.room_mood, "love")
+        send(" aku mencintai pacarku")
+        translation, predictions = app.session_state.results
+        self.assertTrue(translation)
+        for _, _, labels, *_ in predictions:
+            self.assertIn("love", labels)
+        app.button(key="start").click().run()
         send("I am very happy " * 50)
+        self.assertIsNone(app.session_state.results[0])
         self.assertIn("32", app.info[0].value)
         app.selectbox[1].select(0.55).run()
         self.assertNotIn("results", app.session_state)
