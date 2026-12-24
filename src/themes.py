@@ -42,9 +42,19 @@ def scenery():
         f'--delay:-{i * .83 + .5:.2f}s;--period:{5 + i % 6}s"></i>'
         for i in range(20)
     )
+    glints = "".join(
+        f'<i style="left:{(j * 37) % 94}%;top:{(j * 17) % 97}%;'
+        f'animation-delay:-{j * .47:.2f}s"></i>' for j in range(16)
+    )
     return f"""
         <div class="night" aria-hidden="true">
             <div class="landscape"></div>
+            <div class="morning">
+                <div class="sunlight"></div><div class="fog"></div>
+                <div class="gulls"><i></i><i></i><i></i></div>
+                <div class="lake">{glints}</div><div class="rowboat"></div>
+                <div class="daisies"><i></i><i></i><i></i><i></i></div>
+            </div>
             <div class="window"></div>
             <div class="garden"><b></b><b></b><b></b><b></b></div>
             <div class="breeze">{particles}</div>

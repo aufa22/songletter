@@ -1,4 +1,4 @@
-"""Display the Songletter moonlit desk and recommendation cards."""
+"""Display the Songletter animated desk and recommendation cards."""
 import base64
 from html import escape
 from pathlib import Path
@@ -23,7 +23,7 @@ def stylesheet(css):
 
 
 def compose():
-    css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css"))
+    css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css", "morning.css"))
     st.html(stylesheet(css))
     with st.container(key="desk", gap=None):
         st.html(scenery())

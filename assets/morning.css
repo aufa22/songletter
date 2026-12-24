@@ -1,0 +1,90 @@
+/* Misty Morning occupies the whole desk only before results appear. */
+.morning{display:none}
+.stApp:not(:has(.letters)){
+  --night:#082a30;--ice:#cef0ce;background:var(--night);
+  .stMainBlockContainer{max-width:1800px;padding-bottom:0}
+  .st-key-desk{overflow:hidden}
+  .night{background:url(morning.webp) center/100% 100%;aspect-ratio:1585/992}
+  .window{display:none}
+  .morning{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .cat{background-image:url(cat-neutral.webp);width:23.5%;left:40%;bottom:15.5%}
+  .steam{left:68.1%;bottom:22%;height:15%;width:4.7%}
+  .steam i{background:#fff5df;filter:drop-shadow(0 1px #ba8544)}
+  .st-key-desk [role="group"],.st-key-desk .stTextArea div:has(>textarea){
+    color:var(--ink);border-color:#c6edcd;background:#153b3df5;box-shadow:0 3px #49776c}
+  .st-key-desk .stTextArea div:has(>textarea){border-width:3px;outline:1px solid #8fc5a5;outline-offset:2px}
+  .st-key-desk .stTextArea div:has(>textarea:focus){outline-color:#ffda85}
+  .st-key-letter textarea::placeholder{opacity:.88}
+  .st-key-send button{background:#ffda82;color:#33221c;border-color:#fff0b2;box-shadow:0 4px #d39047}
+  .st-key-send button:hover,.st-key-send button:focus{background:#ffeba8!important;color:#372b23!important}
+  .brand:before,.st-key-send button:before{filter:hue-rotate(190deg) saturate(1.7)}
+  .brand:before{animation:mail-wave 6s ease-in-out infinite}
+  .stSpinner{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);z-index:20;
+    background:#082a30f5;color:#fff5d6;padding:.6rem 1rem;border:2px solid #cef0ce;width:max-content;max-width:90vw;pointer-events:none}
+  .st-key-language [role="group"]{background:#082b2cf5}
+}
+@media(min-width:851px){
+ .stApp:not(:has(.letters)){
+  .st-key-desk{height:56.33cqw!important;min-height:56.33cqw!important}
+  .st-key-desk>div:has(.night){width:90%;top:0}
+  .night{mask-image:linear-gradient(90deg,transparent,black 12%)}
+  .st-key-desk>div:has(.brand){top:4%;left:3%}
+  .brand{font-size:4cqw}
+  .st-key-desk>div:has(.question){width:32%;top:18%;left:3%}
+  h1.question{font-size:4.8cqw;line-height:.88}
+  .st-key-letter{width:30.3%!important;top:36%;left:3%}
+  .st-key-letter textarea{height:12cqw!important;font-size:1.86cqw}
+  .st-key-send{left:2.8%;width:14.4%!important;top:61.6%}
+  .st-key-send button{height:4.15cqw;font-size:1.75cqw;gap:.3cqw;padding:0 .85cqw}
+  .st-key-send button p{font-size:2.15cqw}
+  .st-key-threshold_Indonesia,.st-key-threshold_English{left:18.2%;width:15.4%!important;top:62.1%}
+  .st-key-desk [role="group"]{font-size:max(16px,1.53cqw)}
+  .st-key-language{top:2.7%;width:13%!important}
+ }
+}
+@media(max-width:850px){
+ .stApp:not(:has(.letters)){
+   .st-key-desk>div:has(.night){width:138%!important;max-width:none!important;left:-38%;top:54px}
+   .night{mask-image:linear-gradient(#000 93%,transparent)}
+   .st-key-desk{height:calc(86cqw + 266px)!important;min-height:calc(86cqw + 266px)!important}
+   .st-key-desk>div:has(.question){top:calc(86cqw + 54px)}
+   .st-key-letter{top:calc(86cqw + 103px)}
+   .st-key-send{top:calc(86cqw + 207px)}
+   .st-key-threshold_Indonesia,.st-key-threshold_English{top:calc(86cqw + 209px)}
+ }
+}
+.morning *{position:absolute}
+.morning:after{content:"";position:absolute;inset:18% 58% 63% 31%;background:radial-gradient(#ffdd79aa,transparent 65%);mix-blend-mode:screen;animation:glow 2.6s ease-in-out infinite alternate}
+.sunlight{inset:9% 13% 52% 48%;background:radial-gradient(ellipse at 65% 44%,#fff7a48c,transparent 45%);animation:glow 5s ease-in-out infinite alternate}
+.fog{inset:32% 14% 49% 51%;background:radial-gradient(ellipse at 28% 27%,#fffdf4b0,transparent 44%),radial-gradient(ellipse at 63% 74%,#fff1e5a6,transparent 39%);animation:mist 13s ease-in-out alternate infinite}
+.gulls{left:56%;top:18%;width:7%;height:6%;animation:soar 18s linear infinite -6s}
+.gulls i{width:30%;height:28%;background:#fffdec;clip-path:polygon(0 0,30% 13%,50% 50%,70% 13%,100% 0,75% 45%,53% 100%,45% 100%,21% 45%);animation:wings 1.35s steps(6) infinite alternate}
+.gulls i:nth-child(2){left:43%;top:46%;width:23%;animation-delay:-.5s}
+.gulls i:nth-child(3){left:86%;top:15%;width:19%;animation-delay:-1.1s}
+.lake{inset:51% 23% 30% 56%}
+.lake i{width:6%;height:1.4%;background:#fffbd4;animation:twinkle 3.1s steps(9) infinite}
+.lake i:nth-child(3n){width:4%;height:auto;aspect-ratio:1;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%)}
+.rowboat{left:71.4%;width:7.9%;top:56.8%;aspect-ratio:64/24;background:url(rowboat.svg) center/contain no-repeat;animation:bob 4.6s ease-in-out infinite}
+.daisies{inset:55% 10% 24% 50%}
+.daisies i{width:9%;aspect-ratio:2/3;bottom:0;transform-origin:50% 100%;background:url(daisy.svg) center/contain no-repeat;animation:sway 3.3s ease-in-out alternate infinite}
+.daisies i:nth-child(2){left:16%;bottom:10%;width:7%;animation-delay:-2s}
+.daisies i:nth-child(3){left:77%;bottom:3%;width:6%;animation-delay:-4s}
+.daisies i:nth-child(4){left:87%;bottom:9%;animation-delay:-1s}
+@keyframes mail-wave{0%,72%,100%{transform:none}78%{transform:translateY(-8%) rotate(-7deg)}85%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translate(-2%,5%) rotate(2deg)}50%{transform:translate(2%,-5%) rotate(-2deg)}}
+@keyframes wings{0%,25%{transform:scaleY(1)}100%{transform:scaleY(-.55)}}
+@keyframes soar{0%{transform:translate(-90%,15%);opacity:0}12%,86%{opacity:1}50%{transform:translate(140%,-103%)}100%{transform:translate(343%,26%);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.15)}}
+@keyframes mist{from{transform:translateX(-7%);opacity:.35}to{transform:translateX(8%);opacity:.8}}
+@keyframes glow{from{opacity:.2}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){
+ .stApp .morning:after,.stApp .brand:before{animation:none!important}
+}
+@media(min-width:851px) and (max-width:1100px){
+ .stApp:not(:has(.letters)){
+   .st-key-send{width:13.6%!important}
+   .st-key-threshold_Indonesia,.st-key-threshold_English{left:17.2%;width:17.4%!important}
+   .st-key-desk [role="group"]{font-size:15px}
+   .st-key-language{width:15%!important}
+ }
+}
