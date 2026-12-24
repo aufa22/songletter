@@ -23,16 +23,34 @@ def dominant_mood(results):
     ))
 
 
+SCENES = ("morning", DEFAULT, *PALETTES)
+
+
 def theme_rules(mood):
-    if mood == DEFAULT:
-        return ""
-    bg, panel, field, accent, shadow = PALETTES[mood]
+    """Keep every background mounted so the browser can blend the views."""
+    scene = "midnight" if mood == DEFAULT else mood
+    cat = {DEFAULT: "sleeper", "morning": "cat-neutral"}.get(mood, f"cat-{mood}")
+    colors = ""
+    if mood in PALETTES:
+        bg, panel, field, accent, shadow = PALETTES[mood]
+        colors = (f"--night:{bg}; --panel:{panel}; --field:{field};"
+                  f"--ice:{accent}; --shadow:{shadow};")
     return f"""
-    .stApp:has(.letters[data-mood="{mood}"]) {{
-        --night:{bg}; --panel:{panel}; --field:{field}; --ice:{accent};
-        --shadow:{shadow}; --scene:url({mood}.webp); --sleeper:url(cat-{mood}.webp);
+    .scene-{mood} {{background-image:url({scene}.webp); --sleeper:url({cat}.webp)}}
+    .stApp:has(.room-state[data-scene="{mood}"]) {{
+        {colors}
+        .scene-{mood} {{
+            z-index:2; opacity:1; visibility:visible;
+            transition:opacity var(--fade) ease-in-out;
+        }}
     }}
     """
+
+
+def room_state(mood):
+    if mood not in SCENES:
+        raise ValueError("Unknown room")
+    return f'<div class="room-state" data-scene="{mood}" aria-hidden="true"></div>'
 
 
 def scenery():
@@ -46,18 +64,23 @@ def scenery():
         f'<i style="left:{(j * 37) % 94}%;top:{(j * 17) % 97}%;'
         f'animation-delay:-{j * .47:.2f}s"></i>' for j in range(16)
     )
-    return f"""
-        <div class="night" aria-hidden="true">
-            <div class="landscape"></div>
+    morning = f"""
             <div class="morning">
                 <div class="sunlight"></div><div class="fog"></div>
                 <div class="gulls"><i></i><i></i><i></i></div>
                 <div class="lake">{glints}</div><div class="rowboat"></div>
                 <div class="daisies"><i></i><i></i><i></i><i></i></div>
             </div>
-            <div class="window"></div>
-            <div class="garden"><b></b><b></b><b></b><b></b></div>
-            <div class="breeze">{particles}</div>
-            <div class="steam"><i></i><i></i><i></i></div>
-            <div class="cat"></div>
-        </div>"""
+    """
+    layers = []
+    for mood in SCENES:
+        if mood == "morning":
+            effects = morning
+        elif mood == DEFAULT:
+            effects = '<div class="window"></div>'
+        else:
+            effects = ('<div class="garden"><b></b><b></b><b></b><b></b></div>'
+                       f'<div class="breeze">{particles}</div>')
+        layers.append(f'<div class="scene scene-{mood}">{effects}<div class="cat"></div></div>')
+    return ('<div class="night" aria-hidden="true">' + "".join(layers)
+            + '<div class="steam"><i></i><i></i><i></i></div></div>')

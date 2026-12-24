@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.copytext import COPY
-from src.themes import scenery
+from src.themes import SCENES, scenery, theme_rules
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
@@ -24,6 +24,7 @@ def stylesheet(css):
 
 def compose():
     css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css", "morning.css"))
+    css += "".join(theme_rules(name) for name in SCENES)
     st.html(stylesheet(css))
     with st.container(key="desk", gap=None):
         st.html(scenery())

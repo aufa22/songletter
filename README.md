@@ -21,9 +21,9 @@ Untuk demo, coba tulis “Aku senang lulus tapi sedih harus berpisah” lalu tek
 | Takut · Lavender Haven | Wisteria bergoyang dan kunang-kunang | Aku takut sekali |
 | Netral · Forest Whisper | Daun melayang dan riak air | Aku sedang membaca buku |
 
-Uap minuman dan kucing tidur hadir di semua tema. Animasi mengikuti pengaturan pengurangan gerakan di perangkat. Huruf Jersey 10 dan VT323 beserta lisensinya tersedia di [assets](assets/).
+Setelah prediksi selesai, suasana kamar berganti bertahap selama 1,8 detik. Posisi jendela, rak buku, dan tanaman merambat tetap selaras. Tema terakhir bertahan saat pengguna mengetik surat berikutnya. Uap minuman dan kucing tidur hadir di semua tema. Animasi mengikuti pengaturan pengurangan gerakan di perangkat. Huruf Jersey 10 dan VT323 beserta lisensinya tersedia di [assets](assets/).
 
-![Animasi ilustrasi pembuka Misty Morning](results/web/misty-morning.gif)
+![Ilustrasi transisi dari Misty Morning ke Cinta dan Sedih](results/web/misty-morning.gif)
 
 ## Latar belakang dan tujuan
 

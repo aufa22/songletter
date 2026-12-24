@@ -1,9 +1,5 @@
-/* The server sends only the selected landscape alongside the model cards. */
-.stApp:has(.letters:not([data-mood="sadness"])){
+.stApp:has(.room-state:not([data-scene="morning"],[data-scene="sadness"])){
   background:var(--night);
-  .landscape{position:absolute;inset:0;background:var(--scene) center/cover;animation:dawn .75s ease-out}
-  .window{display:none}
-  .cat{background-image:var(--sleeper)}
   .st-key-desk [role="group"],.st-key-desk .stTextArea div:has(>textarea){
     border-color:var(--ice);background:var(--field);box-shadow:0 3px var(--shadow)}
   .st-key-send button{background:var(--ice);border-color:var(--ink);box-shadow:0 4px var(--shadow);color:var(--night)}
@@ -15,30 +11,28 @@
   .score>div{background:color-mix(in srgb,var(--ice) 20%,var(--panel))}
   .neutral,.fear,.anger{--fill:var(--ice)}
 }
-.stApp,.st-key-desk,.st-key-send button,.st-key-desk [role="group"]{transition:background-color .6s,border-color .6s}
-@keyframes dawn{from{opacity:0}to{opacity:1}}
 .garden,.breeze{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none}
 .breeze{inset:0 0 26% 33%}
-.stApp:has(.letters:not([data-mood="sadness"])) .breeze{display:block}
+.scene .breeze{display:block}
 .breeze i{position:absolute;left:var(--x);top:-6%;height:100%;width:4%;animation:fall var(--period) linear var(--delay) infinite}
 .breeze i:before{content:"";position:absolute;width:100%;aspect-ratio:1;animation:drift 3.4s ease-in-out var(--delay) infinite alternate}
 .breeze i:nth-child(odd){width:2.8%}
 .breeze i:nth-child(3n){opacity:.7}
 @keyframes fall{0%{transform:translateY(-5%);opacity:0}15%,78%{opacity:1}100%{transform:translateY(109%);opacity:0}}
 @keyframes drift{from{transform:translateX(-125%) rotate(-45deg)}to{transform:translateX(140%) rotate(150deg)}}
-.stApp:has(:is([data-mood="love"],[data-mood="joy"],[data-mood="fear"])) .garden{display:block}
+:is(.scene-love,.scene-joy,.scene-fear) .garden{display:block}
 .garden b{position:absolute;left:25%;top:-2%;width:9%;aspect-ratio:2/3;background:var(--flower) center top/contain no-repeat;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
 .garden b:nth-child(2){left:32%;top:-4%;width:7%;animation-delay:-1.8s}
 .garden b:nth-child(3){left:54%;width:8%;animation-delay:-.6s}
 .garden b:nth-child(4){left:61%;width:6.5%;animation-duration:2.6s}
 @keyframes sway{0%{transform:rotate(-13deg)}52%{transform:rotate(4deg)}100%{transform:rotate(15deg)}}
-.stApp:has([data-mood="love"]){
+.scene-love{
   --flower:url(sakura.svg);
   .breeze{left:7%}
   .breeze i:before{background:linear-gradient(115deg,#fff0f3,#ff9dc6 60%,#ee4976);clip-path:polygon(0 35%,30% 0,47% 20%,65% 0,100% 10%,91% 57%,52% 90%,8% 85%)}
   .breeze i:nth-child(odd):before{animation-duration:2.4s}
 }
-.stApp:has([data-mood="joy"]){
+.scene-joy{
   --flower:url(sunflower.svg);
   .garden b{top:auto;bottom:25%;left:72%;width:7%;transform-origin:50% 100%}
   .garden b:nth-child(2){left:80%;width:5.5%;bottom:26%}
@@ -50,22 +44,22 @@
 }
 @keyframes fly{from{transform:translate(-95%,0)}45%{transform:translate(65%,35px)}to{transform:translate(220%,5px)}}
 @keyframes flutter{from{transform:rotate(-15deg) scaleX(.28)}to{transform:rotate(22deg) scaleX(1)}}
-.stApp:has([data-mood="fear"]){
+.scene-fear{
   --flower:url(wisteria.svg);
   .garden b{width:11%}
   .breeze i{top:var(--y);width:1.2%;animation:fly var(--period) ease-in-out var(--delay) infinite alternate}
   .breeze i:before{background:#fff6b4;box-shadow:0 0 5px 2px #ffdc51,0 0 13px 6px #ffa73991;animation:glimmer 2.3s ease-in-out var(--delay) infinite alternate}
 }
 @keyframes glimmer{from{opacity:.1}to{opacity:1}}
-.stApp:has([data-mood="anger"]){
+.scene-anger{
   .breeze i{animation-name:gust;animation-duration:calc(var(--period) * .68)}
   .breeze i:before{background:url(maple.svg) center/contain no-repeat}
 }
 @keyframes gust{0%{transform:translate(-500%,-3%);opacity:0}25%,73%{opacity:1}100%{transform:translate(500%,108%);opacity:0}}
-.stApp:has([data-mood="neutral"]){
+.scene-neutral{
   .breeze i:nth-child(even){display:none}
   .breeze i:before{background:linear-gradient(45deg,#4b9834 45%,#bef38a 46%);border-radius:95% 0}
-  .landscape:after{content:"";position:absolute;inset:54% 10% 28% 42%;background:repeating-linear-gradient(172deg,transparent 0 9px,#e0ffff77 10px 11px,transparent 12px 18px);mask-image:radial-gradient(ellipse,#000,transparent 69%);animation:brook 2.8s linear infinite}
+  &:before{content:"";position:absolute;inset:54% 10% 28% 42%;background:repeating-linear-gradient(172deg,transparent 0 9px,#e0ffff77 10px 11px,transparent 12px 18px);mask-image:radial-gradient(ellipse,#000,transparent 69%);animation:brook 2.8s linear infinite}
 }
 @keyframes brook{to{background-position:0 18px}}
 @media(prefers-reduced-motion:reduce){

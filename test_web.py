@@ -21,6 +21,7 @@ class WebTest(unittest.TestCase):
             self.assertTrue(app.warning)
             self.assertNotIn("results", app.session_state)
         send("Aku salting banget digombalin 🥹")
+        self.assertEqual(app.session_state.room_mood, "love")
         _, results = app.session_state.results
         self.assertEqual(len(results), 2)
         urls = []
@@ -34,6 +35,7 @@ class WebTest(unittest.TestCase):
         self.assertEqual(len(set(urls)), 10)
         self.assertTrue(lookup.called)
         app.selectbox[0].select("English").run()
+        self.assertEqual(app.session_state.room_mood, "love")
         self.assertEqual(app.button[0].label, "Send letter")
         self.assertEqual(app.session_state.results[1], results)
         send("I am very happy " * 50)

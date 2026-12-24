@@ -3,21 +3,22 @@
 :root{--ink:#fff5d6;--ice:#aed6ff;--night:#040e23;--pixel:Jersey,monospace;--type:TerminalPixel,monospace}
 .stApp{background:#020a19;color:var(--ink)}
 header[data-testid="stHeader"]{display:none}
+.stMain{scrollbar-gutter:stable;overflow-anchor:none}
 .stMainBlockContainer{max-width:1480px;padding:0 0 2rem;margin:0 auto;container-type:inline-size}
 .stMainBlockContainer [data-testid="stVerticalBlock"]{gap:0}
 .st-key-desk{position:relative;height:37cqw!important;min-height:37cqw!important;background:var(--night)}
 .st-key-desk>div:has(>.stHtml),.st-key-language,.st-key-letter,.st-key-send,.st-key-threshold_Indonesia,.st-key-threshold_English{position:absolute!important}
 .st-key-desk>div:has(.night){inset:0 0 0 auto;width:56%}
-.night{position:relative;width:100%;aspect-ratio:3/2;background:url(midnight.webp) center/cover;image-rendering:pixelated;mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.night{position:relative;width:100%;aspect-ratio:3/2;background:#082a30;image-rendering:pixelated;mask-image:linear-gradient(90deg,transparent,#000 13%)}
 .window{position:absolute;inset:0 0 25% 35%;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 78%,92% 85%,77% 97%,50% 97%,50% 100%,0 100%,0 42%,17% 42%,17% 32%,8% 22%,0 22%)}
 .window:before,.window:after{content:"";position:absolute;inset:-100% 0 0;background:url(rain.svg) repeat 0 0/42% 25%;animation:rain 1.25s steps(43) infinite;opacity:.75}
 .window:after{background-size:27% 16.666667%;opacity:.57;animation-duration:1.8s;animation-delay:-.8s}
 @keyframes rain{to{transform:translateY(50%)}}
-.cat{position:absolute;left:8%;bottom:13%;width:39%;aspect-ratio:100/46;background:url(sleeper.webp) center/contain no-repeat;transform-origin:50% 95%;animation:breathe 4s steps(5) infinite}
+.cat{position:absolute;left:8%;bottom:13%;width:39%;aspect-ratio:100/46;background:var(--sleeper) center/contain no-repeat;transform-origin:50% 95%;animation:breathe 4s steps(5) infinite}
 .cat:after{content:"";position:absolute;right:5%;top:23%;width:10%;height:24%;clip-path:polygon(0 45%,100% 0,78% 100%);background:#ffac96;transform-origin:bottom;animation:twitch 9s steps(3) infinite}
 @keyframes breathe{0%,100%{transform:scaleY(.98)}45%{transform:scaleY(1.035)}}
 @keyframes twitch{0%,77%,83%,100%{transform:rotate(0)}80%{transform:rotate(23deg)}}
-.steam{position:absolute;bottom:25%;left:54%;width:5%;height:20%}
+.steam{position:absolute;z-index:3;bottom:25%;left:54%;width:5%;height:20%}
 .steam i{position:absolute;bottom:0;width:100%;height:56%;background:#ecf6ff;clip-path:polygon(25% 100%,25% 77%,48% 77%,48% 56%,23% 56%,23% 32%,45% 32%,45% 10%,60% 10%,60% 38%,39% 38%,39% 50%,65% 50%,65% 83%,40% 83%,40% 100%);animation:vapor 3s steps(18) infinite}
 .steam i:nth-child(2){animation-delay:-1s;left:25%}.steam i:last-child{animation-delay:-2s;left:-25%}
 @keyframes vapor{0%{opacity:0;transform:translateY(10%) scale(.5)}28%{opacity:.65}100%{opacity:0;transform:translate(20%,-112%)}}
@@ -91,4 +92,26 @@ header[data-testid="stHeader"]{display:none}
 .st-key-desk [role="group"] input,.st-key-desk [role="group"] span{font:inherit!important;color:var(--ink)}
 @media(max-width:850px){
  .st-key-desk [role="group"]{font-size:20px}
+}
+
+/* Hold the outgoing room underneath until the incoming room is opaque. */
+.room-state{display:none}
+.night{--fade:1.8s;isolation:isolate}
+.scene{
+ position:absolute;inset:0;pointer-events:none;background-size:cover;background-position:center;
+ opacity:0;visibility:hidden;z-index:1;
+ transition:opacity 0s linear var(--fade),visibility 0s linear var(--fade)
+}
+.scene-morning{opacity:1;visibility:visible;z-index:0}
+.stApp,.st-key-desk,.st-key-send button,.st-key-desk [role="group"],
+.st-key-desk .stTextArea div:has(>textarea),.brand,.question{
+ transition:background-color 1.8s ease-in-out,color 1.8s ease-in-out,
+ border-color 1.8s ease-in-out,box-shadow 1.8s ease-in-out
+}
+.letters{animation:reveal .75s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){
+ .stApp .night{--fade:0s}
+ .stApp,.stApp .st-key-desk,.st-key-desk *{transition:none!important}
+ .letters{animation:none}
 }

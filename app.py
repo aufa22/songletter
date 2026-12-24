@@ -8,12 +8,15 @@ from src.recommender import MOODS, recommend
 from src.thresholds import select_emotions
 from src.copytext import COPY
 from src.covers import attach_covers
-from src.design import compose, result_card, stylesheet
-from src.themes import dominant_mood, theme_rules
+from src.design import compose, result_card
+from src.themes import dominant_mood, room_state
 
 st.set_page_config(page_title="Songletter", page_icon="💌", layout="wide")
 language, text_input, threshold, submit = compose()
 ui = COPY[language]
+# Keep the room independent of the recommendation cards and input reruns.
+room = st.empty()
+room.html(room_state(st.session_state.get("room_mood", "morning")))
 
 
 @st.cache_resource(show_spinner=False)
@@ -110,6 +113,9 @@ if submit:
             level = metadata.get("thresholds", metadata.get("threshold", 0.30))
         used = {song["url"] for _, _, _, tracks, _ in results for song in tracks}
         results.append(prepare_result(name, ranked, level, exclude=used))
+    if any(ranked for _, ranked, *_ in results):
+        st.session_state.room_mood = dominant_mood(results)
+        room.html(room_state(st.session_state.room_mood))
     with st.spinner(ui["covers"]):
         attach_covers([song for _, _, _, songs, _ in results for song in songs])
     st.session_state.six_emotion_result_input = (text_input, threshold)
@@ -123,7 +129,5 @@ if "results" in st.session_state:
         with st.expander(ui["translation"]):
             st.text(translation)
     cards = [result_card(*result, ui) for result in results]
-    mood = dominant_mood(results)
-    st.html(stylesheet(theme_rules(mood)) +
-            f'<div class="letters" data-mood="{mood}">' + "".join(cards) + '</div>')
+    st.html('<div class="letters">' + "".join(cards) + '</div>')
     st.html(f'<div class="foot">{ui["footer"]}</div>')
