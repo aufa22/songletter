@@ -10,6 +10,9 @@ class WebTest(unittest.TestCase):
     def test_letters(self, lookup):
         app = AppTest.from_file("app.py", default_timeout=120).run()
 
+        app.button(key="start").click().run()
+        self.assertTrue(app.session_state.writing)
+
         def send(text):
             app.text_area[0].set_value(text)
             app.button[0].click().run()
@@ -38,6 +41,10 @@ class WebTest(unittest.TestCase):
         self.assertEqual(app.session_state.room_mood, "love")
         self.assertEqual(app.button[0].label, "Send letter")
         self.assertEqual(app.session_state.results[1], results)
+        app.button(key="start").click().run()
+        self.assertNotIn("results", app.session_state)
+        self.assertEqual(app.text_area[0].value, "")
+        self.assertEqual(app.session_state.room_mood, "love")
         send("I am very happy " * 50)
         self.assertIn("32", app.info[0].value)
         app.selectbox[1].select(0.55).run()

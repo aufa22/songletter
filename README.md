@@ -8,7 +8,7 @@ UAP Machine Learning · Modul 6 · Kelas 7A · [@aufa22](https://github.com/aufa
 
 **[Buka live demo Songletter](https://songletter.streamlit.app/)** · Streamlit Community Cloud · Bisa dicoba tanpa login.
 
-Untuk demo, coba tulis “Aku senang lulus tapi sedih harus berpisah” lalu tekan **Kirim surat**. Gunakan contoh tanpa informasi pribadi. Pemuatan pertama bisa lebih lama saat server menyiapkan model.
+Untuk demo, tekan **Tulis surat**, lalu ketik “Aku senang lulus tapi sedih harus berpisah” lalu tekan **Kirim surat**. Gunakan contoh tanpa informasi pribadi. Pemuatan pertama bisa lebih lama saat server menyiapkan model.
 
 **Misty Morning** menyambut pengguna dengan jendela persegi panjang, rak buku, dan lampu gantung. Cahaya pagi bergerak dari danau berkabut hingga ke rak dan meja. **Midnight Drizzle** tampil saat Sedih dominan. Setelah surat dikirim, [pemilih tema](src/themes.py) membandingkan emosi yang ditampilkan oleh setidaknya satu model. Untuk setiap kandidat, aplikasi menghitung rata-rata skor mentah dari kedua model sebelum pembulatan. Skor rata-rata tertinggi menentukan tampilan. Jika hanya satu model tersedia, aplikasi memakai skornya. Jika seri, urutan prioritasnya Sedih, Cinta, Senang, Marah, Takut, lalu Netral. Pemilihan ini hanya mengubah tampilan. Prediksi dan rekomendasi lagu kedua model tetap terpisah.
 
@@ -34,10 +34,10 @@ Proyek ini menguji kemampuan BiLSTM dan GRU mengenali beberapa emosi sekaligus. 
 ## Cara menggunakan Songletter
 
 1. Pilih bahasa sesuai teks yang akan ditulis, Indonesia atau Inggris.
-2. Tulis curhatan hingga 800 karakter. Gunakan kalimat singkat karena model membaca 32 token pertama setelah praproses bahasa Inggris.
+2. Tekan **Tulis surat** atau **Write a letter** untuk membuka amplop. Tulis curhatan hingga 800 karakter. Gunakan kalimat singkat karena model membaca 32 token pertama setelah praproses bahasa Inggris.
 3. Biarkan **Ambang otomatis** aktif untuk memakai ambang hasil validasi. Pilihan manual menerapkan satu ambang ke semua emosi.
-4. Tekan **Kirim surat**. Bandingkan label dan skor BiLSTM dengan GRU. Buka **Skor lainnya** atau **Lihat hasil terjemahan** untuk menelusuri prediksi.
-5. Pilih judul lagu untuk membuka halaman track di Spotify. Daftar lagu bisa berubah saat surat yang sama dikirim ulang.
+4. Tekan **Kirim surat**. Bandingkan label dan skor BiLSTM dengan GRU. Tekan **Lihat rekomendasi** atau gulir ke bawah. Buka **Skor lainnya** atau **Lihat hasil terjemahan** untuk menelusuri prediksi.
+5. Pilih judul lagu untuk membuka halaman track di Spotify. Untuk memulai lagi dengan kertas kosong, tekan **Tulis surat**. Daftar lagu bisa berubah saat surat yang sama dikirim ulang.
 
 <details>
 <summary>Arsip desain sebelumnya di HP dan tablet</summary>

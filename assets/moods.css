@@ -1,9 +1,5 @@
 .stApp:has(.room-state:not([data-scene="morning"],[data-scene="sadness"])){
   background:var(--night);
-  .st-key-desk [role="group"],.st-key-desk .stTextArea div:has(>textarea){
-    border-color:var(--ice);background:var(--field);box-shadow:0 3px var(--shadow)}
-  .st-key-send button{background:var(--ice);border-color:var(--ink);box-shadow:0 4px var(--shadow);color:var(--night)}
-  .st-key-send button:is(:focus,:hover){background:var(--ink)!important;color:var(--night)!important}
   .stExpander details{background:var(--panel)}
   .note{background:linear-gradient(135deg,var(--panel),var(--night));border-color:var(--ice);box-shadow:inset 0 0 0 3px var(--shadow)}
   .track{border-color:var(--shadow)}

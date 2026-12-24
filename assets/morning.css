@@ -1,14 +1,5 @@
 .stApp:has(.room-state[data-scene="morning"]){
   --night:#082a30;--ice:#cef0ce;background:var(--night);
-  .st-key-desk [role="group"],.st-key-desk .stTextArea div:has(>textarea){
-    color:var(--ink);border-color:#c6edcd;background:#153b3df5;box-shadow:0 3px #49776c}
-  .st-key-desk .stTextArea div:has(>textarea){outline:1px solid #8fc5a5;outline-offset:2px}
-  .st-key-desk .stTextArea div:has(>textarea:focus){outline-color:#ffda85}
-  .st-key-letter textarea::placeholder{opacity:.88}
-  .st-key-send button{background:#ffda82;color:#33221c;border-color:#fff0b2;box-shadow:0 4px #d39047}
-  .st-key-send button:hover,.st-key-send button:focus{background:#ffeba8!important;color:#372b23!important}
-  .brand:before,.st-key-send button:before{filter:hue-rotate(190deg) saturate(1.7)}
-  .brand:before{animation:mail-wave 6s ease-in-out infinite}
   .stSpinner{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);z-index:20;
     background:#082a30f5;color:#fff5d6;padding:.6rem 1rem;border:2px solid #cef0ce;width:max-content;max-width:90vw;pointer-events:none}
   .st-key-language [role="group"]{background:#082b2cf5}

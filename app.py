@@ -8,11 +8,11 @@ from src.recommender import MOODS, recommend
 from src.thresholds import select_emotions
 from src.copytext import COPY
 from src.covers import attach_covers
-from src.design import compose, result_card
+from src.design import compose, mood_preview, result_card
 from src.themes import dominant_mood, room_state
 
 st.set_page_config(page_title="Songletter", page_icon="💌", layout="wide")
-language, text_input, threshold, submit = compose()
+language, text_input, threshold, submit, preview = compose()
 ui = COPY[language]
 # Keep the room independent of the recommendation cards and input reruns.
 room = st.empty()
@@ -123,6 +123,8 @@ if submit:
 
 if "results" in st.session_state:
     translation, results = st.session_state.results
+    preview.html(mood_preview(results, ui))
+    st.html('<div id="songs"></div>')
     if st.session_state.get("truncation_limit"):
         st.info(ui["truncated"].format(n=st.session_state.truncation_limit))
     if translation:

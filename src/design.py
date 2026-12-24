@@ -22,42 +22,66 @@ def stylesheet(css):
     return f"<style>{css}</style>"
 
 
+def open_letter():
+    st.session_state.writing = True
+    st.session_state.pop("results", None)
+    st.session_state.letter = ""
+
+
 def compose():
-    css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css", "morning.css"))
+    css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css", "morning.css", "studio.css"))
     css += "".join(theme_rules(name) for name in SCENES)
     st.html(stylesheet(css))
     with st.container(key="desk", gap=None):
         st.html(scenery())
-        st.html('<div class="brand">Songletter</div>')
+        st.html('<div class="title-art"><div class="postmark"></div>'
+                '<div role="img" aria-label="Songletter" class="wordmark"></div>'
+                '<div class="motto">Every feeling deserves a song.</div></div>')
         ui = COPY[st.session_state.get("language", "Indonesia")]
         language = st.selectbox(ui["language"], list(COPY),
                                 label_visibility="collapsed", key="language")
         ui = COPY[language]
-        question = ui["question"]
-        first_line, second_line = question.rsplit(" ", 1)
-        st.html(f'<h1 class="question">{first_line} <br>{second_line}</h1>')
-        text = st.text_area(question, max_chars=800, height=120,
-                            label_visibility="collapsed", key="letter",
-                            placeholder=ui["placeholder"])
-        submit = st.button(ui["send"],
-                           type="primary", key="send", width="stretch")
-        levels = ["auto"] + [n / 100 for n in range(10, 91, 5)]
+        with st.container(key="stationery", gap=None):
+            question = ui["question"]
+            st.html(f'<h1 class="question">{question}</h1>')
+            text = st.text_area(question, max_chars=800, height=120,
+                                label_visibility="collapsed", key="letter",
+                                placeholder=ui["placeholder"])
+            submit = st.button(ui["send"],
+                               type="primary", key="send", width="stretch")
+            levels = ["auto"] + [n / 100 for n in range(10, 91, 5)]
 
-        def format_level(value):
-            if value == "auto":
-                return ui["auto"]
-            number = f"{value:.2f}"
-            if language == "Indonesia":
-                number = number.replace(".", ",")
-            return f"{ui['threshold']}   {number}"
+            def format_level(value):
+                if value == "auto":
+                    return ui["auto"]
+                number = f"{value:.2f}"
+                if language == "Indonesia":
+                    number = number.replace(".", ",")
+                return f"{ui['threshold']}   {number}"
 
-        selected = st.session_state.get("selected_level", "auto")
-        threshold = st.selectbox(ui["threshold"], levels, index=levels.index(selected),
-                                 key=f"threshold_{language}",
-                                 format_func=format_level,
-                                 label_visibility="collapsed")
-        st.session_state.selected_level = threshold
-    return language, text, threshold, submit
+            selected = st.session_state.get("selected_level", "auto")
+            threshold = st.selectbox(ui["threshold"], levels, index=levels.index(selected),
+                                     key=f"threshold_{language}",
+                                     format_func=format_level,
+                                     label_visibility="collapsed")
+            st.session_state.selected_level = threshold
+        st.button("Tulis surat" if language == "Indonesia" else "Write a letter",
+                  key="start", on_click=open_letter, width="stretch")
+        caption = "Lihat rekomendasi" if language == "Indonesia" else "See recommendations"
+        st.html(f'<a class="jump" href="#songs">{caption} &#8595;</a>')
+        if st.session_state.get("writing"):
+            st.html('<span class="opened" hidden></span>')
+        preview = st.empty()
+    return language, text, threshold, submit, preview
+
+
+def mood_preview(results, ui):
+    rows = []
+    for name, ranked, labels, *_ in results:
+        summary = " · ".join(f"{ui['emotions'].get(key, key.title())} {score:.0%}"
+                             for key, score in ranked if key in labels)
+        rows.append(f'<div><b>{name}</b> {summary or ui["missing"]}</div>')
+    return '<div class="preview">' + "".join(rows) + '</div>'
 
 
 def score_row(label, score, ui):
