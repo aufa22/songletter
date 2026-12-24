@@ -10,7 +10,18 @@ UAP Machine Learning · Modul 6 · Kelas 7A · [@aufa22](https://github.com/aufa
 
 Untuk demo, coba tulis “Aku senang lulus tapi sedih harus berpisah” lalu tekan **Kirim surat**. Gunakan contoh tanpa informasi pribadi. Pemuatan pertama bisa lebih lama saat server menyiapkan model.
 
-**Midnight Drizzle** memakai ilustrasi piksel, animasi hujan, uap minuman, dan kucing tidur. Animasi mengikuti pengaturan pengurangan gerakan di perangkat. Huruf Jersey 10 dan VT323 beserta lisensinya tersedia di [assets](assets/).
+**Midnight Drizzle** tampil saat pertama dibuka dan ketika Sedih dominan. Setelah surat dikirim, [pemilih tema](src/themes.py) membandingkan emosi yang ditampilkan oleh setidaknya satu model. Untuk setiap kandidat, aplikasi menghitung rata-rata skor mentah dari kedua model sebelum pembulatan. Skor rata-rata tertinggi menentukan tampilan. Jika hanya satu model tersedia, aplikasi memakai skornya. Jika seri, urutan prioritasnya Sedih, Cinta, Senang, Marah, Takut, lalu Netral. Pemilihan ini hanya mengubah tampilan. Prediksi dan rekomendasi lagu kedua model tetap terpisah.
+
+| Tema | Animasi | Contoh uji lokal dengan ambang otomatis |
+|---|---|---|
+| Cinta · Sakura Blush | Sakura bergoyang dan kelopak berjatuhan | Aku salting banget digombalin hari ini |
+| Senang · Sunny Meadow | Bunga matahari tertiup angin dan kupu-kupu | Aku bahagia banget hari ini |
+| Sedih · Midnight Drizzle | Hujan di jendela | Aku sedih banget hari ini |
+| Marah · Autumn Ember | Daun maple tertiup angin | Aku marah banget sama dia |
+| Takut · Lavender Haven | Wisteria bergoyang dan kunang-kunang | Aku takut sekali |
+| Netral · Forest Whisper | Daun melayang dan riak air | Aku sedang membaca buku |
+
+Uap minuman dan kucing tidur hadir di semua tema. Animasi mengikuti pengaturan pengurangan gerakan di perangkat. Huruf Jersey 10 dan VT323 beserta lisensinya tersedia di [assets](assets/).
 
 ![Ilustrasi latar jendela Midnight Drizzle sebelum animasi ditambahkan](assets/midnight.webp)
 

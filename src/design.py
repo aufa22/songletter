@@ -6,6 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.copytext import COPY
+from src.themes import scenery
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
@@ -22,14 +23,10 @@ def stylesheet(css):
 
 
 def compose():
-    st.html(stylesheet((ASSETS / "style.css").read_text(encoding="utf8")))
+    css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css"))
+    st.html(stylesheet(css))
     with st.container(key="desk", gap=None):
-        st.html("""
-            <div class="night" aria-hidden="true">
-                <div class="window"></div>
-                <div class="steam"><i></i><i></i><i></i></div>
-                <div class="cat"></div>
-            </div>""")
+        st.html(scenery())
         st.html('<div class="brand">Songletter</div>')
         ui = COPY[st.session_state.get("language", "Indonesia")]
         language = st.selectbox(ui["language"], list(COPY),

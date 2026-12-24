@@ -8,7 +8,8 @@ from src.recommender import MOODS, recommend
 from src.thresholds import select_emotions
 from src.copytext import COPY
 from src.covers import attach_covers
-from src.design import compose, result_card
+from src.design import compose, result_card, stylesheet
+from src.themes import dominant_mood, theme_rules
 
 st.set_page_config(page_title="Songletter", page_icon="💌", layout="wide")
 language, text_input, threshold, submit = compose()
@@ -122,5 +123,7 @@ if "results" in st.session_state:
         with st.expander(ui["translation"]):
             st.text(translation)
     cards = [result_card(*result, ui) for result in results]
-    st.html('<div class="letters">' + "".join(cards) + '</div>')
+    mood = dominant_mood(results)
+    st.html(stylesheet(theme_rules(mood)) +
+            f'<div class="letters" data-mood="{mood}">' + "".join(cards) + '</div>')
     st.html(f'<div class="foot">{ui["footer"]}</div>')
