@@ -8,7 +8,7 @@ from src.recommender import MOODS, recommend
 from src.thresholds import select_emotions
 from src.copytext import COPY
 from src.covers import attach_covers
-from src.design import compose, mood_preview, result_card
+from src.studio import compose, mood_preview, result_card
 from src.themes import dominant_mood, room_state
 
 st.set_page_config(page_title="Songletter", page_icon="💌", layout="wide")
