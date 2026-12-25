@@ -1,5 +1,12 @@
+@font-face{font-family:Jersey;src:url(jersey10.ttf);font-display:swap}
+:root{--pixel:Jersey,monospace}
+.stApp{background:#20151d}
+.stMainBlockContainer{max-width:none;padding:0;margin:0 auto}
+.stMainBlockContainer [data-testid="stVerticalBlock"]{gap:0}
+.st-key-desk{position:relative;overflow:hidden;container-type:size;isolation:isolate}
+.st-key-desk .st-key-start{position:absolute!important}
 .st-key-desk:has(.landing){
- min-height:0!important;height:100dvh!important;background:#20151d;
+ flex:none!important;min-height:100dvh!important;height:100dvh!important;background:#20151d;
  --stage:100cqh;--offset:0px;
 }
 .st-key-desk>div:has(.landing){
@@ -71,7 +78,7 @@
 .awake .mew-mouth{animation:peek .72s steps(2) both}
 @keyframes peek{0%,7%,61%,90%,100%{opacity:0}13%,55%,68%,79%{opacity:1}}
 .sleep-letters{inset:0;pointer-events:none;color:transparent}
-.sleep-letters:before{content:"";position:absolute;clip-path:polygon(51% 69%,55.6% 68%,55.6% 72.7%,51% 73.3%);background-position:100% 0;background-size:110% 100%}
+.sleep-letters:before{content:"";position:absolute;clip-path:polygon(51% 69%,55.6% 68%,55.6% 72.7%,51% 73.3%);background-position:100% 0;background-size:109% 100%}
 .sleep-letters:after{content:"z z Z";position:absolute;left:51.4%;top:68.8%;font:1.75cqw var(--pixel);
  color:#fff2d6;rotate:-18deg;animation:doze 3s ease-in-out infinite;text-shadow:1px 2px #241021}
 .awake .sleep-letters:after{opacity:0;animation:none}

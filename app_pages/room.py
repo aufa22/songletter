@@ -11,6 +11,14 @@ from src.covers import show_artwork
 from src.studio import compose, mood_preview, result_card
 from src.themes import dominant_mood, room_state
 
+if not st.session_state.get("writing"):
+    from src.welcome import welcome
+
+    language = st.session_state.language
+    with st.container(key="desk", gap=None):
+        welcome(language, COPY[language])
+    st.stop()
+
 language, text_input, threshold, submit, preview = compose()
 ui = COPY[language]
 # Keep the room independent of the recommendation cards and input reruns.
