@@ -2,7 +2,6 @@
   --night:#082a30;--ice:#cef0ce;background:var(--night);
   .stSpinner{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);z-index:20;
     background:#082a30f5;color:#fff5d6;padding:.6rem 1rem;border:2px solid #cef0ce;width:max-content;max-width:90vw;pointer-events:none}
-  .st-key-language [role="group"]{background:#082b2cf5}
 }
 
 .morning{position:absolute;inset:0;pointer-events:none}

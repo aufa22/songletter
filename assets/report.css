@@ -1,0 +1,38 @@
+@font-face{font-family:Jersey;src:url(jersey10.ttf)}
+.stApp{background:radial-gradient(ellipse at top,#173e43,#091826 70%);color:#fef3da}
+.stMainBlockContainer{max-width:none;padding:0 0 48px;position:relative}
+.st-key-report{width:min(950px,93vw)!important;margin:12px auto 0;gap:18px!important}
+.st-key-report [data-testid="stPageLink"]{width:fit-content;margin-right:56px}
+.report-cover{border:2px solid #7da697;box-shadow:0 4px #06111a;
+ background:linear-gradient(90deg,#0b2430 0%,#0b2430f7 34%,#0b243080 58%,transparent 85%),url(morning.webp) right 39% / 78% auto no-repeat;
+ padding:clamp(18px,3vw,32px);border-radius:8px}
+.report-cover small{color:#ffdc88;font:18px Jersey,monospace;letter-spacing:.09em}
+.stApp .report-cover h1{font:clamp(37px,6vw,70px)/1 Jersey,monospace;letter-spacing:.005em;margin:0;padding:12px 0;color:#fff1ca;text-shadow:2px 3px #152330}
+.stApp .report-cover p{margin:0;text-shadow:0 1px 4px #000}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.metric{--tint:#91e4ca;background:#102a36;border:1px solid #456374;border-radius:8px;padding:clamp(12px,2vw,24px)}
+.metric.gru{--tint:#ffd087}
+.metric b{display:block;font:clamp(20px,2.5vw,29px)/1.15 Jersey,monospace;color:var(--tint)}
+.metric strong{font:clamp(33px,4.3vw,52px)/1.2 Jersey,monospace;margin-right:10px}
+.metric span{color:#d5e5e9;font-size:14px}
+.metric div{height:10px;background:#243f51;mask:repeating-linear-gradient(90deg,black 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);margin-top:8px}
+.metric i{display:block;height:100%;background:var(--tint)}
+.stApp table.metrics{width:100%;border-collapse:collapse;color:#eff6f3;background:#0c2330;font-variant-numeric:tabular-nums}
+.stApp .metrics :is(th,td){padding:10px 14px;text-align:right;border:0;border-bottom:1px solid #355264;font-size:16px}
+.stApp .metrics th:first-child{text-align:left;font-weight:500}
+.stApp .metrics thead th{background:#193849}
+.metrics thead th:nth-child(2),.curve-key b{color:#91e4ca}
+.metrics thead th:last-child,.curve-key em{color:#ffd087;font-style:normal;font-weight:bold}
+.curve-key{margin:6px 0 14px}
+.metric img{width:100%;margin:10px 0;display:block}
+.metric:has(img){text-align:center}
+.metric:has(img) b{color:#fff1ca}
+.st-key-report [role=tab] p{font:22px Jersey,monospace}
+@media(max-width:600px){
+ .report-cover{background-size:auto,cover;background-position:center,center}
+ .pair{gap:8px}.metric span{display:block}
+ .pair:has(img){grid-template-columns:1fr}
+ .stApp .metrics :is(th,td){font-size:14px;padding:9px 6px}
+ .st-key-report [role=tab] p{font-size:18px}
+ .st-key-report [role=tablist]{gap:12px}
+}

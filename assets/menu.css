@@ -1,0 +1,14 @@
+header[data-testid="stHeader"]{display:none}
+.st-key-corner{position:absolute!important;right:max(16px,2%);top:16px;z-index:24;width:46px!important}
+.st-key-corner button{
+ width:46px;height:42px;min-height:42px;padding:0;border:2px solid #ffe2a4;
+ background:#20172ced;border-radius:6px;box-shadow:0 3px #361627;
+ display:grid;place-items:center
+}
+.st-key-corner button>*{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.st-key-corner button:before{content:"";display:block;background:#ffeabe;width:22px;height:3px;box-shadow:0 7px #ffeabe,0 -7px #ffeabe}
+.st-key-corner button:hover,.st-key-corner button:focus-visible{background:#483152;border-color:#fff4ce}
+.st-key-choices{min-width:min(223px,65vw);gap:12px}
+.st-key-choices [data-testid="stPageLink"]{border-top:1px solid #536782;padding-top:8px}
+.st-key-choices a{color:#ffdda2}
+@media(max-width:600px){.st-key-corner{top:10px;right:12px}}

@@ -33,7 +33,7 @@ Proyek ini menguji kemampuan BiLSTM dan GRU mengenali beberapa emosi sekaligus. 
 
 ## Cara menggunakan Songletter
 
-1. Pilih bahasa sesuai teks yang akan ditulis, Indonesia atau Inggris.
+1. Buka menu **☰** di kanan atas. Pilih **Evaluasi model** untuk membandingkan hasil uji atau pilih bahasa sesuai teks yang akan ditulis, Indonesia atau Inggris.
    Dalam mode English, jika langdetect mengenali teks Indonesia dengan skor minimal 0,90, aplikasi menerjemahkannya sebelum prediksi. Untuk curhatan Indonesia yang singkat atau bercampur bahasa, pilih Indonesia karena deteksi otomatis bisa keliru.
 2. Tekan **Tulis surat** atau **Write a letter** untuk membuka amplop. Tulis curhatan hingga 800 karakter. Gunakan kalimat singkat karena model membaca 32 token pertama setelah praproses bahasa Inggris.
 3. Biarkan **Ambang otomatis** aktif untuk memakai ambang hasil validasi. Pilihan manual menerapkan satu ambang ke semua emosi.
@@ -241,7 +241,9 @@ python -m src.contrast_report
 
 | Lokasi | Isi |
 |---|---|
-| [app.py](app.py) | Antarmuka Streamlit dan eksekusi dua model |
+| [app.py](app.py) | Navigasi dan pengaturan bahasa |
+| [app_pages/room.py](app_pages/room.py) | Eksekusi dua model dan rekomendasi lagu |
+| [app_pages/evaluation.py](app_pages/evaluation.py) | Evaluasi model pada data uji |
 | [src/](src/) | Praproses, pelatihan, evaluasi, penerjemahan dan rekomendasi |
 | [models/](models/) | Dua checkpoint final, tokenizer, metadata dan riwayat loss |
 | [data/](data/) dan [config/](config/) | Katalog, konfigurasi label dan kalimat diagnostik |

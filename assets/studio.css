@@ -5,7 +5,7 @@
  background:linear-gradient(90deg,#100e1aaa,transparent 46%),repeating-linear-gradient(90deg,#201923,#302025 4%,#100e13 4.4%);
  --travel:1.15s cubic-bezier(.22,.75,.19,1);
 }
-.st-key-desk>div:has(>.stHtml),.st-key-desk :is(.st-key-language,.st-key-start,.st-key-stationery),
+.st-key-desk>div:has(>.stHtml),.st-key-desk :is(.st-key-start,.st-key-stationery),
 .st-key-stationery>div{position:absolute!important}
 .st-key-desk>div:has(.night){inset:0 0 0 auto;width:100%;height:100%;transition:width var(--travel)}
 .st-key-desk .night{height:100cqh;aspect-ratio:auto;mask-image:none}
@@ -33,7 +33,6 @@
 .st-key-start button:before{content:"";width:14%;aspect-ratio:1.5;background:url(mail.svg) center/contain no-repeat;filter:hue-rotate(190deg)}
 .st-key-desk button:hover{filter:brightness(1.1);transform:translateY(-2px)}
 .st-key-desk button:active{transform:translateY(3px)}
-.st-key-language{right:2%;top:3%;width:clamp(140px,13%,220px)!important;z-index:6}
 .st-key-desk [role="group"]{background:#150f1be6;color:#ffedbe;border:1px solid #ffd88680;border-radius:4px;font:clamp(20px,2cqw,36px)/1 var(--pixel);min-height:38px}
 .st-key-desk [role="group"] :is(span,input,svg){color:inherit!important;font:inherit!important}
 .st-key-stationery{
@@ -96,7 +95,6 @@
  .st-key-desk:has(.opened) .scene{background-size:100% 100%}
  .st-key-desk:has(.opened)>div:has(.title-art){top:5%;left:25%;width:41%}
  .st-key-desk:has(.opened) .postmark,.st-key-desk:has(.opened) .motto{display:none}
- .st-key-desk:has(.opened) .st-key-language{top:2%}
  .st-key-stationery{bottom:1%;width:min(96%,54cqh)!important;left:50%;translate:-50% 0;height:min(64%,134cqw)!important}
  .stApp:has(#songs) .st-key-desk .st-key-start{top:70%;left:50%;width:64%!important}
  .stApp:has(#songs) .st-key-desk .st-key-start button p{font-size:7cqw}

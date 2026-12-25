@@ -38,9 +38,7 @@ def compose():
         st.html('<div class="title-art"><div class="postmark"></div>'
                 '<div role="img" aria-label="Songletter" class="wordmark"></div>'
                 '<div class="motto">Every feeling deserves a song.</div></div>')
-        ui = COPY[st.session_state.get("language", "Indonesia")]
-        language = st.selectbox(ui["language"], list(COPY),
-                                label_visibility="collapsed", key="language")
+        language = st.session_state.language
         ui = COPY[language]
         if not st.session_state.get("writing"):
             # Reserve the slot but never mount the paper on the welcome screen.
@@ -51,7 +49,7 @@ def compose():
             question = ui["question"]
             st.html(f'<h1 class="question">{question}</h1>')
             text = st.text_area(question, max_chars=800, height=120,
-                                label_visibility="collapsed", key="letter",
+                                label_visibility="collapsed", key="letter", persist_state="session",
                                 placeholder=ui["placeholder"])
             submit = st.button(ui["send"],
                                type="primary", key="send", width="stretch")

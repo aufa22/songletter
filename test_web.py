@@ -6,6 +6,21 @@ from streamlit.testing.v1 import AppTest
 
 
 class WebTest(unittest.TestCase):
+    def test_evaluation(self):
+        app = AppTest.from_file("app.py", default_timeout=120).run()
+        app.button(key="start").click().run()
+        app.text_area[0].set_value("Draf uji navigasi").run()
+        app.switch_page("app_pages/evaluation.py").run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.tabs), 3)
+        app.selectbox(key="language").select("English").run()
+        self.assertEqual(app.tabs[1].label, "By emotion")
+        app.selectbox(key="emotion_detail").select("Love").run()
+        self.assertFalse(app.exception)
+        app.switch_page("app_pages/room.py").run()
+        self.assertEqual(app.text_area[0].value, "Draf uji navigasi")
+        self.assertEqual(app.button[0].label, "Send letter")
+
     @patch("src.covers.cover_url", side_effect=requests.Timeout)
     def test_letters(self, lookup):
         app = AppTest.from_file("app.py", default_timeout=120).run()
