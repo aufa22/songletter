@@ -7,6 +7,8 @@ from sklearn.preprocessing import MultiLabelBinarizer
 from src.augment import generate
 from src.data_loader import ROOT, LABELS, load_go_emotions, rows_to_xy
 from src.evaluate import metrics
+from src.recommender import MOODS
+from src.thresholds import classify
 from src.context_eval import predict
 
 OUT = ROOT / 'results' / 'analisis'
@@ -24,6 +26,10 @@ def main():
               counts=a.sum(0).tolist()) for k,a in splits.items()}}
     texts = rows_to_xy(data['test'])[0]
     columns = [[row['id'] for row in data['test']], y]
+    active = [label for label in LABELS if label in MOODS]
+    indices = [LABELS.index(label) for label in active]
+    target = y[:, indices]
+    report["active"] = dict(labels=active, empty=int((target.sum(1)==0).sum()))
     header = ['id','actual']
     exact = []
     for name in ['bilstm','gru']:
@@ -33,6 +39,10 @@ def main():
         assert np.isfinite(scores).all()
         stats = metrics(y, pred)
         assert all(np.isclose(v,ref[k]) for k,v in stats.items()), stats
+        # Filter BEFORE the fallback, just like the automatic mode in room.py.
+        limited = classify(scores[:, indices], [ref["thresholds"][l] for l in active])
+        report["active"][name] = dict(**metrics(target, limited, active),
+            matrix=multilabel_confusion_matrix(target, limited).tolist())
         matrix = multilabel_confusion_matrix(y,pred)
         assert np.all(matrix.sum((1,2)) == len(y))
         with (ROOT / f'models/{name}_history.csv').open() as f:

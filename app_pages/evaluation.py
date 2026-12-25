@@ -1,4 +1,4 @@
-"""Read the saved eight-label Attention audit without running inference."""
+"""Read the saved eight- and six-label Attention audit without running inference."""
 from base64 import b64encode
 import json
 from pathlib import Path
@@ -59,6 +59,7 @@ def curve(model):
 
 st.html(stylesheet((ASSETS / "report.css").read_text(encoding="utf8")))
 test = stats["data"]["test"]
+active = stats["active"]
 labels = stats["labels"]
 translations = {**COPY["Indonesia"]["emotions"], "surprise": "Terkejut", "disgust": "Jijik"}
 label_names = [translations[label] if idn else label.title() for label in labels]
@@ -73,14 +74,19 @@ with st.container(key="report"):
     panels = []
     for model, name in zip(models, names):
         score = stats[model]["micro_f1"]
+        six = pct(active[model]["micro_f1"])
+        full_label = t("8 emosi", "8 emotions")
+        active_label = t("6 emosi aktif", "6 active emotions")
         panels.append(f'<div class="metric {model}"><b>{name}</b><strong>{pct(score)}</strong>'
-                      f'<span>Micro-F1</span><div><i style="width:{score:.4%}"></i></div></div>')
+                      f'<span>Micro-F1 · {full_label}</span><div><i style="width:{score:.4%}"></i></div>'
+                      f'<strong>{six}</strong><span>Micro-F1 &middot; {active_label}</span>'
+                      f'<div><i style="width:{active[model]["micro_f1"]:.4%}"></i></div></div>')
     st.html('<div class="pair">' + "".join(panels) + '</div>')
     b, g = (stats[m]["multi_exact"] for m in models)
     total = test["multi"]
-    st.write(t(f"Micro-F1 GRU lebih tinggi {delta} poin persentase. Pada teks dengan beberapa emosi, "
+    st.write(t(f"Pada 8 emosi, Micro-F1 GRU lebih tinggi {delta} poin persentase. Pada teks dengan beberapa emosi, "
                f"GRU memprediksi seluruh label dengan tepat pada {g} dari {total} teks dan BiLSTM pada {b} teks.",
-               f"GRU leads by {delta} percentage points in Micro-F1. On texts with multiple emotions, "
+               f"Across 8 emotions, GRU leads by {delta} percentage points in Micro-F1. On texts with multiple emotions, "
                f"GRU matched all labels on {g} of {total} texts, compared with {b} for BiLSTM."))
     overall, emotion, training = st.tabs([t("Ringkasan", "Overview"), t("Per emosi", "By emotion"),
                                          t("Pelatihan", "Training")])
@@ -89,8 +95,31 @@ with st.container(key="report"):
                    (t("Presisi mikro", "Micro precision"), "precision"),
                    (t("Recall mikro", "Micro recall"), "recall"), ("Exact match", "exact_match"),
                    ("Hamming loss ↓", "hamming_loss")]
-        comparison([(name, *(pct(stats[m][key]) for m in models)) for name, key in metrics],
-                   t("Metrik", "Metric"))
+        st.write(t("**8 emosi** mencakup semua label model. **6 emosi aktif** mengikuti mode otomatis web. "
+                   "Jijik menunjukkan rasa muak dan Terkejut adalah reaksi terhadap hal yang tak terduga. "
+                   "Keduanya tetap dinilai pada evaluasi lengkap karena model mempelajarinya, tetapi katalog musik "
+                   "tidak menyediakan kategori khusus untuk keduanya.",
+                   "**8 emotions** covers all model labels. **6 active emotions** follows the automatic web setting. "
+                   "Disgust expresses aversion and Surprise is a reaction to something unexpected. "
+                   "Both are learned labels in the full evaluation, but neither has a dedicated music category."))
+        comparison([(f"{name} · {count}", *(pct(data[m][key]) for m in models))
+                    for name, key in metrics for count, data in [(8, stats), (6, active)]],
+                   t("Metrik · emosi", "Metric · emotions"))
+        empty = num(active["empty"])
+        st.info(t(f"Kedua evaluasi memakai teks Inggris yang sama. Sebanyak {empty} teks hanya berlabel Jijik "
+                  "atau Terkejut. Setelah penyaringan, teks ini tidak punya label aktif. Web tetap memilih mood "
+                  "dengan skor tertinggi jika tidak ada yang mencapai ambang, sehingga exact match untuk "
+                  "teks tersebut selalu gagal. Perbedaan skor berasal dari perubahan cakupan evaluasi.",
+                  f"Both evaluations use the same English texts. {empty} have only Disgust or Surprise labels. "
+                  "Filtering leaves them with no active label. The web app still picks the highest scoring mood "
+                  "if none reaches its threshold, so these texts never match exactly. Scores differ because the "
+                  "evaluation scope changes."))
+        st.write(t("**Cara kerja Attention** · Setelah BiLSTM atau GRU membaca urutan kata, empat kepala Attention "
+                   "masing-masing belajar memberi bobot pada bagian kalimat yang relevan. Model menggabungkan "
+                   "keempat ringkasan itu untuk menghasilkan skor tiap emosi.",
+                   "**How Attention works** · After the BiLSTM or GRU reads the sequence, four attention heads "
+                   "each learn to weight relevant parts of the sentence. The model combines these four summaries "
+                   "to score each emotion."))
         st.write(t("Micro-F1 menghitung semua keputusan label bersama-sama. Macro-F1 memberi bobot sama "
                    "pada tiap emosi. Exact match berarti semua label pada satu teks tepat. Hamming loss "
                    "mengukur proporsi keputusan label yang salah, jadi makin kecil makin baik.",
@@ -98,8 +127,18 @@ with st.container(key="report"):
                    "requires every label on a text to be correct. Lower Hamming loss means fewer incorrect label decisions."))
     with emotion:
         choice = st.selectbox(t("Pilih emosi", "Choose an emotion"), label_names, key="emotion_detail")
-        index = label_names.index(choice)
-        matrices = [stats[m]["matrix"][index] for m in models]
+        label = labels[label_names.index(choice)]
+        data = stats
+        if label in active["labels"]:
+            scope = st.radio(t("Cakupan evaluasi", "Evaluation scope"), [full_label, active_label],
+                             horizontal=True, key="detail_scope")
+            if scope == active_label:
+                data = active
+        else:
+            st.info(t("Hanya dinilai pada 8 emosi. Mood ini tidak digunakan untuk memilih lagu.",
+                      "Only evaluated with 8 emotions. This mood is excluded from song selection."))
+        index = data["labels"].index(label)
+        matrices = [data[m]["matrix"][index] for m in models]
         scores = []
         for (tn, fp), (fn, tp) in matrices:
             scores.append([pct(2*tp/(2*tp+fp+fn)), pct(tp/(tp+fp)), pct(tp/(tp+fn)),
@@ -121,10 +160,8 @@ with st.container(key="report"):
                    "validation loss rose, an early sign of overfitting."))
         comparison([(str(i+1), *(num(stats[m]["history"][i][1], 4) for m in models))
                     for i in range(len(stats["gru"]["history"]))], t("Loss validasi / epoch","Validation loss / epoch"))
-    st.info(t("Evaluasi memakai 8 label pada teks Inggris. Rekomendasi musik memakai 6 mood karena Terkejut dan Jijik "
-              "disaring setelah prediksi. Skor ini tidak mengukur kualitas terjemahan atau kecocokan lagu.",
-              "Evaluation uses 8 labels on English texts. Song recommendations use 6 moods because Surprise and Disgust "
-              "are filtered after prediction. These scores do not measure translation quality or song relevance."))
-    st.download_button(t("Unduh laporan evaluasi (PDF)", "Download report (PDF, Indonesian)"),
+    st.caption(t("Skor mengukur klasifikasi teks Inggris. Kualitas terjemahan dan kecocokan lagu belum diukur.",
+                 "Scores cover English text classification. Translation quality and song relevance are untested."))
+    st.download_button(t("Unduh laporan 8 emosi (PDF)", "Download 8-emotion report (PDF, Indonesian)"),
                        (folder / "Songletter.pdf").read_bytes(), file_name="Songletter.pdf",
                        mime="application/pdf", on_click="ignore", icon=":material/download:")

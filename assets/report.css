@@ -16,6 +16,7 @@
 .metric strong{font:clamp(33px,4.3vw,52px)/1.2 Jersey,monospace;margin-right:10px}
 .metric span{color:#d5e5e9;font-size:14px}
 .metric div{height:10px;background:#243f51;mask:repeating-linear-gradient(90deg,black 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);margin-top:8px}
+.metric div+strong{display:inline-block;margin-top:12px}
 .metric i{display:block;height:100%;background:var(--tint)}
 .stApp table.metrics{width:100%;border-collapse:collapse;color:#eff6f3;background:#0c2330;font-variant-numeric:tabular-nums}
 .stApp .metrics :is(th,td){padding:10px 14px;text-align:right;border:0;border-bottom:1px solid #355264;font-size:16px}
