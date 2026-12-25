@@ -13,7 +13,7 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 @st.cache_data
 def stylesheet(css):
-    types = {".webp": "image/webp", ".svg": "image/svg+xml", ".ttf": "font/ttf"}
+    types = {".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".ttf": "font/ttf"}
     for path in ASSETS.iterdir():
         if path.suffix in types and f"url({path.name})" in css:
             mime = types[path.suffix]
@@ -29,22 +29,49 @@ def open_letter():
     st.session_state.letter = ""
 
 
+def welcome(language, ui):
+    idn = language == "Indonesia"
+    cat = "Bangunkan kucing" if idn else "Wake the cat"
+    radio = "Pilih lagu" if idn else "Pick music"
+    change = "Ganti lagu" if idn else "Change song"
+    css = (ASSETS / "landing.css").read_text(encoding="utf8")
+    st.html(stylesheet(css))
+    st.html(f"""
+        <div class="landing" data-lang="{language}">
+          <div class="lakeside" role="img" aria-label="Songletter"></div>
+          <span class="sunbeam"></span><span class="ripples"></span>
+          <span class="sleep-letters" aria-hidden="true"></span>
+          <div class="kitten-head" aria-hidden="true">
+            <i class="kitten-eye left"></i><i class="kitten-eye right"></i><i class="mew-mouth"></i>
+          </div>
+          <button type="button" class="pet-kitten" aria-label="{cat}" title="{cat}"></button>
+          <button type="button" class="tune-radio" title="{radio}">
+             <span class="speech">{radio}</span><i></i>
+          </button>
+          <button type="button" class="change-track" hidden>{change}</button>
+          <span class="radio-status" role="status"></span>
+        </div>""")
+    st.button(ui["start"], key="start", on_click=open_letter, width="stretch")
+    script = (ASSETS / "landing.js").read_text(encoding="utf8")
+    sound = base64.b64encode((ASSETS / "meow.wav").read_bytes()).decode("ascii")
+    st.html("<script>" + script.replace("__MEOW__", sound) + "</script>",
+            unsafe_allow_javascript=True)
+
+
 def compose():
     css = "\n".join((ASSETS / file).read_text(encoding="utf8") for file in ("style.css", "moods.css", "morning.css", "studio.css", "pocket.css"))
     css += "".join(theme_rules(name) for name in SCENES)
     st.html(stylesheet(css))
     with st.container(key="desk", gap=None):
+        language = st.session_state.language
+        ui = COPY[language]
+        if not st.session_state.get("writing"):
+            welcome(language, ui)
+            return language, "", "auto", False, None
         st.html(scenery())
         st.html('<div class="title-art"><div class="postmark"></div>'
                 '<div role="img" aria-label="Songletter" class="wordmark"></div>'
                 '<div class="motto">Every feeling deserves a song.</div></div>')
-        language = st.session_state.language
-        ui = COPY[language]
-        if not st.session_state.get("writing"):
-            # Reserve the slot but never mount the paper on the welcome screen.
-            st.empty()
-            st.button(ui["start"], key="start", on_click=open_letter, width="stretch")
-            return language, "", "auto", False, None
         with st.container(key="stationery", gap=None):
             question = ui["question"]
             st.html(f'<h1 class="question">{question}</h1>')
