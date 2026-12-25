@@ -4,7 +4,8 @@
   desk.dataset.boundRoom = 'yes';
   const meow = new Audio('data:audio/wav;base64,__MEOW__');
   meow.volume = .52;
-  let notice;
+  __RADIO_CODE__
+  const toggleRadio = createRadio(desk, "__RADIO_DATA__");
   // Keep the editor painted beneath the fade, but out of the tab order.
   function pauseLetter(paused) {
     for (const el of desk.children) {
@@ -41,11 +42,7 @@
       meow.play().catch(() => {});
       setTimeout(() => root.classList.remove('awake'), 2200);
     } else if (target.closest('.tune-radio')) {
-      const status = root.querySelector('.radio-status');
-      status.textContent = root.dataset.lang === 'Indonesia'
-        ? 'Lagu segera hadir' : 'Music coming soon';
-      clearTimeout(notice);
-      notice = setTimeout(() => status.textContent = '', 2600);
+      toggleRadio(root);
     } else if (target.closest('.st-key-start button')) {
       desk.dataset.visit = 'journal';
       // Let the room stay visible until Streamlit has mounted the paper.

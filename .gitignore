@@ -21,3 +21,6 @@ models/*
 !models/gru_metadata.json
 !models/gru_tokenizer.json
 !models/gru_history.csv
+
+# Keep local radio audio out of the public repository.
+/assets/radio.mp3

@@ -10,6 +10,7 @@ def welcome(language):
     idn = language == "Indonesia"
     cat = "Bangunkan kucing" if idn else "Wake the cat"
     radio = "Radio"
+    track_label = "Buka lagu di Spotify" if idn else "Open song on Spotify"
     back = "Kembali ke kamar" if idn else "Back to room"
     resume = "Buka surat" if idn else "Open letter"
     enter = "Masuk" if idn else "Enter"
@@ -34,9 +35,15 @@ def welcome(language):
           <button type="button" class="tune-radio" title="{radio}">
              <span class="speech">{radio}</span><i></i>
           </button>
+          <a hidden class="track-link radio-status" target="_blank" rel="noopener noreferrer"
+             href="https://open.spotify.com/track/4WedBZTeFawYCBCgfj36iK">{track_label}</a>
           <span class="radio-status" role="status"></span>
         </div>""")
     script = (ASSETS / "landing.js").read_text(encoding="utf8")
+    track = ASSETS / "radio.mp3"
+    data = base64.b64encode(track.read_bytes()).decode("ascii") if track.is_file() else ""
+    script = script.replace("__RADIO_CODE__", (ASSETS / "radio.js").read_text(encoding="utf8"))
+    script = script.replace("__RADIO_DATA__", data)
     sound = base64.b64encode((ASSETS / "meow.wav").read_bytes()).decode("ascii")
     st.html("<script>" + script.replace("__MEOW__", sound) + "</script>",
             unsafe_allow_javascript=True)

@@ -31,16 +31,32 @@
 }
 .st-key-desk:not(:has(.opened)) .st-key-start button{height:calc(var(--stage)*.336);width:100%;position:relative}
 .st-key-desk:not(:has(.opened)) .st-key-start button:before{display:none}
+/* The bubbles also cover the original captions baked into the room artwork. */
 .st-key-desk:not(:has(.opened)) .st-key-start button p,.landing .speech{
- position:absolute;display:grid;place-items:center;white-space:nowrap;
- margin:0;top:2%;left:30%;width:45%;height:20%;color:#fff2c9;
- border:max(2px,.23cqw) solid #ffc456;border-radius:.68cqw;background:#211219;
- box-shadow:0 0 0 2px #381730; font:2.28cqw/1 var(--pixel);
- transition:filter .2s
+ position:absolute;display:flex;align-items:center;justify-content:center;gap:.54cqw;
+ margin:0;box-sizing:border-box;white-space:nowrap;top:-2%;left:23%;width:59%;height:31%;
+ padding:0 .46cqw calc(var(--stage)*.021) 0;color:#622d36;
+ font:2.16cqw/1 var(--pixel);text-shadow:0 .13cqw #fff9e6;
+ background:url(letter-bubble.svg) center/100% 100% no-repeat;
+ filter:drop-shadow(0 .24cqw .12cqw #2c112680);
+ transition:scale .18s,filter .22s;transform-origin:50% 75%
 }
-.landing .speech:after,.st-key-desk:not(:has(.opened)) .st-key-start button p:after{
- content:"";position:absolute;top:100%;left:44%;width:13%;height:41%;background:#ffc456;
- clip-path:polygon(0 0,100% 0,50% 100%)
+.st-key-desk:not(:has(.opened)) .st-key-start button p:before,.landing .speech:before{
+ content:"";width:1.92cqw;height:1.92cqw;background:url(love-note.svg) center/contain no-repeat
+}
+.landing .tune-radio .speech{
+ top:-4%;left:0;width:102%;height:44%;font-size:2.05cqw;
+ color:#224451;background-image:url(tune-bubble.svg)
+}
+.landing .tune-radio .speech:before{background-image:url(music-note.svg)}
+@media(prefers-reduced-motion:no-preference){
+ .st-key-desk:not(:has(.opened)) .st-key-start button:is(:hover,:focus-visible) p,
+ .landing button:is(:hover,:focus-visible) .speech{scale:1.06}
+ .st-key-desk:not(:has(.opened)) .st-key-start button:active p,
+ .landing button:active .speech{scale:.96}
+ .landing button:hover .speech:before,.st-key-desk:not(:has(.opened)) .st-key-start button:hover p:before,
+ [data-playing="true"] .landing .tune-radio .speech:before{animation:note-hop .9s ease-in-out infinite}
+ @keyframes note-hop{30%{transform:translateY(-13%) rotate(-12deg)}65%{transform:rotate(9deg)}}
 }
 .landing button:focus-visible,.st-key-desk:not(:has(.opened)) .st-key-start button:focus-visible{outline:3px dashed ivory}
 .st-key-desk:not(:has(.opened)) .st-key-start button:hover p,.tune-radio:hover .speech{
@@ -77,10 +93,10 @@
 .awake .sleep-letters:after{opacity:0;animation:none}
 @keyframes doze{50%{translate:8% -20%;opacity:.45}}
 .landing .tune-radio{left:78%;top:67.5%;width:14%;height:22%}
-.landing .speech{top:1%;left:11%;width:78%;height:28%;font-size:2cqw}
+
 .tune-radio i{bottom:12%;left:35%;width:4%;height:4%;background:#090b11}
-.playing .tune-radio i{background:#a8ff9c;box-shadow:0 0 8px #7bfe99}
-.playing .tune-radio:after{content:"♫";position:absolute;left:-3%;top:30%;font:3cqw var(--pixel);color:ivory;animation:doze 1s infinite}
+[data-playing="true"] .tune-radio i{background:#a8ff9c;box-shadow:0 0 8px #7bfe99}
+[data-playing="true"] .tune-radio:after{content:"♫";position:absolute;left:-3%;top:30%;font:3cqw var(--pixel);color:ivory;animation:doze 1s infinite}
 .radio-status{right:8%;top:58%;background:#211219;color:#fff1c5;
  padding:.3em .6em;font:clamp(16px,1.6cqw,32px)/1 var(--pixel);box-shadow:0 0 0 2px #ffc456}
 .landing [hidden],.radio-status:empty{display:none}
@@ -93,9 +109,10 @@
  .landing:before{content:"";position:absolute;bottom:34%;left:0;width:100%;height:calc(100cqh - var(--stage)*.34);background-position:75% 0;background-size:auto 160%;background-repeat:no-repeat}
  .lakeside{mask-image:linear-gradient(transparent 61%,black 65%)}
  .sunbeam,.ripples{display:none}
- .landing:after{content:"Songletter";position:absolute;left:4%;bottom:calc(100cqh - 54px);font:8cqw/1 var(--pixel);color:#fff3ce;text-shadow:2px 3px #291722}
- .st-key-desk:not(:has(.opened)) .st-key-start button p{width:78%;left:10%;font-size:4.6cqw;height:31%;top:-10%}
- .landing .speech{width:155%;left:-29%;height:44%;top:-13%;font-size:4.3cqw}
+ .landing:after{content:"Songletter";position:absolute;left:4%;bottom:calc(100cqh - 54px);font:min(8cqw,44px)/1 var(--pixel);color:#fff3ce;text-shadow:2px 3px #291722}
+ .st-key-desk:not(:has(.opened)) .st-key-start button p,.landing .resume-letter .speech{width:95%;left:4%;font-size:4cqw;height:41%;top:-12%}
+ .st-key-desk:not(:has(.opened)) .st-key-start button p:before,.landing .speech:before{width:3.8cqw;height:3.8cqw}
+ .landing .tune-radio .speech{width:164%;left:-38%;height:58%;top:-16%;font-size:3.9cqw}
  .radio-status{top:23%;max-width:75%}
 }
 @media(prefers-reduced-motion:reduce){.landing *,.landing *:after{animation:none!important;transition:none!important}.awake .kitten-eye{opacity:1}}
@@ -200,7 +217,4 @@
  .st-key-desk>div:has(.landing){transition:none!important}
 }
 
-.landing .resume-letter .speech{width:46%;left:29%;height:21%;top:2%;font-size:2.2cqw}
-@media(max-aspect-ratio:6/5){
- .landing .resume-letter .speech{width:78%;left:10%;font-size:4.6cqw;height:31%;top:-10%}
-}
+.landing a.track-link{color:#fff1c5;text-decoration:underline;z-index:2}
