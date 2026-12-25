@@ -25,7 +25,13 @@ def welcome(language):
     st.html(f"""
         <div class="landing" data-lang="{language}">
           <div class="lakeside" role="img" aria-label="Songletter"></div>
-          <span class="sunbeam"></span><span class="ripples"></span>
+          <div class="cup-background" aria-hidden="true"></div>
+          <div class="window-light" aria-hidden="true">
+            <span class="sunbeam"></span><span class="room-rays"></span>
+            <span class="table-light"></span>
+          </div>
+          <span class="ripples"></span>
+          <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="sleep-letters" aria-hidden="true"></span>
           <div class="kitten-head" aria-hidden="true">
             <i class="kitten-eye left"></i><i class="kitten-eye right"></i><i class="mew-mouth"></i>

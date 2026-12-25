@@ -67,11 +67,17 @@
  opacity:0;transition:.25s;text-shadow:2px 2px #692237}
 .pet-kitten:focus-visible:after,.awake .pet-kitten:after{opacity:1;top:-32%}
 .kitten-head{
- clip-path:polygon(42.2% 76%,43.6% 72%,46.1% 69.7%,48.2% 69.5%,50.6% 71%,51.3% 74.5%,53.3% 73.3%,53.1% 77%,53.2% 81.9%,51.1% 83.3%,46% 83%,43.2% 82.4%,42% 80%);
- transform-origin:48% 83%;animation:nap 3.5s ease-in-out infinite
+ clip-path:polygon(36.4% 80%,37% 77.8%,38.5% 75%,40.6% 73%,43.6% 72%,46.1% 69.7%,48.2% 69.5%,50.6% 71%,51.3% 74.5%,53.3% 73.3%,53.1% 77%,53.2% 81.9%,51.1% 83.3%,46% 83%,43.2% 82.4%,42% 84.2%,38.7% 84.1%,37% 83.3%);
+ transform-origin:45% 84%;animation:breathe 4s steps(5) infinite;pointer-events:none
 }
-@keyframes nap{50%{transform:scaleY(1.025)}}
-.awake .kitten-head{animation:perk 2.2s ease both}
+.landing:not(.awake) .kitten-head:after{
+ content:"";position:absolute;left:50.9%;top:74%;width:2%;height:3.7%;
+ clip-path:polygon(0 43%,100% 0,77% 100%);background:#ffac96;
+ transform-origin:bottom;animation:twitch 9s steps(3) infinite
+}
+.awake .kitten-head{
+ clip-path:polygon(42.2% 76%,43.6% 72%,46.1% 69.7%,48.2% 69.5%,50.6% 71%,51.3% 74.5%,53.3% 73.3%,53.1% 77%,53.2% 81.9%,51.1% 83.3%,46% 83%,43.2% 82.4%,42% 80%);
+ transform-origin:48% 83%;animation:perk 2.2s ease both}
 @keyframes perk{
  0%,100%{transform:none}
  19%{transform:scaleY(1.075) rotate(-2deg)}
@@ -101,14 +107,47 @@
  padding:.3em .6em;font:clamp(16px,1.6cqw,32px)/1 var(--pixel);box-shadow:0 0 0 2px #ffc456}
 .landing [hidden],.radio-status:empty{display:none}
 .radio-status{top:49%;max-width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sunbeam{inset:0;background:radial-gradient(circle at 72% 20%,#fff6a288,transparent 22%);animation:shine 5s ease-in-out infinite;pointer-events:none}
+/* Sample the adjacent wood and lake at the same height, behind the animated steam. */
+.landing .cup-background{
+ inset:0;background-size:100% 100%;transform:translateX(-4.5%);pointer-events:none;
+ clip-path:polygon(64% 60%,68.5% 60%,68.5% 71.5%,64% 71.5%)
+}
+.st-key-desk .landing .steam{left:58.65%;bottom:28.1%;width:5.6%;height:18%;pointer-events:none}
+.landing .steam i{background:#fff1da;filter:brightness(1.08)}
+.landing .window-light{inset:0;--ray-origin:71.7% 19.7%;pointer-events:none;mix-blend-mode:screen}
+.landing .room-rays{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  transform-origin:var(--ray-origin);
+  background:conic-gradient(at var(--ray-origin),
+    transparent 201deg,#fff2be45 205deg,#ffdc8f16 210deg,transparent 211deg,
+    transparent 214deg,#ffe6ab50 215deg,#ffd89528 220deg,transparent 221deg,
+    transparent 225deg,#ffdf9c20 226deg,#fff2bd61 228deg,#ffcf791d 231deg,
+    transparent 232deg,transparent 235deg,#ffda8b4d 236deg,#ffda8b24 241deg,
+    transparent 242deg,transparent 245deg,#ffdf9738 246deg,transparent 249deg);
+  mask-image:linear-gradient(90deg,transparent 15%,#000 32%);
+  animation:morning-rays 8s ease-in-out alternate infinite;
+}
+.landing .table-light{
+  content:"";position:absolute;left:17%;bottom:-1%;width:47%;height:16%;
+  background:radial-gradient(ellipse,#ffce6577,transparent 70%);mix-blend-mode:screen;
+  animation:desk-light 8s ease-in-out alternate infinite;
+}
+
+.sunbeam{inset:0;background:radial-gradient(circle at var(--ray-origin),#fff6a288,transparent 22%);animation:shine 5s ease-in-out infinite;pointer-events:none}
 .ripples{left:53%;top:47%;width:22%;height:17%;background:repeating-linear-gradient(transparent 0 7%,#fff5b555 7% 9%);mask-image:radial-gradient(ellipse,black,transparent 70%);animation:shine 2s ease-in-out infinite reverse}
 @keyframes shine{50%{opacity:.15;translate:1.4% 0}}
 @media(max-aspect-ratio:6/5){
  .st-key-desk:not(:has(.opened)){--stage:83cqw;--offset:calc(100cqh - var(--stage))}
  .landing:before{content:"";position:absolute;bottom:34%;left:0;width:100%;height:calc(100cqh - var(--stage)*.34);background-position:75% 0;background-size:auto 160%;background-repeat:no-repeat}
  .lakeside{mask-image:linear-gradient(transparent 61%,black 65%)}
- .sunbeam,.ripples{display:none}
+ /* Narrow layouts crop the window separately from the tabletop. */
+ .landing .window-light{
+  top:calc(var(--stage) - 100cqh);
+  --window-height:calc(100cqh - var(--stage)*.34);
+  --ray-origin:calc(75% - var(--window-height)*.095) calc(var(--window-height)*.315)
+ }
+ .landing .table-light{height:calc(var(--stage)*.16);left:10%}
+ .ripples{display:none}
  .landing:after{content:"Songletter";position:absolute;left:4%;bottom:calc(100cqh - 54px);font:min(8cqw,44px)/1 var(--pixel);color:#fff3ce;text-shadow:2px 3px #291722}
  .st-key-desk:not(:has(.opened)) .st-key-start button p,.landing .resume-letter .speech{width:95%;left:4%;font-size:4cqw;height:41%;top:-12%}
  .st-key-desk:not(:has(.opened)) .st-key-start button p:before,.landing .speech:before{width:3.8cqw;height:3.8cqw}
@@ -117,7 +156,7 @@
 }
 @media(prefers-reduced-motion:reduce){.landing *,.landing *:after{animation:none!important;transition:none!important}.awake .kitten-eye{opacity:1}}
 
-.lakeside,.kitten-head,.sleep-letters:before,.landing:before{background-image:url(landing.png)}
+.lakeside,.cup-background,.kitten-head,.sleep-letters:before,.landing:before{background-image:url(landing.png)}
 /* A single mounted room fades over the splash, then back into the composer. */
 .st-key-desk{--stage:100cqh;--offset:0px}
 .st-key-desk>div:has(.entry){inset:0;z-index:4;pointer-events:none}
