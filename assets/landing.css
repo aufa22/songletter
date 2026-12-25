@@ -93,7 +93,14 @@
 .awake .mew-mouth{animation:peek .72s steps(2) both}
 @keyframes peek{0%,6%,94%,100%{opacity:0;transform:scaleY(.1)}15%,48%,61%,81%{opacity:1;transform:none}54%{opacity:1;transform:scaleY(.06)}}
 .sleep-letters{inset:0;pointer-events:none;color:transparent}
-.sleep-letters:before{content:"";position:absolute;clip-path:polygon(51% 69%,55.6% 68%,55.6% 72.7%,51% 73.3%);background-position:100% 0;background-size:106% 96%}
+/* Match the grain behind the moving Zs without shifting the sill vertically. */
+.landing .sleep-letters:before{
+ content:"";position:absolute;transform:translateX(-4.65%);
+ mask-image:linear-gradient(90deg,transparent 55.45%,black 56.05% 59.8%,transparent 60.35%),
+            linear-gradient(transparent 67.65%,black 68.15% 72.1%,transparent 72.8%);
+ mask-composite:intersect;
+ clip-path:polygon(55% 67%,61% 67%,61% 71%,57.7% 71%,57.7% 73%,55% 73%)
+}
 .sleep-letters:after{content:"z z Z";position:absolute;left:51.4%;top:68.8%;font:1.75cqw var(--pixel);
  color:#fff2d6;rotate:-18deg;animation:doze 3s ease-in-out infinite;text-shadow:1px 2px #241021}
 .awake .sleep-letters:after{opacity:0;animation:none}
