@@ -40,6 +40,12 @@ def compose():
         st.html('<div class="title-art"><div class="postmark"></div>'
                 '<div role="img" aria-label="Songletter" class="wordmark"></div>'
                 '<div class="motto">Every feeling deserves a song.</div></div>')
+        from src.welcome import welcome
+        welcome(language)
+        if not st.session_state.get("writing"):
+            st.empty()
+            st.button(ui["start"], key="start", on_click=open_letter, width="stretch")
+            return language, "", "auto", False, None
         with st.container(key="stationery", gap=None):
             question = ui["question"]
             st.html(f'<h1 class="question">{question}</h1>')
