@@ -158,29 +158,26 @@ with st.container(key="report"):
                    "falling while validation loss rose. This is an early sign of *overfitting*."))
         comparison([(str(i+1), *(num(stats[m]["history"][i][1], 4) for m in models))
                     for i in range(len(stats["gru"]["history"]))], t("Loss validasi / epoch","Validation loss / epoch"))
-    with st.expander(t("Analisis tambahan · 6 emosi aktif", "Additional analysis · 6 active emotions"),
-                     expanded=False):
-        st.write(t("Saat memilih lagu, Songletter memakai 6 emosi karena belum ada playlist khusus untuk "
-                   "Jijik dan Terkejut. Tabel ini membandingkan hasil uji utama (8) dengan hasil saat kedua "
-                   "model yang sama mengikuti cara web memilih mood secara otomatis (6).",
-                   "Songletter uses 6 emotions to pick songs because Disgust and Surprise have no dedicated "
-                   "playlists. This table compares the main results (8) with the same models using the "
-                   "automatic mood selection in the app (6)."))
-        comparison([(f"{name} · {count}", *(pct(data[m][key]) for m in models))
-                    for name, key in metrics for count, data in [(8, stats), (6, active)]],
-                   t("Metrik · emosi", "Metric · emotions"))
-        empty = num(active["empty"])
-        st.info(t(f"Mengapa exact match bisa turun? Dari teks uji yang sama, {empty} hanya berisi Jijik atau "
-                  "Terkejut menurut kunci jawaban. Saat keduanya disisihkan, tidak ada lagi jawaban yang cocok "
-                  "untuk teks itu. Karena Songletter selalu memilih setidaknya satu mood, semua teks tersebut "
-                  "dihitung salah untuk exact match pada uji 6 emosi.",
-                  f"Why can exact match drop? For {empty} texts, the answer key lists only Disgust or Surprise. "
-                  "Removing those leaves no correct mood to pick. Songletter always picks at least one, so none "
-                  "of these texts can count as an exact match in the 6-emotion test."))
-        st.write(t("**Rincian 6 emosi aktif**", "**Breakdown by active emotion**"))
-        emotion_detail(active, "active_detail")
     st.caption(t("Kami menguji cara model membaca emosi dalam teks bahasa Inggris. Skor ini belum menunjukkan seberapa baik terjemahan atau seberapa cocok lagu yang dipilih.",
                  "Scores cover English text classification. Translation quality and song relevance are untested."))
     st.download_button(t("Unduh laporan 8 emosi (PDF)", "Download 8-emotion report (PDF, Indonesian)"),
                        (folder / "Songletter.pdf").read_bytes(), file_name="Songletter.pdf",
                        mime="application/pdf", on_click="ignore", icon=":material/download:")
+    with st.expander(t("Analisis tambahan · 6 emosi aktif", "Additional analysis · 6 active emotions"),
+                     expanded=False):
+        st.write(t("Di sini kita melihat seberapa baik kedua model mengenali 6 mood yang dipakai "
+                   "Songletter untuk memilih lagu saat ambang otomatis aktif.",
+                   "Here we measure how well both models identify the 6 moods Songletter uses "
+                   "to pick songs with automatic thresholds."))
+        comparison([(name, *(pct(active[m][key]) for m in models)) for name, key in metrics],
+                   t("Metrik", "Metric"))
+        empty = num(active["empty"])
+        st.info(t(f"Apa yang memengaruhi exact match? Dari seluruh teks uji, {empty} hanya berisi Jijik atau "
+                  "Terkejut menurut kunci jawaban. Saat keduanya disisihkan, tidak ada lagi jawaban yang cocok "
+                  "untuk teks itu. Karena Songletter selalu memilih setidaknya satu mood, semua teks tersebut "
+                  "dihitung salah untuk exact match pada uji 6 emosi.",
+                  f"What affects exact match? For {empty} texts, the answer key lists only Disgust or Surprise. "
+                  "Removing those leaves no correct mood to pick. Songletter always picks at least one, so none "
+                  "of these texts can count as an exact match in the 6-emotion test."))
+        st.write(t("**Rincian 6 emosi aktif**", "**Breakdown by active emotion**"))
+        emotion_detail(active, "active_detail")

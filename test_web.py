@@ -20,6 +20,9 @@ class WebTest(unittest.TestCase):
         self.assertEqual(len(app.selectbox(key="emotion_detail").options), 8)
         self.assertEqual(len(app.expander), 1)
         self.assertIn("6 active emotions", app.expander[0].label)
+        extra_html = " ".join(el.proto.body for el in app.expander[0].get("html"))
+        self.assertIn("65.46%", extra_html)
+        self.assertNotIn("63.49%", extra_html)
         extra = app.expander[0].selectbox[0]
         self.assertEqual(len(extra.options), 6)
         self.assertNotIn("Surprise", extra.options)
