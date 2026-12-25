@@ -2,45 +2,95 @@
 .st-key-stationery>div:has(.pocket){
  inset:0;pointer-events:none;z-index:2;overflow:visible
 }
-.pocket{position:absolute;inset:0;perspective:110cqh;pointer-events:none}
+.pocket{position:absolute;inset:0;perspective:150cqh;perspective-origin:50% 67%;pointer-events:none}
+/* Split the flap at the bend. Its tip follows the hinge, then settles
+   against the front pocket. Keep the two faces touching at the seam. */
 .flap{
- position:absolute;left:1%;width:98%;top:67%;height:22%;
- transform-origin:50% 0;transform:rotateX(171deg);opacity:0;
- background:linear-gradient(#d7db93,#96a657);
- clip-path:polygon(0 0,100% 0,100% 15%,55% 99%,45% 99%,0 15%);
+ position:absolute;left:1%;width:98%;top:67%;height:8%;
+ transform-origin:50% 0;transform-style:preserve-3d;
+ transform:rotateX(171deg);opacity:0;
  transition:transform .27s cubic-bezier(.32,.07,.17,1),opacity .14s .09s
 }
-.flap:before{content:"";position:absolute;inset:4% 1% 5%;clip-path:inherit;
+.flap:before,.flap:after{
+ content:"";position:absolute;display:block;
  background:repeating-linear-gradient(90deg,#fff4ae0d 0 2px,transparent 2px 4px),
-  linear-gradient(160deg,#bdc979,#a7b364 55%,#87984b)}
+            linear-gradient(105deg,#bfcb7e,#aab766 57%,#96a356);
+}
+.flap:before{
+ inset:0 0 -1px;clip-path:polygon(0 0,100% 0,100% 34%,86% 100%,14% 100%,0 34%);
+ box-shadow:inset 0 2px #e9e9a3,inset 0 5px #89974577
+}
+.flap:after{
+ left:14%;width:72%;top:calc(100% - 1px);height:176%;transform-origin:50% 0;
+ clip-path:polygon(0 0,100% 0,57% 99%,43% 99%);transform:rotateX(-9deg);
+ background-size:100% 100%,139% 100%;background-position:center;
+ transition:transform .22s ease-out
+}
 .seal{
  position:absolute;inset:0;background:url(letter.webp) center/100% 100%;
  clip-path:ellipse(9.5% 7% at 49.8% 86%);transform-origin:50% 86%;
- transform:scale(.7);opacity:0;transition:transform .18s,opacity .14s
+ transform:scale(.82);opacity:0;transition:transform .18s,opacity .14s
 }
 .waiting{position:absolute;top:49%;width:100%;display:flex;justify-content:center;gap:3%;opacity:0}
 .waiting i{width:2.5%;aspect-ratio:1;background:var(--ice);box-shadow:0 0 10px var(--ice)}
 .st-key-desk[data-mail="sending"]:not(:has(.preview)){
- .waiting{opacity:1;transition:opacity .2s .65s}
+ .waiting{opacity:1;transition:opacity .2s .98s}
  .waiting i{animation:dot-hop .84s ease-in-out infinite alternate}
  .waiting i:nth-child(2){animation-delay:-.25s}
  .waiting i:last-child{animation-delay:-.5s}
 }
 @keyframes dot-hop{to{transform:translateY(-120%);opacity:.45}}
+/* The crease turns toward the light first. The free edge trails it. */
+@keyframes fold-depth{
+ 0%,44%{z-index:-1}
+ 44.1%,100%{z-index:2}
+}
+@keyframes fold-hinge{
+ 0%{transform:rotateX(170deg);opacity:0;filter:brightness(.77);animation-timing-function:ease-out}
+ 23%{transform:rotateX(148deg);opacity:1;filter:brightness(.85);animation-timing-function:cubic-bezier(.42,.05,.4,1)}
+ 74%{transform:rotateX(12deg);opacity:1;filter:brightness(1.08);animation-timing-function:ease-out}
+ 89%{transform:rotateX(2deg);filter:brightness(.98)}
+ 100%{transform:rotateX(0);opacity:1;filter:brightness(1)}
+}
+@keyframes fold-tip{
+ 0%,21%{transform:rotateX(-9deg);filter:brightness(.95)}
+ 48%{transform:rotateX(24deg);filter:brightness(.78)}
+ 73%{transform:rotateX(16deg);filter:brightness(1.1)}
+ 90%{transform:rotateX(-1deg);filter:brightness(1)}
+ 100%{transform:rotateX(0);filter:brightness(1)}
+}
+@keyframes fold-shadow{
+ 0%{opacity:0}
+ 29%,48%{opacity:1}
+ 80%{opacity:.45}
+ 100%{opacity:.22}
+}
 /* Defer to the server-rendered result when the click has completed. */
 .st-key-desk:is([data-mail="sending"],:has(.preview)):not([data-mail="opening"]){
  .st-key-stationery{
   pointer-events:none;
   &:after{clip-path:polygon(0 67%,6% 67%,6% 70%,41% 83%,43% 78%,57% 78%,59% 83%,94% 70%,94% 67%,100% 67%,100% 100%,0 100%);
-   transition:clip-path .2s .43s}
+   transition:clip-path .28s .46s}
   &:before,>div:not(:has(.pocket)){
-   transform:translateY(71cqh);transition:transform .55s cubic-bezier(.38,.04,.26,1),visibility 0s .55s
+   transform:translateY(85cqh);opacity:0;
+   transition:transform .7s cubic-bezier(.36,.02,.28,1),opacity .1s .6s,visibility 0s .7s
   }
   >div:not(:has(.pocket)){visibility:hidden}
-  &:before{clip-path:polygon(5% 0,95% 0,95% 71%,50% 91%,5% 71%);opacity:0;transition:transform .55s cubic-bezier(.38,.04,.26,1),opacity .1s .46s}
  }
- .flap{transform:rotateX(0);opacity:1;transition:transform .36s cubic-bezier(.38,.04,.28,1) .40s,opacity .1s .4s}
- .seal{opacity:1;transform:scale(1);transition:transform .32s cubic-bezier(.12,2,.38,1) .7s,opacity .08s .7s}
+ .flap{transform:rotateX(0);opacity:1}
+ .flap:after{transform:rotateX(0)}
+ .seal{opacity:1;transform:scale(1);transition:transform .34s cubic-bezier(.2,1.56,.38,1) .66s,opacity .08s .68s}
+ @media(prefers-reduced-motion:no-preference){
+  /* Keep the raised flap behind the moving sheet until it reaches edge-on. */
+  .st-key-stationery>div:has(.pocket){animation:fold-depth .76s .36s both}
+  .flap{animation:fold-hinge .76s .36s both}
+  .flap:after{animation:fold-tip .76s .36s both}
+  .st-key-stationery>div:has(.pocket):before{
+   content:"";position:absolute;inset:67% 1% 10%;
+   clip-path:polygon(0 0,100% 0,100% 12%,60% 73%,56% 48%,44% 48%,40% 73%,0 12%);
+   background:linear-gradient(#737a42,#38431e);animation:fold-shadow .76s .36s both
+  }
+ }
 }
 .st-key-desk:is([data-mail="opening"],:has(.opened.reopen)):not([data-mail="sending"]):not(:has(.preview)),
 .st-key-desk[data-mail="opening"]{
@@ -100,7 +150,7 @@
   .seal{animation:seal-light 1.35s ease-out both}
  }
  .st-key-desk[data-mail="sending"]:not(:has(.preview)) .seal{
-  animation:seal-pulse 1.7s ease-in-out 1s infinite
+  animation:seal-pulse 1.7s ease-in-out 1.23s infinite
  }
  .stApp:has(#songs) .st-key-desk>div:has(.jump){animation:score-arrive .52s ease-out .18s both}
  .letters .track{animation:score-arrive .45s ease-out both}
