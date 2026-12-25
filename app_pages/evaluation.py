@@ -78,13 +78,22 @@ def emotion_detail(data, key):
                        num(tp), num(fp), num(fn), num(tn)])
     fields = ["F1", t("Presisi", "Precision"), "Recall", t("Tepat", "Detected") + " (TP)",
               t("Berlebih", "Extra") + " (FP)", t("Terlewat", "Missed") + " (FN)",
-              t("Benar tidak ada", "Correct negative") + " (TN)"]
+              t("Sama-sama tidak mendeteksi", "Correct negative") + " (TN)"]
     comparison(zip(fields, *scores), choice)
-    st.write(t(f"Misalnya, model menebak {choice} padahal emosi itu tidak ada di kunci jawaban. "
-               f"Itu dihitung sebagai tebakan berlebih (FP). Kalau {choice} ada di kunci jawaban "
-               "tapi model tidak menemukannya, itu dihitung sebagai emosi yang terlewat (FN).",
-               f"If the model guesses {choice} when it isn’t in the answer key, that’s an extra guess (FP). "
-               f"If the answer key includes {choice} but the model misses it, that’s a missed emotion (FN)."))
+    (_, _), (missed, found) = matrices[0]
+    count = num(missed + found)
+    st.write(t(f"Di data uji, **{count} teks** ditandai dengan emosi **{choice}**. "
+               "Begini cara membaca angka di tabel untuk masing-masing model.",
+               f"In the test data, **{count} texts** carry the **{choice}** label. "
+               "Here is how each model did on those texts."))
+    for name, ((tn, fp), (fn, tp)) in zip(names, matrices):
+        st.write(t(f"**{name}** menemukan {num(tp)} dari {count} teks tadi (TP) dan melewatkan "
+                   f"{num(fn)} lainnya (FN). Model juga mendeteksi {choice} pada {num(fp)} teks lain "
+                   "yang tidak ditandai dengan emosi itu (FP).",
+                   f"**{name}** found {num(tp)} of those {count} texts (TP) and missed {num(fn)} (FN). "
+                   f"It also predicted {choice} for {num(fp)} other texts without that label (FP)."))
+    st.caption(t(f"TN berarti model dan penilai sama-sama tidak menemukan emosi {choice} dalam teks.",
+                 f"TN counts texts where neither the model nor the reviewers identified {choice}."))
 
 
 with st.container(key="report"):
@@ -104,10 +113,15 @@ with st.container(key="report"):
     st.html('<div class="pair">' + "".join(panels) + '</div>')
     b, g = (stats[m]["multi_exact"] for m in models)
     total = test["multi"]
-    st.write(t(f"GRU unggul dalam Micro-F1. Dari {total} teks yang mengandung lebih dari satu emosi, "
-               f"GRU menebak semua emosi dengan tepat pada {g} teks dan BiLSTM pada {b} teks.",
-               f"GRU leads on Micro-F1. Of the {total} texts with multiple emotions, GRU identified the "
-               f"exact set of emotions in {g} texts and BiLSTM in {b}."))
+    st.write(t("**Bagaimana kita tahu prediksinya tepat?** Orang yang membaca teks di GoEmotions sudah "
+               "menandai perasaan yang mereka tangkap. Tanda ini disebut *label emosi*. "
+               "Kita membandingkan prediksi setiap model dengan label pada teks yang sama.",
+               "**How do we check a prediction?** People who read the GoEmotions texts marked the feelings "
+               "they noticed. We compare each model's predictions with those emotion labels."))
+    st.write(t(f"GRU sedikit unggul dalam Micro-F1. Dari {total} teks dengan beberapa label emosi, "
+               f"prediksi GRU cocok sepenuhnya pada {g} teks dan BiLSTM pada {b} teks.",
+               f"GRU has a slightly higher Micro-F1. Of {total} texts with multiple labels, GRU matched "
+               f"the full set on {g} texts and BiLSTM on {b}."))
     overall, emotion, training = st.tabs([t("Ringkasan", "Overview"), t("Per emosi", "By emotion"),
                                          t("Pelatihan", "Training")])
     with overall:
@@ -119,29 +133,35 @@ with st.container(key="report"):
                    "We evaluate all 8 emotions both models learned, including Disgust and Surprise."))
         comparison([(name, *(pct(stats[m][key]) for m in models)) for name, key in metrics],
                    t("Metrik", "Metric"))
-        st.write(t("**Cara kerja Attention** · Coba bandingkan ‘aku senang’ dan ‘aku pernah senang, tapi sekarang sedih’. "
-                   "Kata ‘senang’ muncul di keduanya. Agar bisa menangkap konteksnya, model belajar memberi bobot "
-                   "berbeda pada tiap kata. Ada empat kelompok bobot (*attention heads*), jadi model bisa memperhatikan beberapa bagian kalimat sekaligus. "
-                   "Model menggabungkan hasilnya untuk memperkirakan emosi yang muncul.",
-                   "**How Attention works** · Compare ‘I’m happy’ with ‘I used to be happy, but now I’m sad.’ "
-                   "Both contain ‘happy’. To pick up context, four attention heads can each give different "
-                   "weights to words in the sentence. The model combines their summaries to score each emotion."))
         st.write(t("**Cara membaca tabel**\n\n"
-                   "- **Presisi** menunjukkan seberapa sering tebakan model benar. **Recall** menunjukkan seberapa "
-                   "banyak emosi dalam kunci jawaban yang berhasil ditemukan.\n"
-                   "- **F1** menyeimbangkan keduanya. **Micro-F1** menghitung semua tebakan sekaligus. "
-                   "**Macro-F1** menghitung F1 tiap emosi lalu mengambil rata-ratanya, jadi emosi yang jarang "
-                   "muncul punya bobot yang sama.\n"
-                   "- **Exact match** hanya menghitung teks yang semua emosinya ditebak dengan tepat, tanpa ada "
-                   "yang terlewat atau berlebih. **Hamming loss** menghitung seberapa sering model salah "
-                   "menentukan ada atau tidaknya tiap emosi. Makin kecil nilainya, makin baik.",
+                   "Bayangkan seseorang menulis *Aku senang bisa lulus, tapi sedih harus berpisah dengan teman.* "
+                   "Misalnya, penilai menandai Senang dan Sedih, sedangkan model hanya menangkap Senang.\n\n"
+                   "- **Presisi** melihat seberapa sering tebakan model tepat. Di contoh ini, satu-satunya tebakan "
+                   "model benar, jadi presisinya 100%.\n"
+                   "- **Recall** melihat berapa banyak emosi yang berhasil ditemukan. Model menemukan satu dari dua "
+                   "emosi, jadi recall-nya 50%.\n"
+                   "- **Exact match** meminta semua emosi cocok. Karena Sedih terlewat, prediksinya belum lengkap.\n"
+                   "- **Hamming loss** menghitung bagian yang salah. Di sini hanya satu dari delapan emosi yang "
+                   "keliru, jadi nilainya 12,5%. Makin kecil, makin baik.\n\n"
+                   "**F1** menyeimbangkan presisi dan recall. Untuk seluruh data uji, **Micro-F1** menghitung "
+                   "semua tebakan sekaligus. **Macro-F1** menghitung F1 setiap emosi dulu, lalu mengambil "
+                   "rata-ratanya. Dengan begitu, emosi yang jarang muncul punya bobot yang sama.",
                    "**Reading the table**\n\n"
-                   "- **Precision** asks how often the model’s guesses are right. **Recall** asks how many of "
-                   "the emotions in the answer key it found.\n"
-                   "- **F1** balances both. **Micro-F1** counts all decisions together. **Macro-F1** averages "
-                   "each emotion’s F1, giving rare emotions equal weight.\n"
-                   "- **Exact match** counts texts with no missed or extra emotions. **Hamming loss** tells us how "
-                   "often the model is wrong about whether an emotion is present. Lower is better."))
+                   "Imagine a letter saying *I'm happy to graduate but sad to leave my friends.* "
+                   "Suppose reviewers marked Joy and Sadness, while the model only picked Joy.\n\n"
+                   "- **Precision** asks how often guesses are right. The only guess was right, so precision is 100%.\n"
+                   "- **Recall** asks how many marked emotions the model found. One out of two gives 50% recall.\n"
+                   "- **Exact match** requires the whole set. Missing Sadness makes this an incomplete match.\n"
+                   "- **Hamming loss** counts incorrect decisions. One mistake across eight emotions gives 12.5%. "
+                   "Lower is better.\n\n"
+                   "**F1** balances precision and recall. **Micro-F1** pools decisions across the test set. "
+                   "**Macro-F1** averages the F1 scores of individual emotions so rare emotions get equal weight."))
+        st.write(t("**Apa gunanya Attention?** Coba bandingkan *aku senang* dan *aku tidak senang*. "
+                   "Satu kata bisa mengubah makna kalimat. Dengan empat *attention heads*, model bisa belajar "
+                   "memperhatikan beberapa bagian kalimat sekaligus, termasuk kata *tidak*.",
+                   "**How does Attention help?** Compare *I am happy* with *I am not happy*. One word changes "
+                   "the meaning. Four attention heads let the model learn to focus on different parts of the "
+                   "sentence, including the word *not*."))
     with emotion:
         emotion_detail(stats, "emotion_detail")
     with training:
@@ -149,10 +169,11 @@ with st.container(key="report"):
                 '</em></div><div class="pair">' + "".join(
                     f'<div class="metric"><b>{n}</b>{curve(m)}<span>Epoch</span></div>'
                     for m,n in zip(models,names)) + '</div>')
-        st.write(t("Setiap kali model selesai mempelajari seluruh data latih, satu putaran atau *epoch* selesai. "
-                   "Garis yang lebih rendah berarti kesalahan lebih kecil. Kedua model paling baik membaca teks "
-                   "validasi pada putaran ketiga. Setelah itu, keduanya makin baik pada contoh latihan, tapi "
-                   "kesalahannya membesar pada data validasi. Ini tanda awal *overfitting*.",
+        st.write(t("**Kenapa memilih putaran ketiga?** Setiap kali model selesai membaca seluruh contoh latihan, "
+                   "kita menyebutnya satu *epoch*. Untuk melihat perkembangannya, kita juga menguji model "
+                   "dengan teks terpisah yang disebut data validasi. Garis validasi kedua model mencapai titik "
+                   "terendah pada putaran ketiga. Setelah itu, kesalahan saat latihan terus berkurang, tapi "
+                   "kesalahan pada teks validasi justru bertambah. Ini tanda awal *overfitting*.",
                    "An *epoch* is one pass through the training data. Lower loss means smaller errors. Both "
                    "models did best on the validation texts in round three. After that, training loss kept "
                    "falling while validation loss rose. This is an early sign of *overfitting*."))
@@ -172,12 +193,13 @@ with st.container(key="report"):
         comparison([(name, *(pct(active[m][key]) for m in models)) for name, key in metrics],
                    t("Metrik", "Metric"))
         empty = num(active["empty"])
-        st.info(t(f"Apa yang memengaruhi exact match? Dari seluruh teks uji, {empty} hanya berisi Jijik atau "
-                  "Terkejut menurut kunci jawaban. Saat keduanya disisihkan, tidak ada lagi jawaban yang cocok "
-                  "untuk teks itu. Karena Songletter selalu memilih setidaknya satu mood, semua teks tersebut "
-                  "dihitung salah untuk exact match pada uji 6 emosi.",
-                  f"What affects exact match? For {empty} texts, the answer key lists only Disgust or Surprise. "
-                  "Removing those leaves no correct mood to pick. Songletter always picks at least one, so none "
-                  "of these texts can count as an exact match in the 6-emotion test."))
+        st.info(t(f"**Kenapa ada teks yang sulit dinilai?** Ada {empty} teks yang hanya ditandai dengan "
+                  "Jijik, Terkejut, atau keduanya. Kedua emosi ini tidak dipakai untuk memilih lagu. "
+                  "Jadi, untuk teks tersebut, tidak ada mood yang cocok dengan label di data uji. "
+                  "Karena Songletter tetap memilih minimal satu mood, prediksinya tidak bisa cocok sepenuhnya "
+                  "dalam perhitungan *exact match*.",
+                  f"**Why are some texts hard to score?** Reviewers marked {empty} texts with only Disgust, "
+                  "Surprise, or both. Neither is used to pick songs. Songletter always chooses at least one "
+                  "mood, so these predictions cannot match the remaining labels exactly."))
         st.write(t("**Rincian 6 emosi aktif**", "**Breakdown by active emotion**"))
         emotion_detail(active, "active_detail")
