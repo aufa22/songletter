@@ -78,7 +78,7 @@
 .awake .mew-mouth{animation:peek .72s steps(2) both}
 @keyframes peek{0%,7%,61%,90%,100%{opacity:0}13%,55%,68%,79%{opacity:1}}
 .sleep-letters{inset:0;pointer-events:none;color:transparent}
-.sleep-letters:before{content:"";position:absolute;clip-path:polygon(51% 69%,55.6% 68%,55.6% 72.7%,51% 73.3%);background-position:100% 0;background-size:109% 100%}
+.sleep-letters:before{content:"";position:absolute;clip-path:polygon(51% 69%,55.6% 68%,55.6% 72.7%,51% 73.3%);background-position:100% 0;background-size:106% 96%}
 .sleep-letters:after{content:"z z Z";position:absolute;left:51.4%;top:68.8%;font:1.75cqw var(--pixel);
  color:#fff2d6;rotate:-18deg;animation:doze 3s ease-in-out infinite;text-shadow:1px 2px #241021}
 .awake .sleep-letters:after{opacity:0;animation:none}
