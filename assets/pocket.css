@@ -5,13 +5,14 @@
 .pocket{position:absolute;inset:0;perspective:110cqh;pointer-events:none}
 .flap{
  position:absolute;left:1%;width:98%;top:67%;height:22%;
- transform-origin:50% 0;transform:rotateX(180deg);opacity:0;
+ transform-origin:50% 0;transform:rotateX(171deg);opacity:0;
  background:linear-gradient(#d7db93,#96a657);
  clip-path:polygon(0 0,100% 0,100% 15%,55% 99%,45% 99%,0 15%);
- transition:transform .24s ease-out,opacity .16s
+ transition:transform .27s cubic-bezier(.32,.07,.17,1),opacity .14s .09s
 }
 .flap:before{content:"";position:absolute;inset:4% 1% 5%;clip-path:inherit;
- background:linear-gradient(168deg,#b5bf72 0 40%,#a9b264 40% 67%,#97a252 67%)}
+ background:repeating-linear-gradient(90deg,#fff4ae0d 0 2px,transparent 2px 4px),
+  linear-gradient(160deg,#bdc979,#a7b364 55%,#87984b)}
 .seal{
  position:absolute;inset:0;background:url(letter.webp) center/100% 100%;
  clip-path:ellipse(9.5% 7% at 49.8% 86%);transform-origin:50% 86%;
@@ -33,18 +34,18 @@
   &:after{clip-path:polygon(0 67%,6% 67%,6% 70%,41% 83%,43% 78%,57% 78%,59% 83%,94% 70%,94% 67%,100% 67%,100% 100%,0 100%);
    transition:clip-path .2s .43s}
   &:before,>div:not(:has(.pocket)){
-   transform:translateY(71cqh);transition:transform .53s cubic-bezier(.48,0,.34,1),visibility 0s .53s
+   transform:translateY(71cqh);transition:transform .55s cubic-bezier(.38,.04,.26,1),visibility 0s .55s
   }
   >div:not(:has(.pocket)){visibility:hidden}
-  &:before{clip-path:polygon(5% 0,95% 0,95% 71%,50% 91%,5% 71%);opacity:0;transition:transform .53s cubic-bezier(.48,0,.34,1),opacity .1s .46s}
+  &:before{clip-path:polygon(5% 0,95% 0,95% 71%,50% 91%,5% 71%);opacity:0;transition:transform .55s cubic-bezier(.38,.04,.26,1),opacity .1s .46s}
  }
- .flap{transform:rotateX(0);opacity:1;transition:transform .32s ease-in-out .43s,opacity .12s .43s}
- .seal{opacity:1;transform:scale(1);transition:transform .26s cubic-bezier(.1,1.8,.55,1) .7s,opacity .08s .7s}
+ .flap{transform:rotateX(0);opacity:1;transition:transform .36s cubic-bezier(.38,.04,.28,1) .40s,opacity .1s .4s}
+ .seal{opacity:1;transform:scale(1);transition:transform .32s cubic-bezier(.12,2,.38,1) .7s,opacity .08s .7s}
 }
 .st-key-desk:is([data-mail="opening"],:has(.opened.reopen)):not([data-mail="sending"]):not(:has(.preview)),
 .st-key-desk[data-mail="opening"]{
  .st-key-stationery:before,.st-key-stationery>div:not(:has(.pocket)){
-  transform:none;visibility:visible;opacity:1;transition:transform .48s cubic-bezier(.21,.68,.26,1),opacity .12s
+  transform:none;visibility:visible;opacity:1;transition:transform .52s cubic-bezier(.22,.67,.24,1.025),opacity .12s
  }
 }
 .st-key-desk[data-mail="opening"]{
@@ -52,19 +53,19 @@
 }
 .st-key-desk:has(.preview) .st-key-stationery{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ice) 53%,transparent));transition:filter 1s}
 .st-key-desk>div:has(.preview){top:25%;height:20%}
-.preview{animation:reveal .56s ease-out both}
+.preview{animation:none}
 .preview div+div{margin-top:.35em}
 .stApp:has(#songs) .st-key-desk{
  .st-key-start{top:46%;width:24%!important}
  .st-key-start button{height:clamp(36px,7cqh,78px)}
  >div:has(.jump){top:56%}
- .st-key-start,>div:has(.jump){animation:reveal .45s ease-out both}
+ .st-key-start,>div:has(.jump){animation:reveal .42s ease-out both}
 }
 .jump span{display:inline-block;animation:guide 1.5s ease-in-out infinite}
 @keyframes guide{50%{transform:translateY(18%)}}
 .st-key-stationery:after{transition:clip-path .22s}
 .st-key-desk:has(.opened) [data-stale="true"]{opacity:1}
-.stMain{scroll-behavior:smooth}
+
 .photo{position:relative}
 .photo:after{content:"";position:absolute;inset:0;background:center/cover no-repeat}
 .stApp:has(.opened) .stSpinner{position:absolute;clip-path:inset(100%);pointer-events:none}
@@ -81,4 +82,41 @@
 @media(prefers-reduced-motion:reduce){
  .stMain{scroll-behavior:auto}
  .st-key-desk .st-key-stationery:before{transition:none!important}
+}
+
+/* Light travels up from the seal to the two scores as the room changes. */
+@media(prefers-reduced-motion:no-preference){
+ .stMain:has(.opened){scroll-behavior:smooth}
+ .st-key-desk:has(.preview):not([data-mail="opening"]){
+  .preview div{animation:score-arrive .55s cubic-bezier(.18,.82,.3,1) both}
+  .preview div+div{animation-delay:.13s}
+  .pocket:before,.pocket:after{
+   content:"";position:absolute;left:45%;top:74%;width:3%;aspect-ratio:1;
+   background:#fff5ce;box-shadow:0 0 14px var(--ice);
+   clip-path:polygon(40% 0,60% 0,60% 30%,70% 30%,70% 40%,100% 40%,100% 60%,70% 60%,70% 70%,60% 70%,60% 100%,40% 100%,40% 70%,30% 70%,30% 60%,0 60%,0 40%,30% 40%,30% 30%,40% 30%);
+   animation:letter-spark 1.35s ease-out both;--drift:-26cqw
+  }
+  .pocket:after{left:54%;width:4%;--drift:27cqw;animation-delay:.16s;background:var(--ice)}
+  .seal{animation:seal-light 1.35s ease-out both}
+ }
+ .st-key-desk[data-mail="sending"]:not(:has(.preview)) .seal{
+  animation:seal-pulse 1.7s ease-in-out 1s infinite
+ }
+ .stApp:has(#songs) .st-key-desk>div:has(.jump){animation:score-arrive .52s ease-out .18s both}
+ .letters .track{animation:score-arrive .45s ease-out both}
+ .letters .track:nth-last-child(4){animation-delay:.05s}
+ .letters .track:nth-last-child(3){animation-delay:.1s}
+ .letters .track:nth-last-child(2){animation-delay:.15s}
+ .letters .track:last-child{animation-delay:.2s}
+}
+@keyframes score-arrive{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes seal-pulse{0%,100%{scale:1}50%{scale:1.045;filter:brightness(1.15)}}
+@keyframes seal-light{0%,100%{filter:brightness(1)}32%{filter:brightness(1.35)}}
+@keyframes letter-spark{
+ 0%{opacity:0;transform:translate(0,0) scale(.15)}
+ 35%{opacity:1;transform:translate(calc(var(--drift)*.7),-12cqh) scale(1)}
+ 100%{opacity:0;transform:translate(var(--drift),-31cqh) scale(.4)}
 }
