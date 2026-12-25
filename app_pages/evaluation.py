@@ -60,9 +60,33 @@ def curve(model):
 st.html(stylesheet((ASSETS / "report.css").read_text(encoding="utf8")))
 test = stats["data"]["test"]
 active = stats["active"]
-labels = stats["labels"]
 translations = {**COPY["Indonesia"]["emotions"], "surprise": "Terkejut", "disgust": "Jijik"}
-label_names = [translations[label] if idn else label.title() for label in labels]
+
+
+def emotion_detail(data, key):
+    options = [translations[label] if idn else label.title() for label in data["labels"]]
+    choice = st.selectbox(t("Pilih emosi", "Choose an emotion"), options, key=key)
+    label = data["labels"][options.index(choice)]
+    if label not in active["labels"]:
+        st.info(t("Model belajar mengenali emosi ini, tapi Songletter tidak memakainya untuk memilih lagu.",
+                  "Only evaluated with 8 emotions. This mood is excluded from song selection."))
+    index = data["labels"].index(label)
+    matrices = [data[m]["matrix"][index] for m in models]
+    scores = []
+    for (tn, fp), (fn, tp) in matrices:
+        scores.append([pct(2*tp/(2*tp+fp+fn)), pct(tp/(tp+fp)), pct(tp/(tp+fn)),
+                       num(tp), num(fp), num(fn), num(tn)])
+    fields = ["F1", t("Presisi", "Precision"), "Recall", t("Tepat", "Detected") + " (TP)",
+              t("Berlebih", "Extra") + " (FP)", t("Terlewat", "Missed") + " (FN)",
+              t("Benar tidak ada", "Correct negative") + " (TN)"]
+    comparison(zip(fields, *scores), choice)
+    st.write(t(f"Misalnya, model menebak {choice} padahal emosi itu tidak ada di kunci jawaban. "
+               f"Itu dihitung sebagai tebakan berlebih (FP). Kalau {choice} ada di kunci jawaban "
+               "tapi model tidak menemukannya, itu dihitung sebagai emosi yang terlewat (FN).",
+               f"If the model guesses {choice} when it isn’t in the answer key, that’s an extra guess (FP). "
+               f"If the answer key includes {choice} but the model misses it, that’s a missed emotion (FN)."))
+
+
 with st.container(key="report"):
     st.page_link("app_pages/room.py", label=t("Kembali ke Songletter", "Back to Songletter"),
                  icon=":material/arrow_back:")
@@ -73,22 +97,17 @@ with st.container(key="report"):
     panels = []
     for model, name in zip(models, names):
         score = stats[model]["micro_f1"]
-        six = pct(active[model]["micro_f1"])
         full_label = t("8 emosi", "8 emotions")
-        active_label = t("6 emosi aktif", "6 active emotions")
         panels.append(f'<div class="metric {model}"><b>{name}</b><strong>{pct(score)}</strong>'
                       f'<span>Micro-F1 · {full_label}</span><div><i style="width:{score:.4%}"></i></div>'
-                      f'<strong>{six}</strong><span>Micro-F1 &middot; {active_label}</span>'
-                      f'<div><i style="width:{active[model]["micro_f1"]:.4%}"></i></div></div>')
+                      '</div>')
     st.html('<div class="pair">' + "".join(panels) + '</div>')
     b, g = (stats[m]["multi_exact"] for m in models)
     total = test["multi"]
-    st.write(t(f"GRU punya skor Micro-F1 lebih tinggi di kedua pengujian. Tapi bagaimana kalau satu surat "
-               f"mengandung beberapa emosi? Dari {total} teks seperti ini pada uji 8 emosi, GRU berhasil "
-               f"menebak semua emosi tanpa menambahkan yang lain pada {g} teks dan BiLSTM pada {b} teks.",
-               f"GRU has the higher Micro-F1 in both tests. What happens when a letter expresses several feelings? "
-               f"In the 8-emotion test, GRU got the full set right with no extra guesses on {g} of {total} "
-               f"such texts. BiLSTM did so on {b}."))
+    st.write(t(f"GRU unggul dalam Micro-F1. Dari {total} teks yang mengandung lebih dari satu emosi, "
+               f"GRU menebak semua emosi dengan tepat pada {g} teks dan BiLSTM pada {b} teks.",
+               f"GRU leads on Micro-F1. Of the {total} texts with multiple emotions, GRU identified the "
+               f"exact set of emotions in {g} texts and BiLSTM in {b}."))
     overall, emotion, training = st.tabs([t("Ringkasan", "Overview"), t("Per emosi", "By emotion"),
                                          t("Pelatihan", "Training")])
     with overall:
@@ -96,13 +115,10 @@ with st.container(key="report"):
                    (t("Presisi mikro", "Micro precision"), "precision"),
                    (t("Recall mikro", "Micro recall"), "recall"), ("Exact match", "exact_match"),
                    ("Hamming loss ↓", "hamming_loss")]
-        st.write(t("**Kenapa ada dua skor?** Kedua model belajar mengenali 8 emosi. Saat memilih lagu, "
-                   "Songletter hanya memakai 6 karena belum ada playlist khusus untuk Jijik dan Terkejut. "
-                   "Jadi kita menguji model yang sama dua kali, sekali untuk semua emosi dan sekali mengikuti "
-                   "cara web memilih mood secara otomatis.",
-                   "**Why two scores?** Both models learned 8 emotions. Songletter uses 6 to pick songs because "
-                   "Disgust and Surprise have no dedicated playlists. We tested the same models twice, first "
-                   "with all 8 emotions and then with the 6 used by the app in automatic mode."))
+        st.write(t("Kita menilai semua 8 emosi yang dipelajari kedua model, termasuk Jijik dan Terkejut.",
+                   "We evaluate all 8 emotions both models learned, including Disgust and Surprise."))
+        comparison([(name, *(pct(stats[m][key]) for m in models)) for name, key in metrics],
+                   t("Metrik", "Metric"))
         st.write(t("**Cara kerja Attention** · Coba bandingkan ‘aku senang’ dan ‘aku pernah senang, tapi sekarang sedih’. "
                    "Kata ‘senang’ muncul di keduanya. Agar bisa menangkap konteksnya, model belajar memberi bobot "
                    "berbeda pada tiap kata. Ada empat kelompok bobot (*attention heads*), jadi model bisa memperhatikan beberapa bagian kalimat sekaligus. "
@@ -110,10 +126,6 @@ with st.container(key="report"):
                    "**How Attention works** · Compare ‘I’m happy’ with ‘I used to be happy, but now I’m sad.’ "
                    "Both contain ‘happy’. To pick up context, four attention heads can each give different "
                    "weights to words in the sentence. The model combines their summaries to score each emotion."))
-        comparison([(f"{name} · {count}", *(pct(data[m][key]) for m in models))
-                    for name, key in metrics for count, data in [(8, stats), (6, active)]],
-                   t("Metrik · emosi", "Metric · emotions"))
-        empty = num(active["empty"])
         st.write(t("**Cara membaca tabel**\n\n"
                    "- **Presisi** menunjukkan seberapa sering tebakan model benar. **Recall** menunjukkan seberapa "
                    "banyak emosi dalam kunci jawaban yang berhasil ditemukan.\n"
@@ -130,40 +142,8 @@ with st.container(key="report"):
                    "each emotion’s F1, giving rare emotions equal weight.\n"
                    "- **Exact match** counts texts with no missed or extra emotions. **Hamming loss** tells us how "
                    "often the model is wrong about whether an emotion is present. Lower is better."))
-        st.info(t(f"Mengapa exact match bisa turun? Dari teks uji yang sama, {empty} hanya berisi Jijik atau "
-                  "Terkejut menurut kunci jawaban. Saat keduanya disisihkan, tidak ada lagi jawaban yang cocok "
-                  "untuk teks itu. Karena Songletter selalu memilih setidaknya satu mood, semua teks tersebut "
-                  "dihitung salah untuk exact match pada uji 6 emosi.",
-                  f"Why can exact match drop? For {empty} texts, the answer key lists only Disgust or Surprise. "
-                  "Removing those leaves no correct mood to pick. Songletter always picks at least one, so none "
-                  "of these texts can count as an exact match in the 6-emotion test."))
     with emotion:
-        choice = st.selectbox(t("Pilih emosi", "Choose an emotion"), label_names, key="emotion_detail")
-        label = labels[label_names.index(choice)]
-        data = stats
-        if label in active["labels"]:
-            scope = st.radio(t("Pilih hasil uji", "Evaluation scope"), [full_label, active_label],
-                             horizontal=True, key="detail_scope")
-            if scope == active_label:
-                data = active
-        else:
-            st.info(t("Model belajar mengenali emosi ini, tapi Songletter tidak memakainya untuk memilih lagu.",
-                      "Only evaluated with 8 emotions. This mood is excluded from song selection."))
-        index = data["labels"].index(label)
-        matrices = [data[m]["matrix"][index] for m in models]
-        scores = []
-        for (tn, fp), (fn, tp) in matrices:
-            scores.append([pct(2*tp/(2*tp+fp+fn)), pct(tp/(tp+fp)), pct(tp/(tp+fn)),
-                           num(tp), num(fp), num(fn), num(tn)])
-        fields = ["F1", t("Presisi", "Precision"), "Recall", t("Tepat", "Detected") + " (TP)",
-                  t("Berlebih", "Extra") + " (FP)", t("Terlewat", "Missed") + " (FN)",
-                  t("Benar tidak ada", "Correct negative") + " (TN)"]
-        comparison(zip(fields, *scores), choice)
-        st.write(t(f"Misalnya, model menebak {choice} padahal emosi itu tidak ada di kunci jawaban. "
-                   f"Itu dihitung sebagai tebakan berlebih (FP). Kalau {choice} ada di kunci jawaban "
-                   "tapi model tidak menemukannya, itu dihitung sebagai emosi yang terlewat (FN).",
-                   f"If the model guesses {choice} when it isn’t in the answer key, that’s an extra guess (FP). "
-                   f"If the answer key includes {choice} but the model misses it, that’s a missed emotion (FN)."))
+        emotion_detail(stats, "emotion_detail")
     with training:
         st.html('<div class="curve-key"><b>━ '+t("Latih","Training")+'</b> &nbsp; <em>━ '+t("Validasi","Validation")+
                 '</em></div><div class="pair">' + "".join(
@@ -178,6 +158,27 @@ with st.container(key="report"):
                    "falling while validation loss rose. This is an early sign of *overfitting*."))
         comparison([(str(i+1), *(num(stats[m]["history"][i][1], 4) for m in models))
                     for i in range(len(stats["gru"]["history"]))], t("Loss validasi / epoch","Validation loss / epoch"))
+    with st.expander(t("Analisis tambahan · 6 emosi aktif", "Additional analysis · 6 active emotions"),
+                     expanded=False):
+        st.write(t("Saat memilih lagu, Songletter memakai 6 emosi karena belum ada playlist khusus untuk "
+                   "Jijik dan Terkejut. Tabel ini membandingkan hasil uji utama (8) dengan hasil saat kedua "
+                   "model yang sama mengikuti cara web memilih mood secara otomatis (6).",
+                   "Songletter uses 6 emotions to pick songs because Disgust and Surprise have no dedicated "
+                   "playlists. This table compares the main results (8) with the same models using the "
+                   "automatic mood selection in the app (6)."))
+        comparison([(f"{name} · {count}", *(pct(data[m][key]) for m in models))
+                    for name, key in metrics for count, data in [(8, stats), (6, active)]],
+                   t("Metrik · emosi", "Metric · emotions"))
+        empty = num(active["empty"])
+        st.info(t(f"Mengapa exact match bisa turun? Dari teks uji yang sama, {empty} hanya berisi Jijik atau "
+                  "Terkejut menurut kunci jawaban. Saat keduanya disisihkan, tidak ada lagi jawaban yang cocok "
+                  "untuk teks itu. Karena Songletter selalu memilih setidaknya satu mood, semua teks tersebut "
+                  "dihitung salah untuk exact match pada uji 6 emosi.",
+                  f"Why can exact match drop? For {empty} texts, the answer key lists only Disgust or Surprise. "
+                  "Removing those leaves no correct mood to pick. Songletter always picks at least one, so none "
+                  "of these texts can count as an exact match in the 6-emotion test."))
+        st.write(t("**Rincian 6 emosi aktif**", "**Breakdown by active emotion**"))
+        emotion_detail(active, "active_detail")
     st.caption(t("Kami menguji cara model membaca emosi dalam teks bahasa Inggris. Skor ini belum menunjukkan seberapa baik terjemahan atau seberapa cocok lagu yang dipilih.",
                  "Scores cover English text classification. Translation quality and song relevance are untested."))
     st.download_button(t("Unduh laporan 8 emosi (PDF)", "Download 8-emotion report (PDF, Indonesian)"),
