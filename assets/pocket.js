@@ -35,19 +35,18 @@
       background:getComputedStyle(card).background, pointerEvents:"none", zIndex:3
     });
     desk.append(ghost);
-    for (const row of ghost.children) {
-      row.animate([{opacity:1}, {opacity:0}], {duration:135, fill:"forwards"});
-    }
-    const exit = ghost.animate([
-      {opacity:1, transform:"none"},
-      {opacity:.23, transform:"translateY(18%) scale(.85,.73)", offset:.62},
-      {opacity:0, transform:"translateY(30%) scale(.75,.55) rotate(2deg)"}
-    ], {duration:310, easing:"cubic-bezier(.3,0,.45,1)", fill:"forwards"});
-    exit.onfinish = exit.oncancel = () => ghost.remove();
+    ghost.dataset.outgoing = "";
     desk.dataset.unfold = "true";
-    // Keep the animation independent of the opening flag cleared by the server.
-    setTimeout(() => delete desk.dataset.unfold, 850);
+    // Use the same CSS clock for the outgoing card, flap and incoming sheet.
   }
+  // A rerun may replace the field, so listen on the persistent desk.
+  function finishOpening() {
+    desk.querySelector("[data-outgoing]")?.remove();
+    delete desk.dataset.unfold;
+  }
+  desk.addEventListener("animationend", event => {
+    if (event.animationName === "sheet-rise") finishOpening();
+  });
   // Use the native setter so the controlled textarea also receives input events.
   function putText(input, text) {
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(input, text);
@@ -66,7 +65,7 @@
     if (!input || !desk.querySelector(".opened")) return;
     if (event.target.closest(".st-key-send button")) {
       if (!/\p{L}/u.test(input.value)) return;
-      delete desk.dataset.unfold;
+      finishOpening();
       desk.dataset.mail = "sending";
       watch(() => {
         if (!desk.querySelector(".preview") &&

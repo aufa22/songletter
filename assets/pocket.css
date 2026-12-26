@@ -58,7 +58,7 @@
  }
 }
 .st-key-desk[data-mail="opening"]{
- .st-key-start,>div:has(.jump),>div:has(.preview){opacity:0!important;pointer-events:none;animation:none!important}
+ .st-key-start,>div:has(.jump),>div:has(.preview){opacity:0!important;pointer-events:none;animation:none!important;transition:none!important}
 }
 .st-key-desk:has(.preview) .st-key-stationery{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ice) 53%,transparent));transition:filter 1s}
 .st-key-desk>div:has(.preview){top:25%;height:20%}
@@ -123,30 +123,39 @@
 }
 @keyframes seal-pulse{0%,100%{scale:1}50%{scale:1.045;filter:brightness(1.15)}}
 @keyframes seal-light{0%,100%{filter:brightness(1)}32%{filter:brightness(1.35)}}
+.st-key-desk>[data-outgoing]{opacity:0;pointer-events:none}
 /* The input and sheet share one timeline. Keep the envelope anchored to the desk. */
 @media(prefers-reduced-motion:no-preference){
+ .st-key-desk[data-unfold]{
+  --exit-time:150ms;
+  --flap-time:210ms;
+  >[data-outgoing]{animation:card-away var(--exit-time) ease-in both}
+ }
  .st-key-desk[data-unfold] .st-key-stationery{
-  transform-origin:50% 83%;
-  animation:mail-return .4s cubic-bezier(.2,.75,.23,1) both;
+  animation:mail-return 120ms ease-out var(--exit-time) both;
   &:before,>div:not(:has(.pocket)){
-   animation:sheet-rise .64s cubic-bezier(.29,.67,.23,1) .15s both
+   animation:sheet-rise 460ms cubic-bezier(.22,.69,.22,1) calc(var(--exit-time) + var(--flap-time)) both
   }
-  .flap{animation:unseal .48s cubic-bezier(.42,0,.26,1) .04s both}
-  .seal{animation:daisy-nod .52s ease-out both}
+  .flap{animation:unseal var(--flap-time) ease-in var(--exit-time) both}
+  .seal{animation:daisy-nod .4s ease-out var(--exit-time) both}
+ }
+ @keyframes card-away{
+  from{opacity:1;transform:none}
+  to{opacity:0;transform:scale(.94)}
  }
  @keyframes mail-return{
-  from{opacity:0;transform:translateY(-16%) scale(.78)}
-  to{opacity:1;transform:none}
+  from{opacity:0}
+  to{opacity:1}
  }
  @keyframes unseal{
   0%{opacity:1;transform:rotateX(0)}
-  55%{opacity:1;transform:rotateX(94deg)}
+  78%{opacity:1;transform:rotateX(76deg)}
+  83%{opacity:0;transform:rotateX(90deg)}
   100%{opacity:0;transform:rotateX(171deg)}
  }
  @keyframes sheet-rise{
-  0%{opacity:0;transform:translateY(72cqh)}
-  24%{opacity:1}
-  100%{opacity:1;transform:none}
+  from{transform:translateY(86cqh)}
+  to{transform:none}
  }
  @keyframes daisy-nod{
   0%{transform:scale(1)}
