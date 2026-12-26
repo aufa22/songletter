@@ -25,13 +25,16 @@
  .waiting i:last-child{animation-delay:-.5s}
 }
 @keyframes dot-hop{to{transform:translateY(-120%);opacity:.45}}
-/* The crease turns toward the light first. The free edge trails it. */
+/* One continuous rotation. Lighting changes independently of hinge speed. */
 @keyframes fold-hinge{
- 0%{transform:rotateX(170deg);opacity:0;filter:brightness(.77);animation-timing-function:ease-out}
- 23%{transform:rotateX(148deg);opacity:1;filter:brightness(.85);animation-timing-function:cubic-bezier(.42,.05,.4,1)}
- 74%{transform:rotateX(12deg);opacity:1;filter:brightness(1.08);animation-timing-function:ease-out}
- 89%{transform:rotateX(2deg);filter:brightness(.98)}
- 100%{transform:rotateX(0);opacity:1;filter:brightness(1)}
+ from{transform:rotateX(171deg)}
+ to{transform:rotateX(0)}
+}
+@keyframes fold-light{
+ 0%{opacity:0;filter:brightness(.79)}
+ 20%{opacity:1;filter:brightness(.85)}
+ 65%{filter:brightness(1.045)}
+ 100%{opacity:1;filter:brightness(1)}
 }
 /* Defer to the server-rendered result when the click has completed. */
 .st-key-desk:is([data-mail="sending"],:has(.preview)):not([data-mail="opening"]){
@@ -47,8 +50,14 @@
  .flap{transform:rotateX(0);opacity:1}
  .seal{opacity:1;transform:scale(1);transition:transform .34s cubic-bezier(.2,1.56,.38,1) .66s,opacity .08s .68s}
  @media(prefers-reduced-motion:no-preference){
-  .flap{animation:fold-hinge .76s .36s both}
-
+  /* Behind the sliding sheet, the inner panel joins the hinge to the V pocket. */
+  .st-key-stationery{background:url(daisy-lining.svg) center bottom/98% 33% no-repeat}
+  .flap{
+   transition:none;
+   animation:fold-hinge .72s cubic-bezier(.36,0,.33,1) .4s both,
+             fold-light .72s linear .4s both
+  }
+  .seal{transition:transform .31s ease-out .78s}
  }
 }
 .st-key-desk:is([data-mail="opening"],:has(.opened.reopen)):not([data-mail="sending"]):not(:has(.preview)),
