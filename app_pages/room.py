@@ -8,7 +8,8 @@ from src.recommender import MOODS, recommend
 from src.thresholds import select_emotions
 from src.copytext import COPY
 from src.covers import show_artwork
-from src.studio import compose, mood_preview, result_card
+from src.studio import compose, result_card
+from src.kitty_post import mood_preview
 from src.themes import dominant_mood, room_state
 
 language, text_input, threshold, submit, preview = compose()

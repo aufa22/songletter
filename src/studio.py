@@ -85,15 +85,6 @@ def compose():
     return language, text, threshold, submit, preview
 
 
-def mood_preview(results, ui):
-    rows = []
-    for name, ranked, labels, *_ in results:
-        summary = " · ".join(f"{ui['emotions'].get(key, key.title())} {score:.0%}"
-                             for key, score in ranked if key in labels)
-        rows.append(f'<div><b>{name}</b> {summary or ui["missing"]}</div>')
-    return '<div class="preview" aria-live="polite">' + "".join(rows) + '</div>'
-
-
 def score_row(label, score, ui):
     return (f'<div class="score {escape(label)}"><span>{escape(ui["emotions"].get(label, label.title()))}</span>'
             f'<div><i style="width:{score:.2%}"></i></div><span>{score:.0%}</span></div>')
