@@ -65,17 +65,43 @@
 /* The opening scene supplies the blanket, cup, lake and boat. Only the book
    and wordmark are isolated from the interactive illustration. */
 .landing .lakeside,.landing:before{background-image:url(morning.webp)}
-.landing .journal-art,.landing .room-logo{background-image:url(landing.png)}
+.landing .journal-art:before,.landing .room-logo{background-image:url(landing.png)}
 .landing .room-logo{
  mask-image:linear-gradient(90deg,transparent .6%,black 2% 19%,transparent 20.5%),
             linear-gradient(black 6.3%,transparent 8.5%);mask-composite:intersect;z-index:2
 }
+/* The cover casts a contact shadow on the folded blanket. */
 .landing .journal-art{
- clip-path:polygon(4.8% 91%,8.7% 75%,9.8% 73%,16.7% 71.4%,18.6% 72%,19.8% 74%,21% 72%,23.4% 70.8%,28.8% 71.4%,30.6% 73%,34.4% 91%,34% 92.5%,17.9% 93.3%,17.8% 96%,15.8% 96%,15.8% 93.4%,5.6% 93.7%);
- transform-origin:0 100%;transform:translate(-3%,1%) scale(.78,.86);z-index:2
+ transform-origin:0 100%;transform:translate(-1.9%,-.4%) scale(.76,.78);
+ filter:drop-shadow(.25cqw .32cqw .12cqw #28131cd9) drop-shadow(.36cqw .5cqw .4cqw #3015218c);z-index:2
+}
+.landing .journal-art:before{
+ content:"";position:absolute;inset:0;background-size:100% 100%;
+ clip-path:polygon(5.35% 91%,9.2% 75%,10% 73.45%,16.7% 71.9%,18.6% 72.5%,19.8% 74.5%,21% 72.6%,23.4% 71.3%,28.8% 71.9%,30.1% 73.4%,33.75% 91.3%,33.4% 92%,17.8% 92.3%,17.75% 95.6%,15.95% 95.6%,16% 92.6%,5.6% 92.9%);
+ filter:brightness(.95) saturate(.92)
+}
+/* Keep the desk objects at the illustration's aspect ratio even on wide monitors.
+   Both pieces meet on the same row of pixels, 70% down the lake. */
+@media(min-aspect-ratio:3/2){
+ .landing{
+  --desk-height:min(66.6667cqw,134cqh);
+  --waterline:calc(100cqh - var(--desk-height)*.3);
+ }
+ .landing .lakeside{height:var(--waterline);background-size:100% 142.85715%;background-position:top}
+ .landing .lakeside:before{
+  content:"";position:absolute;left:0;top:calc(100% - 1px);width:100%;height:calc(var(--desk-height)*.3 + 1px);
+  background-image:inherit;background-size:100% var(--desk-height);background-position:bottom
+ }
+ .landing .window-light{--ray-origin:80% calc(var(--waterline)*.293)}
+ .landing .rowboat{top:calc(var(--waterline)*.81)}
+ .landing .ripples{top:calc(var(--waterline)*.72)}
+ .st-key-desk .landing .steam{bottom:calc(var(--desk-height)*.25)}
+ .landing button.tune-radio{top:auto;bottom:calc(var(--desk-height)*.07);height:calc(var(--desk-height)*.23)}
+ .landing button.tune-radio .speech{height:10cqh;top:calc(38% - 10cqh)}
+ .landing .cat.kitten-head,.landing .pet-kitten{--rest:calc(var(--desk-height)*.135)}
 }
 .st-key-desk .landing .cat.kitten-head,.st-key-desk .landing .pet-kitten{
- left:32.5%;bottom:13%;width:min(39%,57cqh);aspect-ratio:100/46;translate:-50% 0
+ left:34.5%;bottom:var(--rest,13%);width:min(29%,49cqh);aspect-ratio:100/46;translate:-50% 0
 }
 .landing .kitten-head{--sleeper:url(cat-neutral.webp);pointer-events:none;container-type:inline-size}
 .landing .pet-kitten{z-index:1}
@@ -180,26 +206,36 @@
 }
 .st-key-desk[data-visit="journal"]:not(:has(.opened))>div:has(.landing),
 .st-key-desk:has(.opened)>div:has(.landing){
- transform:scale(1.17);transform-origin:18% 84%;pointer-events:none
+ transform:scale(1.09);transform-origin:14% 84%;pointer-events:none
 }
-.st-key-desk:has(.opened)>div:has(.landing){transition:opacity .72s ease,transform 1s ease,visibility 0s .9s}
+.st-key-desk:has(.opened)>div:has(.landing){transition:opacity .76s cubic-bezier(.4,0,.2,1),transform 1s ease,visibility 0s .8s}
 .st-key-desk[data-visit="journal"] .st-key-start{opacity:0;transition:opacity .18s;pointer-events:none}
 .entry:after{content:"✦";position:absolute;top:30%;left:50%;font:3cqw/1 var(--pixel);
  color:#fff9ce;opacity:0;text-shadow:3cqw 1cqw #ffc253,-3cqw -1cqw #ffef98}
 @media(prefers-reduced-motion:no-preference){
  .st-key-desk[data-visit] .entry:after{animation:starflight .65s ease-out}
+ .st-key-desk[data-visit="journal"] .tune-radio .speech{opacity:0;transition:opacity .22s}
  .st-key-desk[data-visit="journal"] .journal-art:after{
-   content:"";position:absolute;left:20%;top:72%;width:12%;height:17%;
-   transform-origin:0 50%;border-radius:6% 14% 4% 0;
-   background:repeating-linear-gradient(175deg,#fff0cc 0 10%,#ecc398 10% 12%);
-   box-shadow:0 .5cqw .9cqw #622f254d;
-   animation:turn-page .72s cubic-bezier(.35,.1,.26,1) both
+  content:"";position:absolute;left:19.7%;top:73%;width:12.8%;height:17%;
+  transform-origin:left bottom;border-radius:8% 16% 3% 3%;
+  background:linear-gradient(100deg,#bc806955,transparent 25%,#fff9de66),
+             repeating-linear-gradient(177deg,#ffefd2 0 12%,#e5be9d 12% 13%);
+  box-shadow:0 .4cqw .9cqw #4c211c55;
+  animation:lift-leaf .85s cubic-bezier(.32,0,.2,1) both
  }
- @keyframes turn-page{
-  0%{opacity:0;transform:perspective(42cqw) rotateY(0deg) skewX(12deg)}
-  22%{opacity:.98}
-  65%{opacity:.95}
-  100%{opacity:0;transform:perspective(42cqw) rotateY(-174deg) skewX(12deg)}
+ @keyframes lift-leaf{
+  0%{opacity:0;transform:perspective(50cqw) rotateX(21deg) skewX(12deg)}
+  32%{opacity:.92;transform:perspective(50cqw) rotateX(10deg) rotateY(-16deg) skewX(6deg)}
+  65%{opacity:.82;transform:translate3d(-12%,-26%,0) rotate(-5deg) scale(1.22)}
+  100%{opacity:0;transform:translate3d(-35%,-70%,0) rotate(-2deg) scale(1.52)}
+ }
+ .st-key-desk[data-visit="journal"]:has(.opened.intro):not([data-mail]) .st-key-stationery{
+   animation:unfold-paper 1.02s cubic-bezier(.22,.66,.23,1) both
+ }
+ @keyframes unfold-paper{
+  from{opacity:0;transform:translate3d(-9%,35%,0) scale(.69) rotate(-4deg)}
+  45%{opacity:.97}
+  to{opacity:1;transform:none}
  }
  .st-key-desk[data-visit] .entry{transition:opacity .45s,transform .5s,visibility 0s .5s;transform:translateY(-16%) scale(.94)}
  @keyframes starflight{35%{opacity:1}100%{transform:translateY(-250%) scale(1.8);opacity:0}}
@@ -208,7 +244,7 @@
  }
  .st-key-desk:not([data-mail]):not(:has(.preview)):has(.opened.intro) .st-key-stationery:before,
  .st-key-desk:not([data-mail]):not(:has(.preview)):has(.opened.intro) .st-key-stationery>div:not(:has(.pocket)){
-  transition:transform .83s cubic-bezier(.2,.75,.22,1) .12s
+  transition:transform .85s cubic-bezier(.22,.66,.23,1) .08s
  }
  .st-key-desk:not([data-mail]):has(.opened.intro):not(:has(.preview)) .pocket:after{
   content:"";position:absolute;top:30%;left:14%;width:16%;aspect-ratio:1;
@@ -236,7 +272,11 @@
 .st-key-desk>div:has(.back-room){
  position:fixed!important;top:18px;right:calc(max(16px,2%) + 56px);width:auto;z-index:12;display:none
 }
-.st-key-desk:has(.opened):not([data-visit="room"])>div:has(.back-room){display:block}
+.st-key-desk:has(.opened):not([data-visit])>div:has(.back-room){display:block}
+@media(prefers-reduced-motion:no-preference){
+ .st-key-desk:has(.opened)>div:has(.back-room){animation:show-room-link .24s ease-out both}
+ @keyframes show-room-link{from{opacity:0;translate:0 -4px}to{opacity:1;translate:none}}
+}
 .back-room{
  cursor:pointer;color:#ffedc0;background:#20141de8;border:2px solid #ffcb78;
  box-shadow:0 3px #29141e;border-radius:7px;padding:7px 12px;font:clamp(17px,1.6vw,24px)/1 var(--pixel)
@@ -247,7 +287,7 @@
 }
 .stMain:has(.st-key-desk[data-visit="room"]){overflow:hidden!important}
 .landing .resume-letter{display:none;top:65%;left:0;width:24%;height:33.6%}
-.st-key-desk:has(.opened) .landing .resume-letter{display:block}
+.st-key-desk[data-visit="room"]:has(.opened) .landing .resume-letter{display:block}
 @media(max-aspect-ratio:9/10){
  .st-key-desk>div:has(.back-room){top:68px;right:14px}
 }
