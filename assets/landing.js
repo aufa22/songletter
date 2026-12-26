@@ -1,6 +1,37 @@
 (() => {
   const desk = document.querySelector('.st-key-desk');
-  if (!desk || desk.dataset.boundRoom) return;
+  if (!desk) return;
+  // Keep the animated layers with the room script, including across Streamlit
+  // rerenders that replace the localized buttons while retaining the desk.
+  function mountScene(room) {
+    if (!room || room.querySelector('.journal-art')) return;
+    const lake = room.querySelector('.lakeside');
+    if (!lake) return;
+    // Older cloud sessions may still supply the original decorative layers.
+    room.querySelectorAll('.sleep-letters,.kitten-head,.sunbeam,.ripples,.cup-background').forEach(el => el.remove());
+    function layer(classes, children = []) {
+      const el = document.createElement('span');
+      el.className = classes;
+      el.setAttribute('aria-hidden', 'true');
+      for (const name of children) {
+        const child = document.createElement('i');
+        child.className = name;
+        el.append(child);
+      }
+      return el;
+    }
+    lake.after(
+      layer('room-logo'), layer('rowboat'),
+      layer('window-light', ['sunbeam', 'room-rays', 'table-light']),
+      layer('ripples'), layer('steam', ['', '', '']),
+      layer('cat kitten-head', ['kitten-eye left', 'kitten-eye right', 'mew-mouth']),
+      layer('journal-art')
+    );
+  }
+  mountScene(desk.querySelector('.landing'));
+  if (desk.dataset.boundRoom) return;
+  new MutationObserver(() => mountScene(desk.querySelector('.landing')))
+    .observe(desk, {childList:true, subtree:true});
   desk.dataset.boundRoom = 'yes';
   const meow = new Audio('data:audio/wav;base64,__MEOW__');
   meow.volume = .52;
