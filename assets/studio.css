@@ -127,14 +127,7 @@
 @media(prefers-reduced-motion:reduce){
  .st-key-desk .st-key-stationery:before{transition:none!important}
 }
-/* Animate the first sheet only after the actual form has mounted. */
 @media(prefers-reduced-motion:no-preference){
- @starting-style{
-  .stApp:not(:has(#songs)) .st-key-desk:has(.opened.intro) .st-key-stationery{
-   opacity:0;transform:translateY(98%) rotate(-5deg);
-   &:before,>div:not(:has(.pocket)){transform:translateY(46cqh)}
-  }
- }
  .stApp:not(:has(#songs)) .st-key-desk:has(.opened) .st-key-start{transition:none}
 }
 .stApp:has(#songs) .st-key-desk .st-key-start button p{font-size:min(2.6cqw,5cqh)}

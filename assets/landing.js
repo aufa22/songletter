@@ -82,7 +82,7 @@
         ready.disconnect();
         setTimeout(() => {
           if (desk.dataset.visit === 'journal') delete desk.dataset.visit;
-        }, 1080);
+        }, 760);
       });
       ready.observe(desk, {subtree:true, childList:true});
       setTimeout(() => {

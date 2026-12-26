@@ -74,7 +74,7 @@ def compose():
                     '<i class="seal"></i><span class="waiting"><i></i><i></i><i></i></span></div>')
         st.button(ui["again"],
                   key="start", on_click=open_letter, width="stretch")
-        caption = "Lihat rekomendasi" if language == "Indonesia" else "See recommendations"
+        caption = "Lihat rekomendasi lagu" if language == "Indonesia" else "See song recommendations"
         st.html(f'<a class="jump" href="#songs">{caption} <span aria-hidden="true">&#8595;</span></a>')
         phase = "reopen" if st.session_state.reopening else "intro"
         st.html(f'<span class="opened {phase}" hidden></span>')

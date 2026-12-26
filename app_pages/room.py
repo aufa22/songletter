@@ -83,6 +83,23 @@ def likely_indonesian(text):
         return False
 
 
+def render_music(rows):
+    cards = [result_card(*result, ui) for result in rows]
+    st.html('<div class="letters">' + "".join(cards) + '</div>')
+    st.html(f'<div class="foot">{ui["footer"]}</div>')
+    show_artwork([(i + (5 if name == "GRU" else 0), song)
+                  for name, _, _, songs, _ in rows for i, song in enumerate(songs)])
+
+
+def show_previous():
+    previous = st.session_state.get("last_recommendations")
+    if previous and preview is not None:
+        title = ("Rekomendasi lagu dari surat sebelumnya" if language == "Indonesia"
+                 else "Song recommendations from your previous letter")
+        st.html(f'<div class="previous-songs" role="heading" aria-level="2">{title}</div>')
+        render_music(previous)
+
+
 if submit or st.session_state.get("six_emotion_result_input") != (text_input, threshold):
     st.session_state.pop("results", None)
 
@@ -91,9 +108,11 @@ if submit:
     model_text = text_input.strip()
     if not model_text:
         st.warning(ui["empty"])
+        show_previous()
         st.stop()
     if not any(c.isalpha() for c in model_text):
         st.warning(ui["words"])
+        show_previous()
         st.stop()
     if language == "Indonesia" or likely_indonesian(model_text):
         try:
@@ -102,9 +121,11 @@ if submit:
                 model_text = load_translator(modified).translate(model_text)
         except ValueError as exc:
             st.warning(str(exc))
+            show_previous()
             st.stop()
         except (ImportError, RuntimeError, OSError):
             st.error("Penerjemah belum bisa dijalankan. Coba lagi sebentar.")
+            show_previous()
             st.stop()
         translation = model_text
 
@@ -149,8 +170,12 @@ if "results" in st.session_state:
     if translation:
         with st.expander(ui["translation"]):
             st.text(translation)
-    cards = [result_card(*result, ui) for result in results]
-    st.html('<div class="letters">' + "".join(cards) + '</div>')
-    st.html(f'<div class="foot">{ui["footer"]}</div>')
-    show_artwork([(i + (5 if name == "GRU" else 0), song)
-                  for name, _, _, songs, _ in results for i, song in enumerate(songs)])
+    if any(songs for _, _, _, songs, _ in results):
+        # Keep one snapshot of the exact tracks; never retain the previous letter text.
+        st.session_state.last_recommendations = results
+        render_music(results)
+    else:
+        render_music(results)
+        show_previous()
+else:
+    show_previous()

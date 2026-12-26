@@ -92,11 +92,23 @@ class WebTest(unittest.TestCase):
         app.button(key="start").click().run()
         self.assertNotIn("results", app.session_state)
         self.assertEqual(app.text_area[0].value, "")
+        def check_previous():
+            rendered = "".join(el.proto.body for el in app.get("html"))
+            self.assertIn("Song recommendations from your previous letter", rendered)
+            self.assertNotIn('id="songs"', rendered)
+            for url in urls:
+                self.assertIn(url, rendered)
+        check_previous()
+        app.text_area[0].set_value("A draft").run()
+        check_previous()
+        send("123")
+        check_previous()
         self.assertEqual(app.session_state.room_mood, "love")
         lookup.side_effect = None
         lookup.return_value = "https://i.scdn.co/image/test-cover"
         send(" aku mencintai pacarku")
         translation, predictions = app.session_state.results
+        self.assertEqual(app.session_state.last_recommendations, predictions)
         self.assertTrue(translation)
         self.assertTrue(all(song.get("cover") == lookup.return_value
                             for _, _, _, tracks, _ in predictions for song in tracks))

@@ -215,37 +215,8 @@
 @media(prefers-reduced-motion:no-preference){
  .st-key-desk[data-visit] .entry:after{animation:starflight .65s ease-out}
  .st-key-desk[data-visit="journal"] .tune-radio .speech{opacity:0;transition:opacity .22s}
- .st-key-desk[data-visit="journal"] .journal-art:after{
-  content:"";position:absolute;left:19.7%;top:73%;width:12.8%;height:17%;
-  transform-origin:left bottom;border-radius:8% 16% 3% 3%;
-  background:linear-gradient(100deg,#bc806955,transparent 25%,#fff9de66),
-             repeating-linear-gradient(177deg,#ffefd2 0 12%,#e5be9d 12% 13%);
-  box-shadow:0 .4cqw .9cqw #4c211c55;
-  animation:lift-leaf .85s cubic-bezier(.32,0,.2,1) both
- }
- @keyframes lift-leaf{
-  0%{opacity:0;transform:perspective(50cqw) rotateX(21deg) skewX(12deg)}
-  32%{opacity:.92;transform:perspective(50cqw) rotateX(10deg) rotateY(-16deg) skewX(6deg)}
-  65%{opacity:.82;transform:translate3d(-12%,-26%,0) rotate(-5deg) scale(1.22)}
-  100%{opacity:0;transform:translate3d(-35%,-70%,0) rotate(-2deg) scale(1.52)}
- }
- .st-key-desk[data-visit="journal"]:has(.opened.intro):not([data-mail]) .st-key-stationery{
-   animation:unfold-paper 1.02s cubic-bezier(.22,.66,.23,1) both
- }
- @keyframes unfold-paper{
-  from{opacity:0;transform:translate3d(-9%,35%,0) scale(.69) rotate(-4deg)}
-  45%{opacity:.97}
-  to{opacity:1;transform:none}
- }
  .st-key-desk[data-visit] .entry{transition:opacity .45s,transform .5s,visibility 0s .5s;transform:translateY(-16%) scale(.94)}
  @keyframes starflight{35%{opacity:1}100%{transform:translateY(-250%) scale(1.8);opacity:0}}
- .st-key-desk:not([data-mail]):not(:has(.preview)):has(.opened.intro) .st-key-stationery{
-  transition:transform .9s cubic-bezier(.18,.75,.2,1),opacity .38s ease,visibility 0s
- }
- .st-key-desk:not([data-mail]):not(:has(.preview)):has(.opened.intro) .st-key-stationery:before,
- .st-key-desk:not([data-mail]):not(:has(.preview)):has(.opened.intro) .st-key-stationery>div:not(:has(.pocket)){
-  transition:transform .85s cubic-bezier(.22,.66,.23,1) .08s
- }
  .st-key-desk:not([data-mail]):has(.opened.intro):not(:has(.preview)) .pocket:after{
   content:"";position:absolute;top:30%;left:14%;width:16%;aspect-ratio:1;
   background:url(pen.svg) no-repeat center/contain;pointer-events:none;
@@ -296,3 +267,14 @@
 }
 
 .landing a.track-link{color:#fff1c5;text-decoration:underline;z-index:2}
+
+/* Reveal the stationary editor with the room fade. Keep the send animation. */
+.st-key-desk:has(.opened):not([data-mail="sending"]):not(:has(.preview)) .st-key-stationery,
+.st-key-desk[data-mail="opening"] .st-key-stationery{
+ transition:none!important;
+ &:before,>div:not(:has(.pocket)){transition:none!important}
+}
+.previous-songs{
+ margin:1rem auto;text-align:center;color:#fff2ce;
+ font:clamp(22px,2.4vw,36px)/1.2 var(--pixel)
+}
