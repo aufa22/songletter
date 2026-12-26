@@ -61,5 +61,32 @@
  section{display:grid;grid-template-columns:repeat(2,1fr)}
 }
 @media(prefers-reduced-motion:no-preference){
- .kitty-post{animation:score-arrive .45s ease-out both}
+ /* Start together only once both the card and its layout anchor exist. */
+ .st-key-desk:has(.kitty-post):not([data-mail="opening"]) .kitty-post{opacity:0}
+ .stApp:has(#songs) .st-key-desk:has(.kitty-post):not([data-mail="opening"]){
+  .st-key-stationery{
+   transition:none;transform-origin:50% 83%;
+   animation:mail-lift .48s cubic-bezier(.45,0,.35,1) both
+  }
+  .kitty-post{animation:post-unfold .78s cubic-bezier(.18,.78,.22,1) .12s both}
+  .kitty-post div{animation:ink-in .42s ease-out .42s both}
+  .kitty-post div+div{animation-delay:.53s}
+  .st-key-start,>div:has(.jump){animation:ink-in .38s ease-out .57s both}
+  >div:has(.jump){animation-delay:.66s}
+ }
+ @keyframes mail-lift{
+  0%{opacity:1;visibility:visible;transform:none}
+  99%{opacity:0;visibility:visible;transform:translateY(-21%) scale(.72)}
+  100%{opacity:0;visibility:hidden;transform:translateY(-21%) scale(.72)}
+ }
+ @keyframes post-unfold{
+  0%{opacity:0;transform:translateY(45%) scale(.69,.48) rotate(-3deg)}
+  45%{opacity:1}
+  76%{transform:translateY(-1%) scale(1.012) rotate(.35deg)}
+  100%{opacity:1;transform:none}
+ }
+ @keyframes ink-in{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:none}
+ }
 }
