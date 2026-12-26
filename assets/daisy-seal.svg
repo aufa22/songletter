@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 38" preserveAspectRatio="none" shape-rendering="crispEdges">
+<path fill="#273018" d="M53 18h2v-4h-2v-1h-1V9h1V8h3v1h1v4h1v-3h1V7h1V6h2V5h4v4h-1v1h-2v1h-3v2h2v-1h5v3h-1v1h-5v-1h-4v4h-4Z"/>
+<path fill="#627926" d="M53 9h2v1h1v3h-2v-1h-1Zm7-1h1V7h2V6h2v2h-1v1h-2v1h-2Zm2 5h4v1h-1v1h-3Z"/>
+<path fill="#99ae3c" d="M61 7h2v1h-2ZM53 9h2v1h-2Zm10 4h3v1h-3Z"/>
+<path id="flower" fill="#32191a" d="M46 13h4v1h1v2h4v1h2v1h1v3h-1v1h-2v1h2v1h1v3h-1v1h-1v1h-5v2h-1v1h-4v-1h-1v-2h-5v-1h-1v-1h-1v-3h1v-1h2v-1h-2v-1h-1v-3h1v-1h2v-1h4v-2h1Z"/>
+<use xlink:href="#flower" y="1" opacity=".4"/>
+<path fill="#fff1ce" d="M46 14h4v1h1v4h-1v2h-4v-2h-1v-4h1Zm0 10h4v2h1v4h-1v1h-4v-1h-1v-4h1Z"/>
+<g id="petals">
+ <path fill="#ffefc7" d="M41 17h3v1h1v1h1v3h-5v-1h-2v-3h2Zm0 6h5v3h-1v1h-1v1h-4v-1h-1v-3h2Z"/>
+ <path fill="#f2c485" d="M43 20h2v2h-1v-1h-1Zm-2 7h3v-1h1v-2h1v3h-2v1h-3Z"/>
+</g>
+<use xlink:href="#petals" transform="translate(96 0) scale(-1 1)"/>
+<path fill="#b45b10" d="M46 19h4v1h1v5h-1v1h-4v-1h-1v-5h1Z"/>
+<path fill="#f39810" d="M46 20h4v4h-1v1h-3Z"/>
+<path fill="#ffcd38" d="M46 20h3v3h-3Z"/>
+<path fill="#fff3b3" d="M46 20h2v1h-2Z"/>
+</svg>

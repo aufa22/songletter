@@ -105,10 +105,14 @@
 }
 /* Split the paper and the pocket at the embroidered flap. */
 .st-key-stationery:before,.st-key-stationery:after{
- content:"";position:absolute;inset:0;background:url(letter.webp) center/100% 100% no-repeat;pointer-events:none
+ content:"";position:absolute;inset:0;pointer-events:none
 }
-.st-key-stationery:before{clip-path:polygon(5% 0,95% 0,95% 71%,50% 91%,5% 71%)}
-.st-key-stationery:after{clip-path:polygon(0 54%,6% 54%,6% 70%,41% 83%,43% 78%,57% 78%,59% 83%,94% 70%,94% 54%,100% 54%,100% 100%,0 100%)}
+.st-key-stationery:before{
+ /* Extend the blank paper over the old baked-in wax seal. */
+ background:linear-gradient(transparent,#f9dfc2 10%,#ffe7ce) center bottom/22% 24% no-repeat,
+            url(letter.webp) center/100% 100% no-repeat;
+ clip-path:polygon(5% 0,95% 0,95% 71%,50% 91%,5% 71%)
+}
 .st-key-stationery:before,.st-key-stationery>div:not(:has(.pocket)){
  transform:translateY(46cqh);transition:transform .52s ease-in
 }
