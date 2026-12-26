@@ -1,8 +1,9 @@
 // Only decode owner-supplied audio. No network requests or visitor file picker.
 function prepareRadio(buffer) {
   const rate = buffer.sampleRate;
-  const start = 18 * rate, end = 151 * rate;
-  if (buffer.length < end) throw new RangeError("Radio requires at least 151 seconds");
+  // The bundled excerpt already starts at 0:18 and ends at 2:31.
+  const start = 0, end = buffer.length;
+  if (end < 2 * rate) throw new RangeError("Radio clip too short");
   const fade = Math.round(.65 * rate);
   // Overlap the end with the opening, then continue just after the overlap.
   for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
@@ -13,7 +14,7 @@ function prepareRadio(buffer) {
       samples[tail] += (samples[start + i] - samples[tail]) * mix;
     }
   }
-  return {offset:18, loopStart:(start + fade) / rate, loopEnd:151};
+  return {offset:0, loopStart:fade / rate, loopEnd:end / rate};
 }
 
 function createRadio(desk, data) {

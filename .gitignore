@@ -22,5 +22,6 @@ models/*
 !models/gru_tokenizer.json
 !models/gru_history.csv
 
-# Keep local radio audio out of the public repository.
-/assets/radio.mp3
+# Only the approved 0:18-2:31 excerpt belongs in the public app.
+/assets/*.mp3
+!/assets/radio.mp3
