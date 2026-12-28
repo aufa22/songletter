@@ -76,7 +76,7 @@ def likely_indonesian(text):
     from langdetect.lang_detect_exception import LangDetectException
 
     detector = language_detector().create()
-    detector.append(text)
+    detector.append(text.lower())
     try:
         return any(item.lang == "id" and item.prob >= 0.90
                    for item in detector.get_probabilities())

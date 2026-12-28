@@ -35,7 +35,7 @@ class IndonesianTranslator:
 
     def translate(self, text):
         normalized = re.sub(r"\b\w+\b", lambda word: CASUAL_WORDS.get(
-            word[0].lower(), word[0]), " ".join(text.split()))
+            word[0], word[0]), " ".join(text.lower().split()))
         pieces = self.source.encode(normalized, out_type=str)
         if len(pieces) > 480:
             raise ValueError("Teksnya terlalu panjang untuk diterjemahkan. Coba ringkas dulu ya.")
