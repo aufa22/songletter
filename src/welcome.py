@@ -9,8 +9,6 @@ from src.studio import ASSETS, stylesheet
 def welcome(language):
     idn = language == "Indonesia"
     cat = "Bangunkan kucing" if idn else "Wake the cat"
-    lamp = "Lampu gantung" if idn else "Pendant lamp"
-    coffee = "Minum kopi" if idn else "Sip coffee"
     radio = "Radio"
     track_label = "Buka lagu di Spotify" if idn else "Open song on Spotify"
     back = "Kembali ke kamar" if idn else "Back to room"
@@ -27,10 +25,6 @@ def welcome(language):
     st.html(f"""
         <div class="landing" data-lang="{language}">
           <div class="lakeside" role="img" aria-label="Songletter"></div>
-          <button type="button" class="room-lamp" aria-label="{lamp}" title="{lamp}" aria-pressed="true"><i></i></button>
-          <button type="button" class="sip-coffee" aria-label="{coffee}" title="{coffee}">
-            <span class="sip-level" aria-hidden="true"></span>
-          </button>
           <button type="button" class="resume-letter"><span class="speech">{resume}</span></button>
           <button type="button" class="pet-kitten" aria-label="{cat}" title="{cat}"></button>
           <button type="button" class="tune-radio" title="{radio}">
@@ -45,7 +39,6 @@ def welcome(language):
     data = base64.b64encode(track.read_bytes()).decode("ascii") if track.is_file() else ""
     script = script.replace("__RADIO_CODE__", (ASSETS / "radio.js").read_text(encoding="utf8"))
     script = script.replace("__RADIO_DATA__", data)
-    script = script.replace("__SIP__", base64.b64encode((ASSETS / "sip.wav").read_bytes()).decode("ascii"))
     sound = base64.b64encode((ASSETS / "meow.wav").read_bytes()).decode("ascii")
     st.html("<script>" + script.replace("__MEOW__", sound) + "</script>",
             unsafe_allow_javascript=True)
