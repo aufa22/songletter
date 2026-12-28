@@ -27,7 +27,7 @@ def welcome(language):
     st.html(f"""
         <div class="landing" data-lang="{language}">
           <div class="lakeside" role="img" aria-label="Songletter"></div>
-          <button type="button" class="room-lamp" aria-label="{lamp}" title="{lamp}" aria-pressed="true"><i></i><span aria-hidden="true"></span></button>
+          <button type="button" class="room-lamp" aria-label="{lamp}" title="{lamp}" aria-pressed="true"><i></i></button>
           <button type="button" class="sip-coffee" aria-label="{coffee}" title="{coffee}">
             <span class="sip-level" aria-hidden="true"></span>
           </button>
