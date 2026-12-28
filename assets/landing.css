@@ -278,3 +278,64 @@
  margin:1rem auto;text-align:center;color:#fff2ce;
  font:clamp(22px,2.4vw,36px)/1.2 var(--pixel)
 }
+
+/* Pendant follows the window. The mug follows the independently scaled desk. */
+.landing .room-lamp,.landing .sip-coffee{z-index:3}
+.landing .room-lamp{
+ left:32.55208%;width:12.5%;top:calc(var(--waterline,70%) * .2232143);
+ height:calc(var(--waterline,70%) * .2232143)
+}
+.room-lamp:before,.room-lamp:after{
+ content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .32s ease,filter .32s ease
+}
+.room-lamp:before{
+ background:url(morning.webp) 37.20238% 18.51852% / 800% 640% no-repeat;
+ clip-path:polygon(45% 4%,54% 4%,54% 13%,65% 16%,65% 32%,79% 36%,98% 70%,98% 82%,88% 88%,64% 90%,59% 95%,42% 95%,36% 90%,8% 87%,2% 82%,2% 70%,20% 37%,35% 32%,35% 16%,45% 13%)
+}
+.room-lamp:after{
+ inset:-25% -36% -65%;background:radial-gradient(ellipse at 50% 55%,#ffda7557,transparent 65%);opacity:.62
+}
+.room-lamp:hover:after{opacity:1}
+.room-lamp[aria-pressed=false]:before{filter:brightness(.39) saturate(.34)}
+.room-lamp[aria-pressed=false]:after{opacity:0}
+@media(max-aspect-ratio:9/10){
+ /* The portrait window crops out the original lamp. */
+ .landing:after{z-index:4;pointer-events:none}
+ .landing:before{background-position:89% 0}
+ .landing .room-lamp{left:9%;width:22cqw;height:18.3333cqw;top:calc(var(--stage) - 77cqh)}
+ .landing .room-lamp:before{z-index:1}
+ .landing .room-lamp>i{
+  left:48%;width:4%;bottom:95%;height:24cqh;
+  background:linear-gradient(90deg,#210f1d 40%,#a85938 40% 70%,#210f1d 70%)
+ }
+}
+.landing .sip-coffee{
+ left:52.54%;width:11.2%;bottom:calc(var(--desk-height,var(--stage)) * .112);
+ height:calc(var(--desk-height,var(--stage)) * .15)
+}
+.sip-level{
+ left:6%;top:6.2%;width:60%;height:5.9%;border-radius:50%;overflow:hidden;
+ background:#efc9a4;box-shadow:inset 0 .13cqw #af735c
+}
+.sip-level:before{
+ content:"";position:absolute;inset:0;background:linear-gradient(#5b271c,#974a29 65%,#c67b49);
+ transition:transform .48s ease-in-out
+}
+[data-coffee=half] .sip-level:before{transform:translateY(52%)}
+[data-coffee=empty] .sip-level:before{transform:translateY(105%)}
+.landing .steam{transition:opacity .45s}
+[data-coffee=empty] .landing .steam{opacity:0}
+.sip-hearts{
+ display:flex;left:38%;bottom:108%;translate:-50% 0;gap:.4em;opacity:0;
+ padding:.22em .48em;background:#34202b;border:2px solid #ffdea2;
+ color:#ff9280;font:clamp(13px,1.3cqw,24px)/1 var(--pixel);transition:opacity .2s;
+ pointer-events:none;box-shadow:0 3px #241624
+}
+.sip-hearts i{position:static;font-style:normal}
+[data-coffee=half] .sip-hearts i:last-child,[data-coffee=empty] .sip-hearts i{color:#8a6969}
+[data-sipping] .sip-hearts,[data-coffee=empty] .sip-hearts,[data-coffee=refilled] .sip-hearts,
+.sip-coffee:is(:hover,:focus-visible) .sip-hearts{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ [data-sipping] .sip-hearts{animation:sip-bob .64s ease-out}
+ @keyframes sip-bob{45%{transform:translateY(-22%)}}
+}

@@ -5,6 +5,7 @@
   // rerenders that replace the localized buttons while retaining the desk.
   function mountScene(room) {
     if (!room || room.querySelector('.journal-art')) return;
+    room.querySelector('.room-lamp')?.setAttribute('aria-pressed', String(!desk.hasAttribute('data-lamp-off')));
     const lake = room.querySelector('.lakeside');
     if (!lake) return;
     // Older cloud sessions may still supply the original decorative layers.
@@ -35,6 +36,24 @@
   desk.dataset.boundRoom = 'yes';
   const meow = new Audio('data:audio/wav;base64,__MEOW__');
   meow.volume = .52;
+  const sip = new Audio('data:audio/wav;base64,__SIP__');
+  sip.volume = .42;
+  function drinkCoffee() {
+    if (desk.dataset.sipping || desk.dataset.coffee === 'empty') return;
+    desk.dataset.sipping = 'true';
+    desk.dataset.coffee = desk.dataset.coffee === 'half' ? 'empty' : 'half';
+    sip.currentTime = 0;
+    sip.play().catch(() => {});
+    setTimeout(() => delete desk.dataset.sipping, 850);
+    if (desk.dataset.coffee === 'empty') {
+      setTimeout(() => {
+        desk.dataset.coffee = 'refilled';
+        setTimeout(() => {
+          if (desk.dataset.coffee === 'refilled') delete desk.dataset.coffee;
+        }, 1200);
+      }, 1450);
+    }
+  }
   __RADIO_CODE__
   const toggleRadio = createRadio(desk, "__RADIO_DATA__");
   // Keep the editor painted beneath the fade, but out of the tab order.
@@ -67,7 +86,12 @@
       return;
     }
     if (!desk.dataset.visit) return;
-    if (target.closest('.pet-kitten') && !root.classList.contains('awake')) {
+    if (target.closest('.room-lamp')) {
+      const off = desk.toggleAttribute('data-lamp-off');
+      target.closest('.room-lamp').setAttribute('aria-pressed', String(!off));
+    } else if (target.closest('.sip-coffee')) {
+      drinkCoffee();
+    } else if (target.closest('.pet-kitten') && !root.classList.contains('awake')) {
       root.classList.add('awake');
       meow.currentTime = 0;
       meow.play().catch(() => {});
