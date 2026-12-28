@@ -27,10 +27,9 @@ def welcome(language):
     st.html(f"""
         <div class="landing" data-lang="{language}">
           <div class="lakeside" role="img" aria-label="Songletter"></div>
-          <button type="button" class="room-lamp" aria-label="{lamp}" title="{lamp}" aria-pressed="true"><i></i></button>
+          <button type="button" class="room-lamp" aria-label="{lamp}" title="{lamp}" aria-pressed="true"><i></i><span aria-hidden="true"></span></button>
           <button type="button" class="sip-coffee" aria-label="{coffee}" title="{coffee}">
             <span class="sip-level" aria-hidden="true"></span>
-            <span class="sip-hearts" aria-hidden="true"><i>♥</i><i>♥</i></span>
           </button>
           <button type="button" class="resume-letter"><span class="speech">{resume}</span></button>
           <button type="button" class="pet-kitten" aria-label="{cat}" title="{cat}"></button>

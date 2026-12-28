@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 160" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="copper">
+   <stop stop-color="#241724"/><stop offset=".22" stop-color="#55333a"/>
+   <stop offset=".46" stop-color="#875242"/><stop offset=".62" stop-color="#63403e"/>
+   <stop offset=".9" stop-color="#392734"/><stop offset="1" stop-color="#211725"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".25" y2="1">
+   <stop stop-color="#766568"/><stop offset=".6" stop-color="#beb1a2"/><stop offset="1" stop-color="#928492"/>
+  </linearGradient>
+ </defs>
+ <g stroke="#211420" stroke-width="4" stroke-linejoin="round">
+  <path fill="url(#copper)" d="M83 24V9H108V24L124 28V56H67V28Z"/>
+  <path fill="url(#copper)" d="M4 128Q12 76 66 51H125Q180 73 188 128Z"/>
+  <ellipse cx="95.5" cy="128" rx="91" ry="14" fill="#44303a"/>
+  <path fill="url(#glass)" d="M72 125H119V134Q116 152 96 152Q75 152 72 134Z"/>
+ </g>
+ <path d="M11 126Q95 105 180 126M22 102Q96 85 169 102M37 84Q96 71 154 84M55 68Q93 62 136 68M66 54H125M82 24H109" fill="none" stroke="#311d2a" stroke-width="4"/>
+ <path d="M17 121Q96 103 174 121M39 80Q94 68 151 80M69 50H121M73 30H91" stroke="#bf8260" stroke-width="2" opacity=".65" fill="none"/>
+ <path fill="#ffe4be" opacity=".7" d="M81 132h5v6h-5zm5 6h5v4h-5z"/>
+ <path d="M92 129l3 6h3l3-6" stroke="#63505a" stroke-width="2" fill="none"/>
+</svg>

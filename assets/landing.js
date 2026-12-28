@@ -39,19 +39,17 @@
   const sip = new Audio('data:audio/wav;base64,__SIP__');
   sip.volume = .42;
   function drinkCoffee() {
-    if (desk.dataset.sipping || desk.dataset.coffee === 'empty') return;
+    if (desk.dataset.sipping || ['empty','refilled'].includes(desk.dataset.coffee)) return;
     desk.dataset.sipping = 'true';
     desk.dataset.coffee = desk.dataset.coffee === 'half' ? 'empty' : 'half';
     sip.currentTime = 0;
     sip.play().catch(() => {});
-    setTimeout(() => delete desk.dataset.sipping, 850);
+    setTimeout(() => delete desk.dataset.sipping, 980);
     if (desk.dataset.coffee === 'empty') {
       setTimeout(() => {
         desk.dataset.coffee = 'refilled';
-        setTimeout(() => {
-          if (desk.dataset.coffee === 'refilled') delete desk.dataset.coffee;
-        }, 1200);
-      }, 1450);
+        setTimeout(() => delete desk.dataset.coffee, 1150);
+      }, 1780);
     }
   }
   __RADIO_CODE__
